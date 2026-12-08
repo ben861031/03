@@ -1,2 +1,4134 @@
-/*! 發文時程管理平台 v2.1.14 混淆正式版 */
-const AUTO_IMPORT_TARGET_NAME="AutoImportApp";function claimAutoImportWindowName(){try{window.name="AutoImportApp"}catch(e){}}claimAutoImportWindowName(),window.addEventListener("pageshow",claimAutoImportWindowName);const AppTemplate='\n<div class="sidebar">\n<div class="logo collapsed-logo">\n\u2630\n</div>\n<div class="logo expanded-logo">\n<svg class="logo-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>\n  <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>\n  <path d="M10 9H8"></path>\n  <path d="M16 13H8"></path>\n  <path d="M16 17H8"></path>\n</svg>\n<span>\u767c\u6587\u6642\u7a0b\u7ba1\u7406\u5e73\u53f0</span>\n</div>\n<div class="section"><span>\u5de5\u4f5c\u72c0\u614b</span></div>\n<div class="nav active" id="navPending" onclick="setFilter(\'pending\',this)">\n<span>\u5c1a\u5f85\u767c\u6587</span>\n<span class="badge" id="pendingBadge">0</span>\n</div>\n<div class="nav" id="navNodate" onclick="setFilter(\'nodate\',this)">\n<span>\u672a\u8a2d\u5b9a\u65e5\u671f</span>\n<span class="badge" id="nodateBadge">0</span>\n</div>\n<div class="nav" id="navToday" onclick="setFilter(\'today\',this)">\n<span>\u4eca\u65e5\u5f85\u767c</span>\n<span class="badge" id="todayBadge">0</span>\n</div>\n<div class="nav" id="navOverdue" onclick="setFilter(\'overdue\',this)">\n<span>\u5df2\u903e\u671f</span>\n<span class="badge" id="overdueBadge">0</span>\n</div>\n<div class="nav" onclick="setFilter(\'done\',this)">\n<span>\u7d2f\u8a08\u5df2\u767c</span>\n<span class="badge" id="doneBadge">0</span>\n</div>\n<div class="section"><span>\u672a\u4f86\u4e00\u9031\u767c\u6587\u91cf</span></div>\n<div id="forecastBox"></div>\n<div class="section"><span>\u8cc7\u6599\u7ba1\u7406</span></div>\n<div class="nav data-nav" onclick="exportBackup()">\n<span class="nav-label">\n<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n<path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path>\n</svg>\n\u532f\u51fa\u5099\u4efd\n</span>\n</div>\n<div class="nav data-nav" onclick="document.getElementById(\'backupFile\').click()">\n<span class="nav-label">\n<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n<path d="M12 21V9"></path><path d="m7 14 5-5 5 5"></path><path d="M5 3h14"></path>\n</svg>\n\u532f\u5165\u5099\u4efd\n</span>\n</div>\n<div class="nav data-nav" data-admin-only="true" onclick="openAccessModal()">\n<span class="nav-label">\n<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M16 11h6"></path>\n</svg>\n\u540c\u4ec1\u767d\u540d\u55ae\n</span>\n</div>\n<div class="sidebar-settings" style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--sidebar-item-border, rgba(255,255,255,0.1));">\n<div class="section" style="margin: 0 0 10px 0;">\u7cfb\u7d71\u8a2d\u5b9a</div>\n<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;">\n  <div style="display: flex; flex-direction: column; gap: 4px;">\n    <label for="themeSelect" style="font-size: 12px; color: var(--sidebar-text); opacity: 0.8; font-weight: 600;">\u98a8\u683c\u4e3b\u984c</label>\n    <select id="themeSelect" onchange="document.documentElement.className = this.value; localStorage.setItem(\'dispatch_theme\', this.value)" style="padding: 8px 10px; border-radius: 8px; border: 1px solid var(--sidebar-item-border); background: var(--sidebar-item-bg); font-size: 13px; font-weight: 500; cursor: pointer; color: var(--sidebar-text); width: 100%;">\n      <option value="" style="color:#333;">\u6e05\u65b0\u5168\u767d</option>\n      <option value="theme-ocean" style="color:#333;">\u67d4\u548c\u6d77\u6d0b\u85cd</option>\n      <option value="theme-gray" style="color:#333;">\u83ab\u862d\u8fea\u6dfa\u7070</option>\n      <option value="theme-dark" style="color:#333;">\u7d93\u5178\u6df1\u85cd</option>\n      <option value="theme-obsidian" style="color:#333;">\u66dc\u77f3\u9ed1 (OLED)</option>\n      <option value="theme-milktea" style="color:#333;">\u7126\u7cd6\u5976\u8336\u68d5</option>\n      <option value="theme-sakura" style="color:#333;">\u521d\u6200\u6afb\u82b1\u7c89</option>\n      <option value="theme-sepia" style="color:#333;">\u6eab\u6696\u8b77\u773c\u9ec3</option>\n    </select>\n  </div>\n  <div style="display: flex; flex-direction: column; gap: 4px;">\n    <label for="linkMode" style="font-size: 12px; color: var(--sidebar-text); opacity: 0.8; font-weight: 600;">\u9023\u7dda\u6a21\u5f0f</label>\n    <select id="linkMode" title="\u5207\u63db\u4e3b\u65e8\u9023\u7d50\u4f7f\u7528\u5167\u7db2\u6216\u5916\u7db2" onchange="setLinkMode(this.value)" style="padding: 8px 10px; border-radius: 8px; border: 1px solid var(--sidebar-item-border); background: var(--sidebar-item-bg); font-size: 13px; font-weight: 500; cursor: pointer; color: var(--sidebar-text); width: 100%;">\n      <option value="auto" style="color:#333;">\u81ea\u52d5\u5224\u65b7</option>\n      <option value="internal" style="color:#333;">\u516c\u53f8\u5167\u7db2</option>\n      <option value="external" style="color:#333;">\u516c\u53f8\u5916\u7db2</option>\n    </select>\n  </div>\n  <div id="sessionRole" style="font-size:12px;color:var(--sidebar-text);opacity:.82;">\u6b0a\u9650\uff1a\u9a57\u8b49\u4e2d</div>\n</div>\n</div>\n<div class="nav data-nav" onclick="logout()" style="margin-top: 12px; color: var(--danger);">\n<span class="nav-label">\n<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line>\n</svg>\n\u767b\u51fa\u7cfb\u7d71\n</span>\n</div>\n</div>\n<div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>\n<div class="main">\n<div class="topbar">\n<div class="page-title-wrap">\n<button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="\u9078\u55ae">\n<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">\n<line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="18" x2="20" y2="18"></line>\n</svg>\n</button>\n<h1 id="pageTitle">\u5c1a\u5f85\u767c\u6587</h1>\n</div>\n<div class="top-actions">\n<button class="btn primary-import" onclick="openImport()">\n<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n<path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 19h16"></path>\n</svg>\n\u6279\u6b21\u532f\u5165\n</button>\n<button class="btn secondary" onclick="openDispatchList()">\n<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n<path d="M14 3h7v7"></path><path d="M10 14 21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path>\n</svg>\n\u767c\u6587\u4f5c\u696d\n</button>\n<button class="btn review-link" onclick="openMyReview()">\n<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n<path d="M9 12l2 2 4-5"></path><path d="M21 12a9 9 0 1 1-4.2-7.6"></path><path d="M21 3v6h-6"></path>\n</svg>\n\u7dda\u4e0a\u7c3d\u6838\n</button>\n<button class="btn success-soft" onclick="batchDone()">\n<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n<circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path>\n</svg>\n\u6279\u6b21\u5b8c\u6210\n</button>\n<button class="btn danger-soft" id="batchDeleteButton" onclick="batchDelete()">\n<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n<path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="m6 7 1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path>\n</svg>\n\u6279\u6b21\u522a\u9664\n</button>\n<span id="excelExportArea" style="display:none; gap: 8px;">\n<button class="btn blue-soft" onclick="openStatsModal()" style="background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe;">\n<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line>\n</svg>\n\u516c\u6587\u7d71\u8a08\n</button>\n<button class="btn excel-export" onclick="exportDoneExcel()">\n<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"></path>\n</svg>\n\u532f\u51fa Excel\n</button>\n</span>\n<input type="file" id="backupFile" accept=".json" style="display:none" onchange="importBackup(event)">\n</div>\n</div>\n<div id="warningBox" class="warning" style="display:none"></div>\n<div class="cards">\n<div class="card"><p>\u5c1a\u5f85\u767c\u6587</p><h2 id="pendingCount">0</h2></div>\n<div class="card"><p>\u4eca\u65e5\u5f85\u767c</p><h2 id="todayCount">0</h2></div>\n<div class="card"><p>\u5df2\u903e\u671f</p><h2 id="overdueCount">0</h2></div>\n<div class="card"><p>\u7d2f\u8a08\u5df2\u767c</p><h2 id="doneCount">0</h2></div>\n</div>\n<div class="table-wrap">\n<div class="toolbar">\n<div class="search-wrap">\n<input id="search" placeholder="\u641c\u5c0b\u8868\u55ae\u7de8\u865f / \u4e3b\u65e8 / \u627f\u8fa6\u4eba">\n<button id="clearSearchBtn" class="clear-search-btn" onclick="clearSearch()" title="\u6e05\u9664\u641c\u5c0b" aria-label="\u6e05\u9664\u641c\u5c0b">\n<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;">\n<line x1="18" y1="6" x2="6" y2="18"></line>\n<line x1="6" y1="6" x2="18" y2="18"></line>\n</svg>\n</button>\n</div>\n<span id="doneFilterArea" style="display:none; align-items:center; gap:8px;">\n<button class="btn blue quick-date" data-range="all" onclick="setQuickDate(\'all\')">\u5168\u90e8</button>\n<button class="btn muted-btn quick-date" data-range="today" onclick="setQuickDate(\'today\')">\u4eca\u5929</button>\n<button class="btn muted-btn quick-date" data-range="week" onclick="setQuickDate(\'week\')">\u672c\u9031</button>\n<button class="btn muted-btn quick-date" data-range="month" onclick="setQuickDate(\'month\')">\u672c\u6708</button>\n<span style="color:#cbd5e1; margin:0 4px;">|</span>\n<button class="btn muted-btn quick-date" data-range="custom" onclick="openCustomDateModal()">\n<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;margin-bottom:-3px;">\n<rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path>\n</svg>\n\u81ea\u8a02\u5340\u9593\n</button>\n<input type="date" id="doneStartDate" style="display:none;">\n<input type="date" id="doneEndDate" style="display:none;">\n</span>\n</div>\n<div class="table-scroll">\n<table>\n<thead>\n<tr>\n<th><input type="checkbox" id="selectAllVisible" class="select-all" title="\u5168\u9078\u76ee\u524d\u756b\u9762" onchange="toggleSelectAllVisible(this.checked)"></th>\n<th><button class="sort-btn" onclick="setSort(\'docNo\')">\u8868\u55ae\u7de8\u865f <span class="sort-mark" data-sort-mark="docNo"></span></button></th>\n<th><button class="sort-btn" onclick="setSort(\'subject\')">\u4e3b\u65e8 <span class="sort-mark" data-sort-mark="subject"></span></button></th>\n<th><button class="sort-btn" onclick="setSort(\'projectNo\')">\u8a08\u756b\u7de8\u865f <span class="sort-mark" data-sort-mark="projectNo"></span></button></th>\n<th><button class="sort-btn" onclick="setSort(\'handler\')">\u627f\u8fa6\u4eba <span class="sort-mark" data-sort-mark="handler"></span></button></th>\n<th><button class="sort-btn" onclick="setSort(\'sendDate\')">\u767c\u6587\u65e5\u671f <span class="sort-mark" data-sort-mark="sendDate"></span></button></th>\n<th><button class="sort-btn" onclick="setSort(\'displayDate\')">\u516c\u6587\u986f\u793a\u65e5\u671f <span class="sort-mark" data-sort-mark="displayDate"></span></button></th>\n<th><button class="sort-btn" onclick="setSort(\'status\')">\u72c0\u614b <span class="sort-mark" data-sort-mark="status"></span></button></th>\n<th>\u5099\u8a3b\u8aaa\u660e</th>\n<th class="done-column"><button class="sort-btn" onclick="setSort(\'doneTime\')">\u5b8c\u6210\u6642\u9593 <span class="sort-mark" data-sort-mark="doneTime"></span></button></th>\n<th>\u64cd\u4f5c</th>\n</tr>\n</thead>\n<tbody id="tbody"></tbody>\n</table>\n</div>\n<div id="paginationBar" style="margin-top:15px;text-align:center;"></div>\n</div>\n</div>\n<div class="modal" id="importModal">\n<div class="modal-box">\n<h2>\u667a\u6167\u6279\u6b21\u532f\u5165</h2>\n<div style="position:relative; width:100%;">\n<div \nid="importText"\ncontenteditable="true"\ndata-placeholder="\ud83d\udca1 \u8acb\u8cbc\u5165\u5f9e\u300c\u96fb\u5b50\u8868\u55ae \u2192 \u5f85\u5be9\u8868\u55ae \u2192 \u7e3d\u767c\u300d\u9805\u4e0b\u7684\u6240\u6709\u516c\u6587\u8cc7\u6599"\nstyle="\nwidth:100%;\nheight:320px;\npadding:12px;\nborder-radius:12px;\nborder:1px solid #ccc;\noverflow:auto;\nbackground:white;\nwhite-space:pre-wrap;\n"></div>\n<button class="btn secondary" onclick="pasteFromClipboard()" style="position:absolute; top:8px; right:16px; padding:6px 10px; font-size:13px; display:flex; align-items:center; gap:6px; background:white; box-shadow:0 2px 4px rgba(0,0,0,0.05);">\n<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>\n\u5feb\u901f\u8cbc\u4e0a\n</button>\n</div>\n<div style="margin-top:14px;display:flex;gap:10px;">\n<button class="btn green" onclick="confirmImport()">\u78ba\u8a8d\u532f\u5165</button>\n<button class="btn blue" onclick="closeImport()">\u95dc\u9589</button>\n</div>\n</div>\n</div>\n<div class="modal" id="importPreviewModal">\n<div class="modal-box" style="width:720px;">\n<h2>\u78ba\u8a8d\u540c\u6b65\u5167\u5bb9</h2>\n<p style="margin-top:8px;color:#64748b;">\u8acb\u78ba\u8a8d\u4ee5\u4e0b\u8b8a\u66f4\uff0c\u6309\u4e0b\u300c\u57f7\u884c\u540c\u6b65\u300d\u5f8c\u624d\u6703\u66f4\u65b0\u8cc7\u6599\u3002</p>\n<div class="preview-summary">\n<div class="preview-stat">\u65b0\u589e\u516c\u6587<strong id="previewAddedCount">0</strong></div>\n<div class="preview-stat">\u65e2\u6709\u516c\u6587<strong id="previewExistingCount">0</strong></div>\n<div class="preview-stat danger">\u5c07\u6a19\u8a18\u5df2\u767c\u6587<strong id="previewAutoDoneCount">0</strong></div>\n</div>\n<div style="margin-bottom:14px;">\n<strong>\u65b0\u589e\u516c\u6587</strong>\n<div id="previewAddedList" class="preview-list"></div>\n</div>\n<div style="margin-bottom:14px;">\n<strong>\u65e2\u6709\u516c\u6587\uff08\u4fdd\u7559\u539f\u72c0\uff09</strong>\n<div id="previewExistingList" class="preview-list"></div>\n</div>\n<div style="margin-bottom:14px;">\n<strong style="color:#991b1b;">\u5c07\u81ea\u52d5\u6a19\u8a18\u70ba\u5df2\u767c\u6587</strong>\n<div id="previewAutoDoneList" class="preview-list"></div>\n</div>\n<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">\n<button class="btn secondary" onclick="closeImportPreview()">\u8fd4\u56de\u6aa2\u67e5</button>\n<button class="btn primary-import" onclick="executeImport()">\u57f7\u884c\u540c\u6b65</button>\n</div>\n</div>\n</div>\n<div class="modal" id="accessModal">\n<div class="modal-box access-modal-box" style="width:760px;max-width:95%;">\n<div class="access-modal-heading">\n<h2>\u5e33\u865f\u8207\u540c\u4ec1\u767d\u540d\u55ae</h2>\n<button type="button" class="access-modal-close" onclick="closeAccessModal()" aria-label="\u95dc\u9589\u5e33\u865f\u8207\u540c\u4ec1\u767d\u540d\u55ae" title="\u95dc\u9589">\xd7</button>\n</div>\n<p style="margin:8px 0 14px;color:#64748b;">\u7ba1\u7406\u54e1\u53ef\u5efa\u7acb\u3001\u505c\u7528\u6216\u522a\u9664\u627f\u8fa6\u5e33\u865f\uff0c\u4e5f\u53ef\u7ba1\u7406\u65e2\u6709\u5e33\u865f\u7684\u767c\u6587\u7cfb\u7d71\u6b0a\u9650\uff1b\u65b0\u5e33\u865f\u9996\u6b21\u767b\u5165\u5fc5\u9808\u66f4\u6539\u81e8\u6642\u5bc6\u78bc\u3002</p>\n<strong>\u5efa\u7acb\u65b0\u5e33\u865f</strong>\n<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">\n<input id="newAccountEmployeeId" inputmode="numeric" maxlength="12" placeholder="\u8f38\u5165 4\u201312 \u4f4d\u54e1\u5de5\u7de8\u865f" style="flex:1;min-width:220px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;">\n<input id="newAccountTemporaryPassword" type="password" autocomplete="new-password" maxlength="128" placeholder="\u81ea\u8a02\u81e8\u6642\u5bc6\u78bc\uff088\u2013128 \u78bc\uff0c\u4e0d\u9650\u7d44\u5408\uff09" style="flex:1;min-width:220px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;">\n<button class="btn primary-import" onclick="createManagedAccount()">\u5efa\u7acb\u5e33\u865f</button>\n</div>\n<div id="temporaryCredential" style="display:none;margin-top:10px;padding:12px;border:1px solid #f59e0b;background:#fffbeb;border-radius:8px;white-space:pre-wrap;"></div>\n<strong style="display:block;margin-top:18px;">\u65e2\u6709\u767b\u5165\u5e33\u865f\u52a0\u5165\u6b0a\u9650</strong>\n<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">\n<input id="accessEmployeeId" inputmode="numeric" maxlength="12" placeholder="\u8f38\u5165 4\u201312 \u4f4d\u54e1\u5de5\u7de8\u865f" style="flex:1;min-width:220px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;">\n<button class="btn green" onclick="addAccessUser()">\u52a0\u5165\u6b0a\u9650</button>\n</div>\n<strong style="display:block;margin-top:18px;">\u627f\u8fa6\u5e33\u865f\u8207\u6b0a\u9650</strong>\n<div id="managedAccountList" class="account-management-list" style="margin-top:8px;max-height:390px;"></div>\n<div style="display:flex;justify-content:flex-end;margin-top:14px;">\n<button class="btn secondary" onclick="closeAccessModal()">\u95dc\u9589</button>\n</div>\n</div>\n</div>\n<div class="modal" id="dateQuickModal">\n<div class="modal-box" style="width:380px; max-width:95%;">\n<h3 id="dateQuickModalTitle" style="margin-bottom:15px;">\u8a2d\u5b9a\u767c\u6587\u65e5\u671f</h3>\n<div style="display:flex;flex-direction:column;gap:8px;">\n<button class="btn blue" onclick="quickDate(activeDateIndex,0);closeDateQuickModal();">\u4eca\u5929</button>\n<button class="btn green" onclick="quickDate(activeDateIndex,1);closeDateQuickModal();">\u660e\u5929</button>\n<button class="btn orange" onclick="quickDate(activeDateIndex,2);closeDateQuickModal();">\u5f8c\u5929</button>\n<input type="date" id="modalDateInput" style="padding:10px;border:1px solid #ccc;border-radius:8px;">\n<button class="btn secondary" onclick="applyCustomDate()">\n<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n<rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path>\n</svg>\n\u9078\u64c7\u65e5\u671f\n</button>\n<button class="btn red" onclick="closeDateQuickModal()">\u53d6\u6d88</button>\n</div>\n</div>\n</div>\n<div class="modal" id="statsModal">\n<div class="modal-box" style="width:700px; max-width:95%; padding:22px 26px;">\n<h2 style="margin-bottom:10px; display:flex; align-items:center; gap:8px; font-size:19px;">\n<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;color:#3b82f6;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>\n\u516c\u6587\u767c\u9001\u7d71\u8a08\n</h2>\n<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">\n    <p id="statsSubtitle" style="color:#64748b; margin:0; font-size:13px;"></p>\n    <div style="display:inline-flex; background:#f1f5f9; padding:3px; border-radius:8px; gap:3px;">\n        <button class="btn stats-mode-btn" id="statsModeDone" onclick="setStatsMode(\'doneTimestamp\')" style="padding:4px 10px; font-size:12px; border-radius:6px; border:none; background:white; color:#2563eb; font-weight:600; box-shadow:0 1px 2px rgba(0,0,0,0.05);">\u5b8c\u6210\u6642\u9593</button>\n        <button class="btn stats-mode-btn" id="statsModeSend" onclick="setStatsMode(\'sendDate\')" style="padding:4px 10px; font-size:12px; border-radius:6px; border:none; background:transparent; color:#64748b; font-weight:500;">\u767c\u6587\u65e5\u671f</button>\n        <button class="btn stats-mode-btn" id="statsModeDisplay" onclick="setStatsMode(\'displayDate\')" style="padding:4px 10px; font-size:12px; border-radius:6px; border:none; background:transparent; color:#64748b; font-weight:500;">\u516c\u6587\u986f\u793a\u65e5\u671f</button>\n    </div>\n</div>\n<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">\n    <button class="btn secondary" onclick="changeStatsMonth(-1)" style="padding:4px 10px; font-size:12px;">\u25c0 \u4e0a\u500b\u6708</button>\n    <h3 id="statsMonthLabel" style="margin:0; color:var(--text-main, #334155); font-size:16px;"></h3>\n    <button class="btn secondary" onclick="changeStatsMonth(1)" style="padding:4px 10px; font-size:12px;">\u4e0b\u500b\u6708 \u25b6</button>\n</div>\n<div id="calendarGrid" class="calendar-grid"></div>\n<div style="margin-top:12px; display:flex; justify-content:flex-end;">\n<button class="btn secondary" onclick="closeStatsModal()" style="padding:5px 14px; font-size:13px;">\u95dc\u9589</button>\n</div>\n</div>\n</div>\n<div class="modal" id="customDateModal">\n<div class="modal-box" style="width:380px; max-width:95%;">\n<h3 style="margin-bottom:15px;">\u81ea\u8a02\u7be9\u9078\u5340\u9593</h3>\n<div style="display:flex;flex-direction:column;gap:8px;">\n<label style="font-size:14px; color:var(--text-muted, #64748b);">\u8d77\u59cb\u65e5\u671f</label>\n<input type="date" id="modalStartDateInput" style="padding:10px;border:1px solid #ccc;border-radius:8px;">\n<label style="font-size:14px; color:var(--text-muted, #64748b); margin-top:8px;">\u7d50\u675f\u65e5\u671f</label>\n<input type="date" id="modalEndDateInput" style="padding:10px;border:1px solid #ccc;border-radius:8px;">\n<button class="btn blue" style="margin-top:12px;" onclick="applyCustomDateFilter()">\n\u5957\u7528\u7be9\u9078\n</button>\n<button class="btn red" onclick="closeCustomDateModal()">\u53d6\u6d88</button>\n</div>\n</div>\n</div>\n<dialog id="noteEditor" class="note-editor" aria-labelledby="noteEditorTitle" aria-describedby="noteEditorDoc">\n  <form id="noteEditorForm">\n    <header class="note-editor-heading">\n      <div><h2 id="noteEditorTitle">\u5099\u8a3b\u8aaa\u660e</h2><p id="noteEditorDoc"></p></div>\n      <button type="button" id="noteEditorClose" class="access-modal-close" aria-label="\u95dc\u9589\u5099\u8a3b">\xd7</button>\n    </header>\n    <label for="noteEditorText">\u5b8c\u6574\u5099\u8a3b</label>\n    <textarea id="noteEditorText" rows="7" maxlength="2000" autofocus></textarea>\n    <p id="noteEditorError" class="note-editor-error" role="alert" hidden></p>\n    <div class="note-editor-actions">\n      <button type="button" id="noteEditorCancel" class="btn secondary">\u53d6\u6d88</button>\n      <button type="submit" id="noteEditorSave" class="btn blue">\u5132\u5b58\u5099\u8a3b</button>\n    </div>\n  </form>\n</dialog>\n';function toggleMobileMenu(){const e=document.querySelector(".sidebar"),t=document.getElementById("mobileOverlay");e&&t&&(e.classList.toggle("mobile-open"),t.classList.toggle("active"))}let isFirstSync=!0,doneDocsCount=0,doneDocs=[],doneDocsLoadedAll=!1,doneDocsLoadPromise=null,doneDocsPageLoadPromise=null,doneDocsPageHasNext=!1,doneDocsPageCursors=[null,null];const doneDocsPageCache=new Map;let doneDocsUseDocumentIdOrder=!0,doneDocsScopedQuery=null,exactSearchDoc=null,exactSearchDocNo="",exactSearchPromise=null;const statsCountCache=new Map;let currentUserRole=null,activeSessionUid=null,syncUnsubscribe=null,accountManagementCache={users:[],fetchedAt:0};const AUTH_PERSISTENCE_KEY="dispatch_remember_login",AUTO_SESSION_RETRY_DELAYS=[2e3,5e3,15e3];let sessionRetryTimer=null,sessionRetryAttempt=0,sessionRetryInProgress=!1;const SENSITIVE_STORAGE_KEYS=["syncAccount","syncPassword","syncToken","cachedDocs","syncOngoingUntil","firebase_done_docs_cache","firebase_done_docs_time"];function clearSensitiveBrowserStorage(){SENSITIVE_STORAGE_KEYS.forEach(e=>{try{localStorage.removeItem(e)}catch(e){}try{sessionStorage.removeItem(e)}catch(e){}})}function rememberLoginEnabled(){try{return"1"===localStorage.getItem(AUTH_PERSISTENCE_KEY)}catch(e){return!1}}function saveRememberLogin(e){try{e?localStorage.setItem(AUTH_PERSISTENCE_KEY,"1"):localStorage.removeItem(AUTH_PERSISTENCE_KEY)}catch(e){}}function clearSessionRetryTimer(){sessionRetryTimer&&clearTimeout(sessionRetryTimer),sessionRetryTimer=null}function showConnectionIssue(e="\u767b\u5165\u4ecd\u4fdd\u7559\uff0c\u7cfb\u7d71\u6b63\u5728\u91cd\u65b0\u9a57\u8b49\u9023\u7dda\u3002"){setStartupLoader(!1);const t=document.getElementById("loginModal");t&&t.classList.add("hidden");const n=document.getElementById("connectionMessage");n&&(n.textContent=e);const o=document.getElementById("connectionModal");o&&o.classList.remove("hidden")}function hideConnectionIssue(){const e=document.getElementById("connectionModal");e&&e.classList.add("hidden")}function isTerminalAuthError(e){const t=String(e?.code||"").toLowerCase();return["auth/user-disabled","auth/user-not-found","auth/id-token-revoked","auth/user-token-expired","auth/invalid-user-token"].includes(t)}async function endSessionForAccessFailure(e){document.getElementById("noteEditor")?.close(),clearSessionRetryTimer(),sessionRetryAttempt=0,saveRememberLogin(!1),activeSessionUid=null,currentUserRole=null,isFirebaseError=!0,docs=[],doneDocs=[],"function"==typeof syncUnsubscribe&&syncUnsubscribe(),syncUnsubscribe=null,clearSensitiveBrowserStorage();try{const{auth:e,signOut:t}=window.firebaseAPI;await t(e)}catch(e){}hideConnectionIssue(),setStartupLoader(!1);const t=document.getElementById("loginError");t&&(t.textContent=e,t.classList.remove("hidden"));const n=document.getElementById("loginModal");n&&n.classList.remove("hidden")}function scheduleSessionRetry(){if(sessionRetryTimer||sessionRetryAttempt>=AUTO_SESSION_RETRY_DELAYS.length)return;const e=AUTO_SESSION_RETRY_DELAYS[sessionRetryAttempt];sessionRetryAttempt+=1,sessionRetryTimer=setTimeout(()=>{sessionRetryTimer=null,retryCurrentSession({automatic:!0})},e)}async function retryCurrentSession({automatic:e=!1}={}){if(sessionRetryInProgress)return;clearSessionRetryTimer(),e||(sessionRetryAttempt=0);const{auth:t}=window.firebaseAPI||{},n=t?.currentUser;if(!n){hideConnectionIssue();const e=document.getElementById("loginModal");return void(e&&e.classList.remove("hidden"))}sessionRetryInProgress=!0;const o=document.getElementById("retrySessionBtn");o&&(o.disabled=!0,o.textContent="\u91cd\u65b0\u9023\u7dda\u4e2d\u2026");try{await n.getIdToken(!0);const e=await resolveDocumentRole(n);if("password_change_required"===e)return sessionRetryAttempt=0,hideConnectionIssue(),void document.getElementById("changePasswordModal").classList.remove("hidden");if(!e)return void await endSessionForAccessFailure("\u6b64\u5e33\u865f\u7684\u767c\u6587\u7cfb\u7d71\u6b0a\u9650\u5df2\u79fb\u9664\uff0c\u8acb\u806f\u7d61\u7cfb\u7d71\u7ba1\u7406\u54e1");currentUserRole=e,activeSessionUid=n.uid,isFirebaseError=!1,sessionRetryAttempt=0,document.getElementById("tbody")||renderAppShell(),applyRoleToUI(),document.getElementById("loginModal").classList.add("hidden"),hideConnectionIssue(),setStartupLoader(!0,"\u91cd\u65b0\u8f09\u5165\u516c\u6587\u8cc7\u6599\u4e2d..."),await initFirebaseSync(),await flushQueuedAutoImports()}catch(e){if(console.warn("Session recovery failed:",e),isTerminalAuthError(e))return void await endSessionForAccessFailure("\u767b\u5165\u72c0\u614b\u5df2\u5931\u6548\uff0c\u8acb\u91cd\u65b0\u767b\u5165");const t=AUTO_SESSION_RETRY_DELAYS.length-sessionRetryAttempt;showConnectionIssue(t>0?`\u767b\u5165\u4ecd\u4fdd\u7559\uff0c\u9023\u7dda\u9a57\u8b49\u66ab\u6642\u5931\u6557\uff1b\u7cfb\u7d71\u5c07\u81ea\u52d5\u91cd\u8a66\uff08\u5269\u9918 ${t} \u6b21\uff09\u3002`:"\u767b\u5165\u4ecd\u4fdd\u7559\uff0c\u4f46\u76ee\u524d\u7121\u6cd5\u9023\u7dda\u3002\u8acb\u78ba\u8a8d\u7db2\u8def\u5f8c\u9ede\u300c\u7acb\u5373\u91cd\u65b0\u9023\u7dda\u300d\u3002"),scheduleSessionRetry()}finally{sessionRetryInProgress=!1,o&&(o.disabled=!1,o.textContent="\u7acb\u5373\u91cd\u65b0\u9023\u7dda")}}function isAdmin(){return"admin"===currentUserRole}function applyRoleToUI(){const e=document.getElementById("sessionRole");e&&(e.textContent="\u6b0a\u9650\uff1a"+(isAdmin()?"\u7ba1\u7406\u54e1":"\u627f\u8fa6\u4eba\u54e1")),document.querySelectorAll('[data-admin-only="true"]').forEach(e=>{e.hidden=!isAdmin()})}function setStartupLoader(e,t="\u78ba\u8a8d\u767b\u5165\u72c0\u614b\u4e2d..."){const n=document.getElementById("fullScreenLoader");if(!n)return;const o=document.getElementById("fsLoaderText");o&&(o.innerText=t),n.classList.toggle("hidden",!e)}async function resolveDocumentRole(e){const{db:t,doc:n,getDoc:o,getIdTokenResult:a}=window.firebaseAPI,s=await a(e);if(!0===s.claims.documentManagementMustChangePassword)return"password_change_required";if(!0===s.claims.documentManagementAdmin)return"admin";const r=String(e.email||"").toLowerCase();if(!r)return null;const i=await o(n(t,"document_management_access",r)),d=i.exists()?i.data():null;return d&&!0===d.active&&"staff"===d.role&&d.email===r?"staff":null}function waitForFirstSync(){return new Promise(e=>{if(!isFirstSync)return e();const t=setInterval(()=>{isFirstSync||(clearInterval(t),e())},100)})}async function initFirebaseSync(){if(!window.firebaseAPI)return void console.error("Firebase API not ready");const{db:e,collection:t,query:n,where:o,onSnapshot:a,getCountFromServer:s}=window.firebaseAPI;try{const a=n(t(e,"docs"),o("status","==","\u5df2\u767c\u6587")),r=await s(a);doneDocsCount=r.data().count;const i=document.getElementById("doneCount");i&&(i.innerText=doneDocsCount);const d=document.getElementById("doneBadge");d&&(d.innerText=doneDocsCount),docs.length>0&&render()}catch(e){console.error("Error getting done count:",e)}const r=n(t(e,"docs"),o("status","!=","\u5df2\u767c\u6587"));"function"==typeof syncUnsubscribe&&syncUnsubscribe(),syncUnsubscribe=a(r,e=>{if(e.metadata.fromCache&&e.empty)return;const t=[];e.forEach(e=>{t.push(e.data())}),docs=t,normalizeDates(docs),isFirstSync&&(setupEvents(),initFiltersAndEvents(),isFirstSync=!1);const n=document.activeElement;n&&"INPUT"===n.tagName&&n.classList.contains("note")||render();const o=document.getElementById("fullScreenLoader");o&&o.classList.add("hidden")},async e=>{console.error("Firebase sync error:",e),isFirebaseError=!0,"function"==typeof syncUnsubscribe&&syncUnsubscribe(),syncUnsubscribe=null,showConnectionIssue("\u767b\u5165\u4ecd\u4fdd\u7559\uff0c\u96f2\u7aef\u9023\u7dda\u6216\u6b0a\u9650\u9a57\u8b49\u66ab\u6642\u5931\u6557\uff1b\u7cfb\u7d71\u6b63\u5728\u91cd\u65b0\u9023\u7dda\u3002"),scheduleSessionRetry()})}function renderAppShell(){document.getElementById("app").innerHTML=AppTemplate,setupNoteEditor();const e=document.getElementById("linkMode");e&&(e.value=linkMode);const t=localStorage.getItem("dispatch_theme")??"theme-dark";document.documentElement.className=t;const n=document.getElementById("themeSelect");n&&(n.value=t)}let isFirebaseError=!1;async function initApp(){clearSensitiveBrowserStorage();const{auth:e,signInWithEmailAndPassword:t,onAuthStateChanged:n,setPersistence:o,browserSessionPersistence:a,browserLocalPersistence:s}=window.firebaseAPI,r=document.getElementById("rememberLogin");r&&(r.checked=rememberLoginEnabled()),document.getElementById("retrySessionBtn")?.addEventListener("click",()=>retryCurrentSession()),document.getElementById("connectionLogoutBtn")?.addEventListener("click",logout),setStartupLoader(!0),n(e,async e=>{if(!e)return document.getElementById("noteEditor")?.close(),clearSessionRetryTimer(),sessionRetryAttempt=0,activeSessionUid=null,currentUserRole=null,hideConnectionIssue(),setStartupLoader(!1),void document.getElementById("loginModal").classList.remove("hidden");if(activeSessionUid!==e.uid||!currentUserRole)try{const t=await resolveDocumentRole(e);if("password_change_required"===t)return setStartupLoader(!1),document.getElementById("loginModal").classList.add("hidden"),void document.getElementById("changePasswordModal").classList.remove("hidden");if(!t)return void await endSessionForAccessFailure("\u6b64\u5e33\u865f\u5c1a\u672a\u53d6\u5f97\u767c\u6587\u7cfb\u7d71\u6b0a\u9650\uff0c\u8acb\u806f\u7d61\u7cfb\u7d71\u7ba1\u7406\u54e1");currentUserRole=t,activeSessionUid=e.uid,isFirebaseError=!1,sessionRetryAttempt=0,hideConnectionIssue(),renderAppShell(),applyRoleToUI(),document.getElementById("loginModal").classList.add("hidden");const n=document.getElementById("fullScreenLoader");n&&(document.getElementById("fsLoaderText").innerText="\u8f09\u5165\u516c\u6587\u8cc7\u6599\u4e2d...",n.classList.remove("hidden")),await initFirebaseSync(),await flushQueuedAutoImports()}catch(e){if(console.error("Role verification error:",e),isTerminalAuthError(e))return void await endSessionForAccessFailure("\u767b\u5165\u72c0\u614b\u5df2\u5931\u6548\uff0c\u8acb\u91cd\u65b0\u767b\u5165");showConnectionIssue("\u767b\u5165\u4ecd\u4fdd\u7559\uff0c\u4f46\u76ee\u524d\u7121\u6cd5\u9a57\u8b49\u7cfb\u7d71\u6b0a\u9650\uff1b\u7cfb\u7d71\u6b63\u5728\u91cd\u65b0\u9023\u7dda\u3002"),scheduleSessionRetry()}}),document.getElementById("loginBtn").addEventListener("click",async()=>{const n=document.getElementById("loginAccount").value.trim(),r=document.getElementById("loginPassword").value;if(!/^\d{4,12}$/.test(n)||!r)return document.getElementById("loginError").innerText="\u8acb\u8f38\u5165 4\u201312 \u4f4d\u6578\u5b57\u54e1\u5de5\u7de8\u865f\u8207\u5bc6\u78bc",void document.getElementById("loginError").classList.remove("hidden");document.getElementById("loginBtn").innerText="\u9a57\u8b49\u4e2d...",document.getElementById("loginError").classList.add("hidden");try{const i=!0===document.getElementById("rememberLogin")?.checked;await o(e,i?s:a);const d=`${n}@sinotech.com`;await t(e,d,r),saveRememberLogin(i),document.getElementById("loginPassword").value=""}catch(e){console.error("Login verification error:",e);const t=String(e?.code||"");document.getElementById("loginError").innerText="auth/network-request-failed"===t?"\u7db2\u8def\u9023\u7dda\u5931\u6557\uff0c\u8acb\u78ba\u8a8d\u9023\u7dda\u5f8c\u518d\u8a66":"\u5e33\u865f\u4e0d\u5b58\u5728\u6216\u5bc6\u78bc\u932f\u8aa4",document.getElementById("loginError").classList.remove("hidden")}finally{document.getElementById("loginBtn").innerText="\u767b\u5165"}})}async function logout(){"function"==typeof syncUnsubscribe&&(syncUnsubscribe(),syncUnsubscribe=null),clearSensitiveBrowserStorage(),saveRememberLogin(!1),clearSessionRetryTimer(),sessionRetryAttempt=0;try{const{auth:e,signOut:t}=window.firebaseAPI;await t(e)}catch(e){console.error("Logout error:",e)}finally{location.reload()}}async function changeOwnPassword(){const e=document.getElementById("newPassword").value,t=document.getElementById("confirmNewPassword").value,n=document.getElementById("changePasswordError"),o=document.getElementById("changePasswordBtn");if(n.classList.add("hidden"),e.length<8||e.length>128)return n.textContent="\u5bc6\u78bc\u9577\u5ea6\u9700\u70ba 8\u2013128 \u78bc",void n.classList.remove("hidden");if(e!==t)return n.textContent="\u5169\u6b21\u8f38\u5165\u7684\u5bc6\u78bc\u4e0d\u4e00\u81f4",void n.classList.remove("hidden");o.disabled=!0,o.textContent="\u66f4\u65b0\u4e2d\u2026";try{const{functions:t,httpsCallable:n,auth:o}=window.firebaseAPI,a=n(t,"documentManagementChangeOwnPassword");await a({password:e}),await o.currentUser.getIdToken(!0),location.reload()}catch(e){console.error("Password change error:",e),n.textContent="\u5bc6\u78bc\u66f4\u65b0\u5931\u6557\uff0c\u8acb\u78ba\u8a8d App Check \u8207\u5f8c\u7aef\u529f\u80fd\u5df2\u90e8\u7f72",n.classList.remove("hidden")}finally{o.disabled=!1,o.textContent="\u66f4\u65b0\u5bc6\u78bc"}}async function openAccessModal(){isAdmin()&&(document.getElementById("accessModal").style.display="flex",await loadManagedAccounts())}function closeAccessModal(){document.getElementById("accessModal").style.display="none"}async function callDocumentFunction(e,t={}){const{functions:n,httpsCallable:o}=window.firebaseAPI;return o(n,e)(t)}async function createManagedAccount(){if(!isAdmin())return;const e=document.getElementById("newAccountEmployeeId"),t=document.getElementById("newAccountTemporaryPassword"),n=e.value.trim(),o=t.value;if(/^\d{4,12}$/.test(n))if(o.length<8||o.length>128)alert("\u81e8\u6642\u5bc6\u78bc\u9577\u5ea6\u9700\u70ba 8\u2013128 \u78bc\u3002");else try{const a=await callDocumentFunction("documentManagementCreateUser",{employeeId:n,temporaryPassword:o}),s=document.getElementById("temporaryCredential"),r=document.createElement("div");r.textContent=`\u5e33\u865f\uff1a${a.data.email}\n\u4e00\u6b21\u6027\u81e8\u6642\u5bc6\u78bc\uff1a${o}\n\u8acb\u5b89\u5168\u4ea4\u4ed8\u672c\u4eba\uff0c\u9996\u6b21\u767b\u5165\u6703\u5f37\u5236\u8b8a\u66f4\u3002`;const i=document.createElement("button");i.type="button",i.className="btn secondary",i.style.cssText="margin-top:8px;padding:5px 10px;",i.textContent="\u8907\u88fd\u5e33\u5bc6",i.addEventListener("click",()=>copyToClipboard(`\u5e33\u865f\uff1a${n}\n\u81e8\u6642\u5bc6\u78bc\uff1a${o}`)),s.replaceChildren(r,i),s.style.display="block",e.value="",t.value="",await loadManagedAccounts(!0)}catch(e){console.error("Create account error:",e),alert("\u5efa\u7acb\u5e33\u865f\u5931\u6557\uff1b\u82e5\u5e33\u865f\u5df2\u5b58\u5728\uff0c\u8acb\u6539\u7528\u300c\u52a0\u5165\u6b0a\u9650\u300d\u3002")}else alert("\u8acb\u8f38\u5165 4\u201312 \u4f4d\u6578\u5b57\u54e1\u5de5\u7de8\u865f\u3002")}function formatLastSignInTime(e){if(!e)return"\u5c1a\u672a\u767b\u5165";const t=new Date(e);if(Number.isNaN(t.getTime()))return"\u5c1a\u672a\u767b\u5165";const n=new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:!1}),o=Object.fromEntries(n.formatToParts(t).filter(e=>"literal"!==e.type).map(e=>[e.type,e.value]));return`${o.year}/${o.month}/${o.day} ${o.hour}:${o.minute}`}function createAccountStatusBadge(e,t){const n=document.createElement("span");return n.className=`account-status-badge ${t}`,n.textContent=e,n}function createAccountActionButton(e,t,n){const o=document.createElement("button");return o.type="button",o.className=`btn account-action ${t}`,o.textContent=e,o.addEventListener("click",n),o}function renderManagedAccountList(e){const t=document.getElementById("managedAccountList");if(t.replaceChildren(),0===e.length){const e=document.createElement("div");return e.className="account-list-message",e.textContent="\u76ee\u524d\u6c92\u6709\u5df2\u6388\u6b0a\u7684\u627f\u8fa6\u5e33\u865f\u3002",void t.appendChild(e)}e.forEach(e=>{const n=document.createElement("div");n.className="account-management-row";const o=document.createElement("div");o.className="account-details";const a=document.createElement("div");a.className="account-identity";const s=document.createElement("strong");s.textContent=e.employeeId||"\u672a\u77e5\u54e1\u7de8";const r=document.createElement("span");r.textContent=e.email||"\u7121\u96fb\u5b50\u90f5\u4ef6",a.append(s,r);const i=document.createElement("div");i.className="account-statuses",!1===e.authExists?i.append(createAccountStatusBadge("\u5e33\u865f\uff1a\u4e0d\u5b58\u5728","missing")):e.disabled?i.append(createAccountStatusBadge("\u5e33\u865f\uff1a\u5df2\u505c\u7528","disabled")):i.append(createAccountStatusBadge("\u5e33\u865f\uff1a\u4f7f\u7528\u4e2d","active")),i.append(createAccountStatusBadge(!1===e.active?"\u6b0a\u9650\uff1a\u5df2\u505c\u7528":"\u6b0a\u9650\uff1a\u5df2\u958b\u901a",!1===e.active?"disabled":"active"));const d=document.createElement("div");d.className="account-last-login",d.textContent=!1===e.authExists?"\u6700\u8fd1\u767b\u5165\uff1a\u7121\u767b\u5165\u5e33\u865f":`\u6700\u8fd1\u767b\u5165\uff1a${formatLastSignInTime(e.lastSignInTime)}`,o.append(a,i,d);const c=document.createElement("div");c.className="account-actions",!1!==e.authExists&&e.uid?(c.append(createAccountActionButton(e.disabled?"\u555f\u7528\u5e33\u865f":"\u505c\u7528\u5e33\u865f","secondary",()=>setManagedAccountDisabled(e.uid,!e.disabled))),c.append(createAccountActionButton("\u79fb\u9664\u6b0a\u9650","permission-soft",()=>removeAccessUser(e.email))),c.append(createAccountActionButton("\u522a\u9664\u5e33\u865f","danger-soft",()=>deleteManagedAccount(e.uid,e.email)))):c.append(createAccountActionButton("\u79fb\u9664\u5931\u6548\u7d00\u9304","danger-soft",()=>removeAccessUser(e.email))),n.append(o,c),t.appendChild(n)})}function showAccountManagementError(e){const t=document.getElementById("managedAccountList");t.replaceChildren();const n=document.createElement("div");n.className="account-list-message error",n.textContent=e,t.appendChild(n)}async function loadManagedAccounts(e=!1){if(!isAdmin())return;const t=document.getElementById("managedAccountList");let n=accountManagementCache.users;const o=Date.now()-accountManagementCache.fetchedAt<3e4;if(!e&&o)renderManagedAccountList(n);else{t.replaceChildren();const e=document.createElement("div");e.className="account-list-message",e.textContent="\u8f09\u5165\u4e2d\u2026",t.appendChild(e)}try{if(e||!o){const e=await callDocumentFunction("documentManagementListUsers");n=Array.isArray(e.data.users)?e.data.users:[],n.sort((e,t)=>String(e.employeeId||"").localeCompare(String(t.employeeId||""))),accountManagementCache={users:n,fetchedAt:Date.now()}}renderManagedAccountList(n)}catch(e){console.error("Managed account list error:",e),showAccountManagementError("\u5e33\u865f\u8207\u6b0a\u9650\u8b80\u53d6\u5931\u6557\uff0c\u8acb\u78ba\u8a8d App Check \u8207 Cloud Functions \u5df2\u90e8\u7f72\u3002")}}async function setManagedAccountDisabled(e,t){if(isAdmin()&&confirm(`\u78ba\u5b9a${t?"\u505c\u7528":"\u555f\u7528"}\u9019\u500b\u5e33\u865f\uff1f`))try{await callDocumentFunction("documentManagementSetUserDisabled",{uid:e,disabled:t}),await loadManagedAccounts(!0),showToast(t?"\u5e33\u865f\u5df2\u505c\u7528":"\u5e33\u865f\u5df2\u555f\u7528")}catch(e){console.error("Account status error:",e),alert("\u5e33\u865f\u72c0\u614b\u66f4\u65b0\u5931\u6557\u3002")}}async function deleteManagedAccount(e,t){if(isAdmin()&&confirm(`\u78ba\u5b9a\u6c38\u4e45\u522a\u9664 ${t}\uff1f\u6b64\u64cd\u4f5c\u7121\u6cd5\u5fa9\u539f\u3002`))try{await callDocumentFunction("documentManagementDeleteUser",{uid:e}),await loadManagedAccounts(!0),showToast("\u5e33\u865f\u8207\u7cfb\u7d71\u6b0a\u9650\u5df2\u522a\u9664")}catch(e){console.error("Delete account error:",e),alert("\u5e33\u865f\u522a\u9664\u5931\u6557\u3002")}}async function addAccessUser(){if(!isAdmin())return;const e=document.getElementById("accessEmployeeId"),t=e.value.trim();if(!/^\d{4,12}$/.test(t))return void alert("\u8acb\u8f38\u5165 4\u201312 \u4f4d\u6578\u5b57\u54e1\u5de5\u7de8\u865f\u3002");const n=`${t}@sinotech.com`.toLowerCase();try{const{db:o,doc:a,setDoc:s}=window.firebaseAPI;await s(a(o,"document_management_access",n),{employeeId:t,email:n,role:"staff",active:!0}),e.value="",await loadManagedAccounts(!0),showToast(`\u5df2\u958b\u901a ${t} \u7684\u7cfb\u7d71\u6b0a\u9650`)}catch(e){console.error("Add access error:",e),alert("\u52a0\u5165\u7cfb\u7d71\u6b0a\u9650\u5931\u6557\uff0c\u8acb\u78ba\u8a8d\u8a72\u5e33\u865f\u5df2\u5b58\u5728\u4e14\u7ba1\u7406\u54e1\u6b0a\u9650\u6709\u6548\u3002")}}async function removeAccessUser(e){if(isAdmin()&&confirm(`\u78ba\u5b9a\u79fb\u9664 ${e} \u7684\u767c\u6587\u7cfb\u7d71\u6b0a\u9650\uff1f\u5e33\u865f\u672c\u8eab\u4e0d\u6703\u522a\u9664\u3002`))try{const{db:t,doc:n,deleteDoc:o}=window.firebaseAPI;await o(n(t,"document_management_access",String(e))),await loadManagedAccounts(!0),showToast("\u5df2\u79fb\u9664\u767c\u6587\u7cfb\u7d71\u6b0a\u9650")}catch(e){console.error("Remove access error:",e),alert("\u79fb\u9664\u7cfb\u7d71\u6b0a\u9650\u5931\u6557\u3002")}}function clearDoneDocsCache(){doneDocsLoadedAll=!1,doneDocsPageHasNext=!1,doneDocsPageCursors=[null,null],doneDocsPageCache.clear(),doneDocsScopedQuery=null,statsCountCache.clear()}async function loadDoneDocsPage(e=1,t=!1){if(!window.firebaseAPI||doneDocsLoadedAll)return!1;const n=Math.max(1,Number(e)||1),o=doneDocsPageCache.get(n);if(o&&!t)return doneDocs=o.items.slice(),doneDocsPageHasNext=o.hasNext,doneDocsScopedQuery=null,currentPage=n,!0;if(n>1&&!doneDocsPageCursors[n])return!1;if(doneDocsPageLoadPromise)return doneDocsPageLoadPromise;const{db:a,collection:s,query:r,where:i,orderBy:d,documentId:c,limit:l,startAfter:u,getDocs:m}=window.firebaseAPI;return doneDocsPageLoadPromise=(async()=>{try{const buildQuery=e=>{const t=[i("status","==","\u5df2\u767c\u6587")];e&&t.push(d(c(),"desc"));const o=doneDocsPageCursors[n];return o&&t.push(u(o)),t.push(l(doneDocsPageSize)),r(s(a,"docs"),...t)};let e;try{e=await m(buildQuery(doneDocsUseDocumentIdOrder))}catch(t){if(!doneDocsUseDocumentIdOrder||"failed-precondition"!==t?.code)throw t;console.warn("Falling back to default completed-document ordering:",t),doneDocsUseDocumentIdOrder=!1,e=await m(buildQuery(!1))}const t=e.docs.map(e=>{const t=e.data();return{...t,docNo:t.docNo||e.id}});normalizeDates(t),t.sort((e,t)=>(t.doneTimestamp||0)-(e.doneTimestamp||0));const o=t.length===doneDocsPageSize&&n*doneDocsPageSize<doneDocsCount;return doneDocs=t,doneDocsPageHasNext=o,doneDocsScopedQuery=null,currentPage=n,doneDocsPageCache.set(n,{items:t.slice(),hasNext:o}),e.docs.length&&(doneDocsPageCursors[n+1]=e.docs[e.docs.length-1]),!0}catch(e){return console.error("Error loading completed-document page:",e),showToast("\u6b77\u53f2\u516c\u6587\u8f09\u5165\u5931\u6557\uff0c\u8acb\u7a0d\u5f8c\u91cd\u8a66"),!1}finally{doneDocsPageLoadPromise=null}})(),doneDocsPageLoadPromise}async function updateDocInCloud(e,t){if(!window.firebaseAPI)return!1;const{db:n,doc:o,setDoc:a}=window.firebaseAPI;try{return await a(o(n,"docs",String(e)),t,{merge:!0}),Object.prototype.hasOwnProperty.call(t,"status")&&clearDoneDocsCache(),["doneTimestamp","sendDate","displayDate"].some(e=>Object.prototype.hasOwnProperty.call(t,e))&&statsCountCache.clear(),!0}catch(e){return console.error("Error updating doc:",e),!1}}async function setDocInCloud(e,t){if(!window.firebaseAPI)return;const{db:n,doc:o,setDoc:a}=window.firebaseAPI;try{await a(o(n,"docs",String(e)),t),"\u5df2\u767c\u6587"===t?.status&&clearDoneDocsCache()}catch(e){console.error("Error setting doc:",e)}}async function deleteDocInCloud(e){if(!window.firebaseAPI)return;const{db:t,doc:n,deleteDoc:o}=window.firebaseAPI,a="\u5df2\u767c\u6587"===getDocByNo(e)?.status;try{await o(n(t,"docs",String(e))),a&&clearDoneDocsCache()}catch(e){console.error("Error deleting doc:",e)}}async function saveBatchToCloud(e){if(!window.firebaseAPI)return;const{db:t,doc:n,writeBatch:o}=window.firebaseAPI;for(let a=0;a<e.length;a+=500){const s=e.slice(a,a+500);try{const e=o(t);s.forEach(o=>{o.docNo&&e.set(n(t,"docs",String(o.docNo)),o,{merge:!0})}),await e.commit()}catch(e){console.error("Error committing batch:",e)}}e.some(e=>"\u5df2\u767c\u6587"===e?.status)&&clearDoneDocsCache()}async function loadDataAndRender(e=!1){const t=await fetchFromCloud(e);return t&&t.success?(docs=t.data,normalizeDates(docs),setupEvents(),initFiltersAndEvents(),render(),{success:!0}):t}let isEventsSetup=!1;function setupEvents(){if(isEventsSetup)return;isEventsSetup=!0;const e=document.getElementById("tbody");e&&(e.addEventListener("click",e=>{const t=e.target.closest("[data-action]");if(!t||"INPUT"===e.target.tagName||"SELECT"===e.target.tagName)return;const n=t.dataset.action,o=t.dataset.docno;"openDateQuickModal"===n?openDateQuickModal(o):"openDateQuickModalDisplay"===n?openDateQuickModal(o,"display"):"openCompare"===n?openCompare(o):"openNoteEditor"===n?openNoteEditor(t):"deleteDoc"===n?deleteDoc(o):"copyDocNo"===n&&o?copyToClipboard(o):"setFilter"===n&&setFilter(t.dataset.filter,t)}),e.addEventListener("change",e=>{if(!e.target.dataset.action)return;const t=e.target.dataset.action,n=e.target.dataset.docno,o=e.target.value;"updateSend"===t?updateSend(n,o):"updateDisplay"===t?updateDisplay(n,o):"changeStatus"===t?changeStatus(n,o):"updateNote"===t&&saveInlineNote(e.target)}),e.addEventListener("focusout",e=>{e.target.matches("input.note")&&scheduleNoteLayout()}));const t=document.querySelector(".sidebar");t&&(t.addEventListener("click",e=>{const t=e.target.closest('[data-action="setFilter"]');t&&setFilter(t.dataset.filter,t)}),t.addEventListener("mouseleave",()=>{t.scrollTo({top:0,behavior:"smooth"})}))}function normalizeDates(e){e.forEach(e=>{if(e&&"object"==typeof e&&(["sendDate","displayDate"].forEach(t=>{if(e[t]=String(e[t]??""),e[t]&&e[t].includes("T")){const n=new Date(e[t]);isNaN(n)||(e[t]=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0"))}}),e.doneTime=String(e.doneTime??""),"\u5df2\u767c\u6587"===e.status&&e.doneTime))if(e.doneTime.includes("\u4e0a\u5348")||e.doneTime.includes("\u4e0b\u5348")){const t=e.doneTime.match(/(\d+)\/(\d+)\/(\d+)\s*(\u4e0a\u5348|\u4e0b\u5348)(\d+):(\d+):(\d+)/);if(t){let n=Number(t[5]);"\u4e0b\u5348"===t[4]&&n<12&&(n+=12),"\u4e0a\u5348"===t[4]&&12===n&&(n=0),e.doneTimestamp=new Date(`${t[1]}-${String(t[2]).padStart(2,"0")}-${String(t[3]).padStart(2,"0")} ${String(n).padStart(2,"0")}:${t[6]}`).getTime(),e.doneTime=`${t[1]}/${String(t[2]).padStart(2,"0")}/${String(t[3]).padStart(2,"0")} ${String(n).padStart(2,"0")}:${String(t[6]).padStart(2,"0")}`}}else{const t=new Date(e.doneTime);isNaN(t)||(e.doneTimestamp=t.getTime(),e.doneTime=t.getFullYear()+"/"+String(t.getMonth()+1).padStart(2,"0")+"/"+String(t.getDate()).padStart(2,"0")+" "+String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0"))}})}let docs=[],currentFilter="pending",selectedForecastDate="",pendingImportPlan=null,currentPage=1,sortState={key:"",direction:"asc"},linkMode=localStorage.getItem("dispatch_link_mode")||"auto";const pageSize=20,doneDocsPageSize=50,internalSinoSignHost="iiseng.sinotech-eng.com",externalSinoSignHost="web.sinotech-eng.com",dispatchListPath="/SinoForm/Doc/Dispatch",dispatchDetailPath="/SinoForm/Doc/Dispatch1/",signEditPath="/SinoSign/Form/Edit/",myReviewPath="/SinoSign/#/MyReview";function getLocalDateString(e=new Date){return e.getFullYear()+"-"+String(e.getMonth()+1).padStart(2,"0")+"-"+String(e.getDate()).padStart(2,"0")}function getLocalDateTimestamp(e,t=!1){const[n,o,a]=e.split("-").map(Number);return new Date(n,o-1,a,t?23:0,t?59:0,t?59:0,t?999:0).getTime()}function getDoneInfo(){const e=new Date;return{timestamp:e.getTime(),display:e.getFullYear()+"/"+String(e.getMonth()+1).padStart(2,"0")+"/"+String(e.getDate()).padStart(2,"0")+" "+String(e.getHours()).padStart(2,"0")+":"+String(e.getMinutes()).padStart(2,"0")}}function escapeHTML(e){return String(e??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;")}function cleanBoundedText(e,t){return String(e??"").replace(/[\u0000-\u001F\u007F]/g," ").trim().slice(0,t)}function normalizeDocNo(e){const t=String(e??"").trim();return/^\d{10}$/.test(t)?t:""}function normalizeDateValue(e){const t=String(e??"").trim();return""===t||/^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(t)?t:""}function isAllowedBusinessUrl(e){if(!e)return!0;try{const t=new URL(String(e));return!("https:"!==t.protocol&&"http:"!==t.protocol||t.hostname!==internalSinoSignHost&&t.hostname!==externalSinoSignHost)}catch(e){return!1}}function normalizeImportItem(e,t=0){if(!e||"object"!=typeof e||Array.isArray(e))return null;const n=normalizeDocNo(e.docNo),o=cleanBoundedText(e.subject,500),a=String(e.url??"").trim().slice(0,2e3);return n&&o&&isAllowedBusinessUrl(a)?{projectNo:cleanBoundedText(e.projectNo,50),docNo:n,subject:o,handler:cleanBoundedText(e.handler,100),url:a,sortOrder:Number.isInteger(e.sortOrder)&&e.sortOrder>=0?e.sortOrder:t+1}:null}function normalizeBackupRecord(e,t=0){const n=normalizeImportItem(e,t);if(!n)return null;const o="\u5df2\u767c\u6587"===e.status?"\u5df2\u767c\u6587":"\u5f85\u767c"===e.status?"\u5f85\u767c":null;if(!o)return null;const a=Number(e.doneTimestamp??0);return!Number.isSafeInteger(a)||a<0?null:{...n,sendDate:normalizeDateValue(e.sendDate),displayDate:normalizeDateValue(e.displayDate),status:o,doneTime:cleanBoundedText(e.doneTime,50),doneTimestamp:a,note:cleanBoundedText(e.note,2e3)}}function setSafeImportHTML(e){const t=document.getElementById("importText"),n=(new DOMParser).parseFromString(String(e??""),"text/html"),o=document.createDocumentFragment(),a=new Set(["DIV","P","TR","LI","SECTION","ARTICLE","HEADER"]);function appendSafeNode(e,t){if(e.nodeType!==Node.TEXT_NODE){if(e.nodeType===Node.ELEMENT_NODE)if("BR"!==e.tagName){if("A"===e.tagName){const n=e.getAttribute("href")||"";if(isAllowedBusinessUrl(n)){const o=document.createElement("a");o.href=n,o.textContent=e.textContent||"",o.rel="noopener noreferrer",t.appendChild(o)}else t.appendChild(document.createTextNode(e.textContent||""))}else[...e.childNodes].forEach(e=>appendSafeNode(e,t));a.has(e.tagName)&&t.appendChild(document.createElement("br"))}else t.appendChild(document.createElement("br"))}else t.appendChild(document.createTextNode(e.textContent||""))}[...n.body.childNodes].forEach(e=>appendSafeNode(e,o)),t.replaceChildren(o)}function normalizeText(e){return String(e??"").toLowerCase().replace(/\s+/g,"")}function getEffectiveLinkMode(){return"auto"!==linkMode?linkMode:location.hostname===internalSinoSignHost?"internal":"external"}function getSmartUrl(e){if(!e)return"";try{const t=new URL(e);return t.hostname!==internalSinoSignHost&&t.hostname!==externalSinoSignHost||!t.pathname.startsWith("/SinoSign/Form/Edit/")?e:(t.protocol="https:",t.hostname="internal"===getEffectiveLinkMode()?internalSinoSignHost:externalSinoSignHost,"internal"===getEffectiveLinkMode()&&(t.protocol="http:"),t.toString())}catch(t){return e}}function getSmartBaseUrl(){return"internal"===getEffectiveLinkMode()?`http://${internalSinoSignHost}`:`https://${externalSinoSignHost}`}function extractFormId(e){if(!e)return"";try{const t=new URL(e).pathname.match(/\/(?:SinoSign\/Form\/Edit|SinoForm\/Doc\/Dispatch1)\/([^/?#]+)/i);return t?t[1]:""}catch(t){const n=String(e).match(/\/(?:SinoSign\/Form\/Edit|SinoForm\/Doc\/Dispatch1)\/([^/?#]+)/i);return n?n[1]:""}}function getSignEditUrl(e){const t=extractFormId(e);return t?`${getSmartBaseUrl()}${signEditPath}${t}`:getSmartUrl(e)}function getDispatchDetailUrl(e){const t=extractFormId(e);return t?`${getSmartBaseUrl()}${dispatchDetailPath}${t}`:""}function getDispatchListUrl(){return`${getSmartBaseUrl()}${dispatchListPath}`}function getMyReviewUrl(){return`${getSmartBaseUrl()}${myReviewPath}`}function getLinkModeLabel(){return"internal"===getEffectiveLinkMode()?"\u516c\u53f8\u5167\u9023\u7d50":"\u516c\u53f8\u5916\u9023\u7d50"}let toastQueue=[],isToastShowing=!1;function showToast(e){toastQueue.push(e),processToastQueue()}function processToastQueue(){if(isToastShowing||0===toastQueue.length)return;isToastShowing=!0;const e=toastQueue.shift();let t=document.getElementById("toast");t||(t=document.createElement("div"),t.id="toast",t.className="toast",document.body.appendChild(t)),t.textContent=e,t.offsetWidth,t.classList.add("show"),setTimeout(()=>{t.classList.remove("show"),setTimeout(()=>{isToastShowing=!1,processToastQueue()},400)},2200)}function save(){console.warn("save() is deprecated. Using direct Firestore updates instead.")}async function copyToClipboard(e){if(e)try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(String(e));else{const t=document.createElement("textarea");t.value=String(e),t.style.position="fixed",t.style.opacity="0",document.body.appendChild(t),t.select(),document.execCommand("copy"),document.body.removeChild(t)}showToast(`\u5df2\u8907\u88fd\u8868\u55ae\u7de8\u865f\uff1a${e}`)}catch(t){console.error("Failed to copy text: ",t),showToast(`\u8907\u88fd\u5931\u6557\uff1a${e}`)}}function setLinkMode(e){linkMode=e,localStorage.setItem("dispatch_link_mode",linkMode),render(),showToast("auto"===linkMode?`\u5df2\u5207\u56de\u81ea\u52d5\u6a21\u5f0f\uff0c\u76ee\u524d\u4f7f\u7528${getLinkModeLabel()}`:`\u5df2\u5207\u63db\u70ba${getLinkModeLabel()}`)}function openDispatchList(){window.open(getDispatchListUrl(),"_blank","noopener")}function openMyReview(){window.open(getMyReviewUrl(),"_blank","noopener")}function getDocByNo(e){return docs.find(t=>String(t.docNo)===String(e))||doneDocs.find(t=>String(t.docNo)===String(e))}async function loadImportedDocMatches(e){if(!window.firebaseAPI)return!1;const t=[...new Set((Array.isArray(e)?e:[]).map(normalizeDocNo).filter(Boolean))].filter(e=>!getDocByNo(e));if(!t.length)return!0;const{db:n,collection:o,query:a,where:s,documentId:r,getDocs:i}=window.firebaseAPI;if(!(n&&o&&a&&s&&r&&i))return console.error("Targeted import lookup is unavailable: incomplete Firebase API."),!1;try{const e=30;for(let d=0;d<t.length;d+=e){const c=t.slice(d,d+e),l=a(o(n,"docs"),s(r(),"in",c)),u=await i(l),m=[];u.forEach(e=>{const t=e.data();m.push({...t,docNo:t.docNo||e.id})}),normalizeDates(m),m.forEach(e=>{getDocByNo(e.docNo)||("\u5df2\u767c\u6587"===e.status?doneDocs.push(e):docs.push(e))})}return!0}catch(e){return console.error("Targeted import document lookup failed:",e),!1}}function openCompare(e){const t=getDocByNo(e);if(!t)return void alert("\u627e\u4e0d\u5230\u8cc7\u6599\u3002");const n=getSignEditUrl(t.url),o=getDispatchDetailUrl(t.url);o&&n?(window.open(o,"_blank","noopener"),window.open(n,"_blank","noopener"),showToast("\u5df2\u958b\u555f\u767c\u6587\u4f5c\u696d\u8207\u96fb\u5b50\u8868\u55ae\u5c0d\u7167")):alert("\u9019\u7b46\u8cc7\u6599\u6c92\u6709\u53ef\u8fa8\u8b58\u7684\u8868\u55ae\u9023\u7d50\uff0c\u7121\u6cd5\u958b\u555f\u5c0d\u7167\u3002")}function setSort(e){sortState.key===e?sortState.direction="asc"===sortState.direction?"desc":"asc":sortState={key:e,direction:"doneTime"===e?"desc":"asc"},currentPage=1,render()}function clearSearch(){const e=document.getElementById("search");e&&(e.value=""),exactSearchDoc=null,exactSearchDocNo="";const t=document.getElementById("clearSearchBtn");t&&t.classList.remove("active"),currentPage=1,render(),e&&e.focus()}function getCheckedDocNos(){return[...document.querySelectorAll(".batch-check:checked")].map(e=>e.dataset.docno)}async function setQuickDate(e){const t=document.getElementById("doneStartDate"),n=document.getElementById("doneEndDate"),o=new Date,formatDate=e=>e.getFullYear()+"-"+String(e.getMonth()+1).padStart(2,"0")+"-"+String(e.getDate()).padStart(2,"0");if("all"===e)t.value="",n.value="";else if("today"===e){const e=formatDate(o);t.value=e,n.value=e}else if("week"===e){const e=new Date(o),a=e.getDay(),s=e.getDate()-a+(0===a?-6:1);e.setDate(s);const r=new Date(e);r.setDate(e.getDate()+6),t.value=formatDate(e),n.value=formatDate(r)}else if("month"===e){const e=new Date(o.getFullYear(),o.getMonth(),1),a=new Date(o.getFullYear(),o.getMonth()+1,0);t.value=formatDate(e),n.value=formatDate(a)}document.querySelectorAll(".quick-date").forEach(e=>{e.classList.remove("blue"),e.classList.add("muted-btn")});const a=document.querySelector(`.quick-date[data-range="${e}"]`);a&&(a.classList.remove("muted-btn"),a.classList.add("blue")),"all"===e||doneDocsLoadedAll||(setStartupLoader(!0,"\u8f09\u5165\u5b8c\u6574\u6b77\u53f2\u4ee5\u5957\u7528\u65e5\u671f\u7be9\u9078..."),await loadAllDoneDocs(),setStartupLoader(!1),currentPage=1),render()}function clearQuickDateHighlight(){document.querySelectorAll(".quick-date").forEach(e=>{e.classList.remove("blue"),e.classList.add("muted-btn")})}async function setFilter(e,t){window.isManualNav=!0,currentFilter=e,selectedForecastDate="",currentPage=1,doneDocsScopedQuery=null;const n=document.getElementById("search");n&&(n.value=""),exactSearchDoc=null,exactSearchDocNo="",document.getElementById("clearSearchBtn")?.classList.remove("active"),document.querySelectorAll(".nav").forEach(e=>e.classList.remove("active")),t.classList.add("active");const o=document.querySelector(".sidebar"),a=document.getElementById("mobileOverlay");o&&o.classList.contains("mobile-open")&&(o.classList.remove("mobile-open"),a&&a.classList.remove("active")),document.getElementById("pageTitle").innerText={pending:"\u5c1a\u5f85\u767c\u6587",nodate:"\u672a\u8a2d\u5b9a\u65e5\u671f",today:"\u4eca\u65e5\u5f85\u767c",overdue:"\u5df2\u903e\u671f",done:"\u7d2f\u8a08\u5df2\u767c"}[e];const s=document.getElementById("doneFilterArea"),r=document.getElementById("excelExportArea");if(r&&(r.style.display="done"===e?"inline-block":"none"),s&&(s.style.display="done"===e?"flex":"none"),"done"===e&&!doneDocsLoadedAll){const e=document.getElementById("fullScreenLoader");e&&(document.getElementById("fsLoaderText").innerText="\u8f09\u5165\u6700\u8fd1 50 \u7b46\u6b77\u53f2\u516c\u6587\u4e2d...",e.classList.remove("hidden")),await loadDoneDocsPage(1),e&&e.classList.add("hidden")}render()}function filterForecastDate(e){currentFilter="forecast",selectedForecastDate=e,currentPage=1,document.querySelectorAll(".nav").forEach(e=>e.classList.remove("active"));const t=new Date(e+"T00:00:00");document.getElementById("pageTitle").innerText=`${t.getMonth()+1}\u6708${t.getDate()}\u65e5\uff08\u9031${["\u65e5","\u4e00","\u4e8c","\u4e09","\u56db","\u4e94","\u516d"][t.getDay()]}\uff09\u5f85\u767c\u516c\u6587`,document.getElementById("doneFilterArea").style.display="none",document.getElementById("excelExportArea").style.display="none",render()}function openImport(){document.getElementById("importModal").style.display="flex",setTimeout(()=>document.getElementById("importText").focus(),0)}function closeImport(){document.getElementById("importModal").style.display="none"}function cleanLine(e){return e.replace(/\*\*/g,"").replace(/\u51fd``/g,"").replace(/\[|\]/g,"").replace(/\(https?:\/\/[^\s]+\)/g,"").replace(/https?:\/\/[^\s]+/g,"").replace(/\s+/g," ").trim()}async function confirmImport(){const e=document.getElementById("fullScreenLoader");if(isFirstSync&&(e&&(document.getElementById("fsLoaderText").innerText="\u96f2\u7aef\u8cc7\u6599\u521d\u59cb\u5316\u4e2d\uff0c\u8acb\u7a0d\u5019...",e.classList.remove("hidden")),await waitForFirstSync()),e&&e.classList.add("hidden"),isFirebaseError){alert("\u26a0\ufe0f \u96f2\u7aef\u9023\u7dda\u6b0a\u9650\u5df2\u904e\u671f\u6216\u9a57\u8b49\u5931\u6557\uff0c\u8acb\u5148\u91cd\u65b0\u767b\u5165\u5f8c\u518d\u57f7\u884c\u532f\u5165\uff0c\u907f\u514d\u516c\u6587\u6bd4\u5c0d\u932f\u8aa4\uff01");const e=document.getElementById("loginModal");return void(e&&e.classList.remove("hidden"))}const t=document.getElementById("importText"),n=t.innerHTML,o=t.innerText;if(!o.trim())return void alert("\u5c1a\u672a\u8cbc\u4e0a\u4efb\u4f55\u8cc7\u6599\uff0c\u672a\u57f7\u884c\u532f\u5165\u3002");const a=[...(new DOMParser).parseFromString(n,"text/html").querySelectorAll("a")],s=[];function takeMatchingUrl(e){const t=s.find(t=>!t.used&&t.text===e)||s.find(t=>!t.used&&(e.includes(t.text)||t.text.includes(e)));return t?(t.used=!0,t.href):""}a.forEach(e=>{const t=cleanLine(e.innerText),n=e.href;t&&n&&isAllowedBusinessUrl(n)&&s.push({text:t,href:n,used:!1})});let r=o.split("\n").map(e=>cleanLine(e)).filter(e=>e&&"\u51fd"!==e);const i=[];let d=[];const c=new Set;if(pendingImportJSON){if(!Array.isArray(pendingImportJSON)||pendingImportJSON.length>5e3)return pendingImportJSON=null,void alert("\u81ea\u52d5\u532f\u5165\u8cc7\u6599\u683c\u5f0f\u932f\u8aa4\u6216\u7b46\u6578\u8d85\u904e\u4e0a\u9650\u3002");if(d=pendingImportJSON.map((e,t)=>normalizeImportItem(e,t)),d.some(e=>!e))return pendingImportJSON=null,void alert("\u81ea\u52d5\u532f\u5165\u8cc7\u6599\u5305\u542b\u4e0d\u5408\u6cd5\u6b04\u4f4d\uff0c\u5df2\u62d2\u7d55\u532f\u5165\u3002");d.forEach(e=>{i.push(e.docNo),c.add(e.docNo)}),pendingImportJSON=null}else{let e="\u7e3d\u767c";for(let t=0;t<r.length;t++)if("\u7e3d\u6a94"!==r[t])if("\u7e3d\u767c"!==r[t])if(!/^\d{4}$/.test(r[t])||t+1<r.length&&/^\d{4}\/\d{2}\/\d{2}$/.test(r[t+1])){if(/^[A-Z0-9]+$/.test(r[t])){if("\u7e3d\u767c"!==e)continue;const n=r[t],o=r[t+2]||"",a=o.replace(/[^\d]/g,"");let s="",l="",u="";for(let e=t+3;e<t+8&&e<r.length;e++)if(r[e].length>=8&&!s)s=r[e],u=takeMatchingUrl(s);else if(/^[\u4e00-\u9fa5]{2,4}$/.test(r[e])){l=r[e];break}if(a&&s&&!o.includes("-")&&10===a.length){if(c.has(a))continue;c.add(a),i.push(a);const e=i.length;d.push({projectNo:n,docNo:a,subject:s,handler:l,url:u,sortOrder:e})}}}else e="\u5176\u4ed6";else e="\u7e3d\u767c";else e="\u5176\u4ed6"}if(d=d.map((e,t)=>normalizeImportItem(e,t)).filter(Boolean),i.length=0,d.forEach(e=>i.push(e.docNo)),0===i.length)return void alert("\u672a\u89e3\u6790\u5230\u6709\u6548\u7684\u767c\u6587\u8cc7\u6599\uff0c\u672a\u8b8a\u66f4\u4efb\u4f55\u65e2\u6709\u8cc7\u6599\u3002\u8acb\u78ba\u8a8d\u8cbc\u4e0a\u7684\u5167\u5bb9\u683c\u5f0f\u662f\u5426\u6b63\u78ba\u3002");if(!doneDocsLoadedAll){e&&(document.getElementById("fsLoaderText").innerText="\u6bd4\u5c0d\u672c\u6b21\u532f\u5165\u7684\u516c\u6587\u7de8\u865f...",e.classList.remove("hidden"));const t=await loadImportedDocMatches(i);if(e&&e.classList.add("hidden"),!t)return void alert("\u672c\u6b21\u532f\u5165\u7684\u65e2\u6709\u516c\u6587\u6bd4\u5c0d\u5931\u6557\uff0c\u70ba\u907f\u514d\u91cd\u8907\u65b0\u589e\uff0c\u5df2\u4e2d\u6b62\u532f\u5165\u3002\u8acb\u78ba\u8a8d\u7db2\u8def\u9023\u7dda\u5f8c\u518d\u8a66\u4e00\u6b21\u3002")}const l=new Set(i.map(String)),u=d.filter(e=>!getDocByNo(e.docNo)),m=d.filter(e=>getDocByNo(e.docNo)),p=docs.filter(e=>"\u5f85\u767c"===e.status&&!l.has(String(e.docNo)));pendingImportPlan={parsedItems:d,newItems:u,existingItems:m,autoDoneItems:p,importedSet:l},document.getElementById("previewAddedCount").innerText=u.length,document.getElementById("previewExistingCount").innerText=m.length,document.getElementById("previewAutoDoneCount").innerText=p.length,fillPreviewList("previewAddedList",u),fillPreviewList("previewExistingList",m),fillPreviewList("previewAutoDoneList",p),document.getElementById("importPreviewModal").style.display="flex"}function fillPreviewList(e,t){const n=document.getElementById(e);n.innerHTML="",t.forEach(e=>{const t=document.createElement("div");t.textContent=`${e.docNo||"\u7121\u8868\u55ae\u7de8\u865f"}\u3000${e.subject||""}`,n.appendChild(t)})}function closeImportPreview(){pendingImportPlan=null,document.getElementById("importPreviewModal").style.display="none"}function executeImport(){if(!pendingImportPlan)return void alert("\u6c92\u6709\u53ef\u57f7\u884c\u7684\u540c\u6b65\u5167\u5bb9\u3002");const e=[];pendingImportPlan.parsedItems.forEach(t=>{const n=getDocByNo(t.docNo);if(n)return n.sortOrder=t.sortOrder,t.url&&(n.url=t.url),void e.push(n);const o={projectNo:t.projectNo,docNo:t.docNo,subject:t.subject,handler:t.handler,sendDate:"",displayDate:"",status:"\u5f85\u767c",doneTime:"",doneTimestamp:0,note:"",url:t.url,sortOrder:t.sortOrder};docs.push(o),e.push(o)}),pendingImportPlan.autoDoneItems.forEach(t=>{const n=docs.find(e=>e.docNo===t.docNo);if(n&&"\u5f85\u767c"===n.status){const t=getDoneInfo();n.status="\u5df2\u767c\u6587",n.doneTimestamp=t.timestamp,n.doneTime=t.display;let o=docs.indexOf(n);o>-1&&docs.splice(o,1),doneDocs.find(e=>String(e.docNo)===String(n.docNo))||(doneDocs.push(n),doneDocsCount++),e.push(n)}});const t=pendingImportPlan.newItems.length,n=pendingImportPlan.autoDoneItems.length;docs.some(e=>"\u5df2\u767c\u6587"!==e.status&&!e.sendDate)&&(currentFilter="nodate",selectedForecastDate="",currentPage=1,document.querySelectorAll(".nav").forEach(e=>e.classList.remove("active")),document.getElementById("navNodate").classList.add("active"),document.getElementById("pageTitle").innerText="\u672a\u8a2d\u5b9a\u65e5\u671f",document.getElementById("doneFilterArea").style.display="none",document.getElementById("excelExportArea").style.display="none"),saveBatchToCloud(e),render(),document.getElementById("importText").innerHTML="",document.getElementById("importPreviewModal").style.display="none",pendingImportPlan=null,closeImport(),alert(`\u540c\u6b65\u5b8c\u6210\n\n\u65b0\u589e\uff1a${t} \u7b46\n\u81ea\u52d5\u5b8c\u6210\uff1a${n} \u7b46`)}async function exportBackup(){if(!doneDocsLoadedAll){const e=document.getElementById("fullScreenLoader");e&&(document.getElementById("fsLoaderText").innerText="\u8f09\u5165\u6b77\u53f2\u8cc7\u6599\u4e2d...",e.classList.remove("hidden")),await loadAllDoneDocs(),e&&e.classList.add("hidden")}const e=[...docs,...doneDocs],t=JSON.stringify(e,null,2),n=new Blob([t],{type:"application/json"}),o=document.createElement("a"),a=new Date,s="\u7e3d\u6536\u767c\u5099\u4efd_"+a.getFullYear()+String(a.getMonth()+1).padStart(2,"0")+String(a.getDate()).padStart(2,"0")+"_"+String(a.getHours()).padStart(2,"0")+String(a.getMinutes()).padStart(2,"0")+".json";o.href=URL.createObjectURL(n),o.download=s,o.click()}function importBackup(e){const t=e.target.files[0];if(!t)return;const n=new FileReader;n.onload=function(e){try{const t=JSON.parse(e.target.result);if(!Array.isArray(t))return void alert("\u5099\u4efd\u683c\u5f0f\u932f\u8aa4");if(t.length>1e4)return void alert("\u5099\u4efd\u7b46\u6578\u8d85\u904e 10,000 \u7b46\u5b89\u5168\u4e0a\u9650\u3002");const n=t.map((e,t)=>normalizeBackupRecord(e,t));if(n.some(e=>!e))return void alert("\u5099\u4efd\u6a94\u5305\u542b\u4e0d\u5408\u6cd5\u3001\u7f3a\u6f0f\u6216\u975e\u672c\u7cfb\u7d71\u6b04\u4f4d\uff0c\u5df2\u62d2\u7d55\u532f\u5165\u3002");if(!confirm(`\u78ba\u5b9a\u532f\u5165 ${n.length} \u7b46\u8cc7\u6599\uff1f\n\u540c\u6587\u865f\u8cc7\u6599\u5c07\u88ab\u8986\u84cb\u3002`))return;saveBatchToCloud(n).then(()=>{alert("\u5099\u4efd\u532f\u5165\u5b8c\u6210\uff0c\u5c07\u91cd\u65b0\u8f09\u5165\u756b\u9762"),window.location.reload()})}catch(e){console.error("Import error:",e),alert("JSON\u683c\u5f0f\u932f\u8aa4\u6216\u5beb\u5165\u5931\u6557\uff1a"+e.message)}},n.readAsText(t)}function render(){const e=document.getElementById("tbody");e.innerHTML="";const t=document.createDocumentFragment(),n="done"===currentFilter;document.querySelectorAll(".done-column").forEach(e=>{e.style.display=n?"":"none"}),document.querySelectorAll(".done-cell").forEach(e=>{e.style.display=n?"":"none"});const o=getLocalDateString(new Date),a=normalizeText(document.getElementById("search").value||""),s=document.getElementById("doneStartDate")?.value||"",r=document.getElementById("doneEndDate")?.value||"";let i=0,d=0,c=0,l=0;docs.forEach(e=>{"\u5df2\u767c\u6587"!==e.status&&i++,"\u5df2\u767c\u6587"===e.status||e.sendDate||d++,e.sendDate===o&&"\u5df2\u767c\u6587"!==e.status&&c++,e.sendDate&&e.sendDate<o&&"\u5df2\u767c\u6587"!==e.status&&l++});let u=[],m="done"===currentFilter?doneDocs:docs;if(a&&"done"===currentFilter&&exactSearchDoc){const e=[...doneDocs,exactSearchDoc],t=new Set;m=e.filter(e=>{const n=String(e?.docNo||"");return!(!n||t.has(n)||(t.add(n),0))})}m.forEach((e,t)=>{const n=normalizeText(`${e.docNo} ${e.subject} ${e.handler} ${e.note||""}`);if((!a||n.includes(a))&&("pending"!==currentFilter||"\u5df2\u767c\u6587"!==e.status)&&("nodate"!==currentFilter||"\u5df2\u767c\u6587"!==e.status&&!e.sendDate)&&("today"!==currentFilter||e.sendDate===o&&"\u5df2\u767c\u6587"!==e.status)&&("overdue"!==currentFilter||e.sendDate&&e.sendDate<o&&"\u5df2\u767c\u6587"!==e.status)&&("done"!==currentFilter||"\u5df2\u767c\u6587"===e.status)&&("forecast"!==currentFilter||e.sendDate===selectedForecastDate&&"\u5df2\u767c\u6587"!==e.status)){if("done"===currentFilter&&!doneDocsScopedQuery){if(s){const t=getLocalDateTimestamp(s);if((e.doneTimestamp||0)<t)return}if(r){const t=getLocalDateTimestamp(r,!0);if((e.doneTimestamp||0)>t)return}}u.push({d:e,i:t})}}),sortState.key?u.sort((e,t)=>{const n="asc"===sortState.direction?1:-1;if("doneTime"===sortState.key)return((e.d.doneTimestamp||0)-(t.d.doneTimestamp||0))*n;const o=normalizeText(e.d[sortState.key]||""),a=normalizeText(t.d[sortState.key]||"");return o.localeCompare(a,"zh-Hant")*n}):"done"===currentFilter?u.sort((e,t)=>(t.d.doneTimestamp||0)-(e.d.doneTimestamp||0)):u.sort((e,t)=>(e.d.sortOrder||999999)-(t.d.sortOrder||999999));const p=doneDocsLoadedAll&&("done"===currentFilter||Boolean(a)),g=p?(currentPage-1)*pageSize:0,h=p?g+pageSize:u.length;u.slice(g,h).forEach(e=>{const a=e.d,s=(e.i,a.sendDate&&a.sendDate<o&&"\u5df2\u767c\u6587"!==a.status),r=a.sendDate===o&&"\u5df2\u767c\u6587"!==a.status;let i="";s?i="overdue-row":r&&(i="today-row");const d=escapeHTML(a.subject),c=escapeHTML(a.note||""),l=a.doneTime?escapeHTML(a.doneTime):"",u=normalizeDocNo(a.docNo),m=escapeHTML(u||"\u7121\u6548\u6587\u865f"),p=escapeHTML(cleanBoundedText(a.projectNo,50)),g=escapeHTML(cleanBoundedText(a.handler,100)),h=normalizeDateValue(a.sendDate),y=normalizeDateValue(a.displayDate),f=document.createElement("tr");f.className=i;const v=getSignEditUrl(a.url),b=getDispatchDetailUrl(a.url),S=escapeHTML(v);let D=b?`<a class="subject-link" href="${S}" target="_blank" rel="noopener" title="${escapeHTML(getLinkModeLabel())}">${d}</a>`:`<div class="subject-link">${d}</div>`;f.innerHTML=`\n        <td data-label="\u9078\u53d6">\n            <input type="checkbox" class="batch-check" data-docno="${u}" ${u?"":"disabled"}>\n        </td>\n        <td data-label="\u8868\u55ae\u7de8\u865f">\n            <div class="doc-no" data-action="copyDocNo" data-docno="${u}" title="\u9ede\u64ca\u8907\u88fd\u8868\u55ae\u7de8\u865f">${m}</div>\n        </td>\n        <td data-label="\u4e3b\u65e8">\n            ${D}\n        </td>\n        <td data-label="\u8a08\u756b\u7de8\u865f">\n            <span class="val">${p}</span>\n        </td>\n        <td data-label="\u627f\u8fa6\u4eba">\n            <span class="val">${g}</span>\n        </td>\n\n        <td data-label="\u61c9\u767c\u6587\u65e5">\n        <div class="pill send-pill" data-action="openDateQuickModal" data-docno="${u}">\n        ${h?h.replace(/^\d{4}-/,"").replace("-","/"):"\u672a\u8a2d"}\n        </div>\n        <input id="send_${u}" class="hidden-date" type="date" value="${h}" data-action="updateSend" data-docno="${u}">\n        </td>\n\n        <td data-label="\u986f\u793a\u767c\u6587">\n        <div class="pill display-pill" data-action="openDateQuickModalDisplay" data-docno="${u}">\n        ${y?y.replace(/^\d{4}-/,"").replace("-","/"):"\u672a\u8a2d"}\n        </div>\n        <input id="display_${u}" class="hidden-date" type="date" value="${y}" data-action="updateDisplay" data-docno="${u}">\n        </td>\n\n        <td data-label="\u72c0\u614b">\n        <select \n        class="status-btn ${"\u5df2\u767c\u6587"===a.status?"done":"pending"}"\n        data-action="changeStatus" data-docno="${u}">\n        <option value="\u5f85\u767c" ${"\u5f85\u767c"===a.status?"selected":""}>\u5f85\u767c</option>\n        <option value="\u5df2\u767c\u6587" ${"\u5df2\u767c\u6587"===a.status?"selected":""}>\u5df2\u767c\u6587</option>\n        </select>\n        </td>\n\n        <td data-label="\u5099\u8a3b">\n        <div class="note-field" data-note-doc="${m}">\n          <input class="note" maxlength="2000" value="${c}" data-action="updateNote" data-docno="${m}" aria-label="\u8868\u55ae ${m} \u7684\u5099\u8a3b" placeholder="\u8f38\u5165\u5099\u8a3b">\n          <button type="button" class="note-preview" data-action="openNoteEditor" aria-label="\u8868\u55ae ${m} \u7684\u5b8c\u6574\u5099\u8a3b">\n            <span class="note-summary">${c}</span>\n            <span class="note-preview-more">\u67e5\u770b\u5168\u6587</span>\n          </button>\n        </div>\n        </td>\n\n        ${n?`<td data-label="\u5b8c\u6210\u6642\u9593" class="done-cell">${l}</td>`:""}\n        <td data-label="\u64cd\u4f5c">\n        ${b?`<button class="btn secondary" style="padding:6px 10px;min-height:34px;margin-right:4px;" data-action="openCompare" data-docno="${u}" title="\u540c\u6642\u958b\u555f\u767c\u6587\u4f5c\u696d\u8207\u96fb\u5b50\u8868\u55ae">\n        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n        <rect x="3" y="4" width="7" height="16" rx="1"></rect><rect x="14" y="4" width="7" height="16" rx="1"></rect>\n        </svg>\n        </button>`:""}\n        <button class="btn danger-soft" style="padding:6px 10px;min-height:34px;" data-action="deleteDoc" data-docno="${u}" title="\u522a\u9664">\n        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n        <path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="m6 7 1 14h10l1-14"></path>\n        </svg>\n        </button>\n        </td>\n        `,t.appendChild(f)}),0===u.length?e.innerHTML='<tr><td colspan="9" style="text-align:center;padding:40px;color:#94a3b8;">\u6b64\u5206\u985e\u76ee\u524d\u7121\u8cc7\u6599</td></tr>':e.appendChild(t),scheduleNoteLayout();const y=document.getElementById("selectAllVisible"),f=[...document.querySelectorAll(".batch-check")];y.checked=!1,y.indeterminate=!1,y.disabled=0===f.length,f.forEach(e=>{e.addEventListener("change",updateSelectAllState)}),document.querySelectorAll("[data-sort-mark]").forEach(e=>{e.textContent=e.dataset.sortMark===sortState.key?"asc"===sortState.direction?"\u25b2":"\u25bc":""}),document.getElementById("pendingBadge").innerText=i,document.getElementById("nodateBadge").innerText=d,document.getElementById("todayBadge").innerText=c,document.getElementById("overdueBadge").innerText=l,document.getElementById("doneBadge").innerText=doneDocsCount,document.getElementById("pendingCount").innerText=i,document.getElementById("todayCount").innerText=c,document.getElementById("overdueCount").innerText=l,document.getElementById("doneCount").innerText=doneDocsCount;const v=document.getElementById("warningBox");if(l>0?(v.style.display="block",v.innerText=`\u26a0 \u76ee\u524d\u6709 ${l} \u4ef6\u5df2\u903e\u671f\u672a\u767c\u6587`):v.style.display="none",window.lastRenderedFilter===currentFilter&&window.lastRenderedRowsCount>0&&0===u.length&&!a&&"done"!==currentFilter&&"forecast"!==currentFilter){let e=null,t=null;if("nodate"===currentFilter?l>0?(e="overdue",t="navOverdue"):c>0?(e="today",t="navToday"):i>0&&(e="pending",t="navPending"):"overdue"===currentFilter?c>0?(e="today",t="navToday"):d>0?(e="nodate",t="navNodate"):i>0&&(e="pending",t="navPending"):"today"===currentFilter&&(d>0?(e="nodate",t="navNodate"):i>0&&(e="pending",t="navPending")),e&&t){const n=document.getElementById(t);if(n)return void setTimeout(()=>setFilter(e,n),10)}}renderForecast();const b=document.getElementById("paginationBar");if(b)if(b.innerHTML="","done"===currentFilter&&doneDocsScopedQuery){const e=document.createElement("div");e.className="pagination";const t=document.createElement("div");t.className="pagination-info",t.textContent=`${doneDocsScopedQuery.label}\uff1a\u5171 ${u.length} \u7b46`,e.appendChild(t);const n=document.createElement("button");n.className="page-btn page-nav",n.textContent="\u8fd4\u56de\u7d2f\u8a08\u5df2\u767c",n.onclick=async()=>{setStartupLoader(!0,"\u8fd4\u56de\u6700\u8fd1 50 \u7b46\u6b77\u53f2\u516c\u6587\u4e2d..."),await loadDoneDocsPage(1),setStartupLoader(!1),document.getElementById("pageTitle").innerText="\u7d2f\u8a08\u5df2\u767c",render()},e.appendChild(n),b.appendChild(e)}else if("done"!==currentFilter||doneDocsLoadedAll){if("done"===currentFilter||a&&doneDocsLoadedAll){const e=Math.ceil(u.length/pageSize)||1;currentPage>e&&(currentPage=e);const t=document.createElement("div");t.className="pagination";const n=document.createElement("div");n.className="pagination-info",n.textContent=`\u5b8c\u6574\u641c\u5c0b\u5171 ${u.length} \u7b46\u8cc7\u6599\u3000\u7b2c ${currentPage} / ${e} \u9801`,t.appendChild(n);const o=document.createElement("button");o.className="page-btn page-nav",o.textContent="\u4e0a\u4e00\u9801",o.disabled=1===currentPage,o.onclick=()=>{currentPage--,render()},t.appendChild(o);let a=0;(function getVisiblePages(e,t){const n=new Set([1,e,t,t-1,t+1]);if(t<=4)for(let t=1;t<=Math.min(5,e);t++)n.add(t);if(t>=e-3)for(let t=Math.max(1,e-4);t<=e;t++)n.add(t);return[...n].filter(t=>t>=1&&t<=e).sort((e,t)=>e-t)})(e,currentPage).forEach(e=>{if(a&&e-a>1){const e=document.createElement("span");e.className="page-ellipsis",e.textContent="\u2026",t.appendChild(e)}const n=document.createElement("button");n.className="page-btn",e===currentPage&&n.classList.add("active"),n.textContent=e,n.onclick=()=>{currentPage=e,render()},t.appendChild(n),a=e});const s=document.createElement("button");s.className="page-btn page-nav",s.textContent="\u4e0b\u4e00\u9801",s.disabled=currentPage===e,s.onclick=()=>{currentPage++,render()},t.appendChild(s),b.appendChild(t)}}else{const e=Math.max(1,Math.ceil(doneDocsCount/doneDocsPageSize)),t=document.createElement("div");t.className="pagination";const n=document.createElement("div");n.className="pagination-info",n.textContent=`\u5171 ${doneDocsCount} \u7b46\uff1b\u7b2c ${currentPage} / ${e} \u6279\uff0c\u672c\u6279\u986f\u793a ${u.length} \u7b46`,t.appendChild(n);const loadPage=async e=>{setStartupLoader(!0,`\u8f09\u5165\u7b2c ${e} \u6279\u6b77\u53f2\u516c\u6587\u4e2d...`),await loadDoneDocsPage(e),setStartupLoader(!1),render()},o=document.createElement("button");o.className="page-btn page-nav",o.textContent="\u4e0a\u4e00\u6279",o.disabled=1===currentPage,o.onclick=()=>loadPage(currentPage-1),t.appendChild(o);const a=document.createElement("button");a.className="page-btn active",a.textContent=currentPage,a.disabled=!0,t.appendChild(a);const s=document.createElement("button");s.className="page-btn page-nav",s.textContent="\u4e0b\u4e00\u6279",s.disabled=!doneDocsPageHasNext,s.onclick=()=>loadPage(currentPage+1),t.appendChild(s),b.appendChild(t)}window.lastRenderedRowsCount=u.length,window.lastRenderedFilter=currentFilter}function toggleSelectAllVisible(e){document.querySelectorAll(".batch-check").forEach(t=>{t.checked=e}),updateSelectAllState()}function updateSelectAllState(){const e=document.getElementById("selectAllVisible"),t=[...document.querySelectorAll(".batch-check")],n=t.filter(e=>e.checked).length;e.disabled=0===t.length,e.checked=t.length>0&&n===t.length,e.indeterminate=n>0&&n<t.length}function renderForecast(){const e=document.getElementById("forecastBox");e.innerHTML="";const t=new Date,n=["\u65e5","\u4e00","\u4e8c","\u4e09","\u56db","\u4e94","\u516d"];for(let o=0;o<7;o++){const a=new Date;a.setDate(t.getDate()+o);const s=a.getFullYear(),r=String(a.getMonth()+1).padStart(2,"0"),i=String(a.getDate()).padStart(2,"0"),d=n[a.getDay()],c=`${s}-${r}-${i}`,l=docs.filter(e=>e.sendDate===c&&"\u5df2\u767c\u6587"!==e.status).length,u=document.createElement("div");u.className="forecast-item",u.title=`\u67e5\u770b ${r}/${i} \u5f85\u767c\u516c\u6587`,u.onclick=()=>filterForecastDate(c),"forecast"===currentFilter&&selectedForecastDate===c&&u.classList.add("active"),0===o&&u.classList.add("forecast-today"),l>=5&&u.classList.add("forecast-danger"),u.innerHTML=`<span>${r}/${i} (${d})</span><span>${l} \u4ef6</span>`,e.appendChild(u)}}let activeDateIndex=null,activeDateMode="send";function openDateQuickModal(e,t="send"){activeDateIndex=e,activeDateMode=t;const n=document.getElementById("dateQuickModalTitle"),o=document.getElementById("modalDateInput");n&&(n.innerText="display"===t?"\u8a2d\u5b9a\u516c\u6587\u986f\u793a\u65e5\u671f":"\u8a2d\u5b9a\u767c\u6587\u65e5\u671f");const a=getDocByNo(e);o&&a&&(o.value="display"===t?a.displayDate||"":a.sendDate||""),document.getElementById("dateQuickModal").style.display="flex"}function closeDateQuickModal(){document.getElementById("dateQuickModal").style.display="none"}let statsCurrentDate=new Date,currentStatsMode="doneTimestamp",statsRenderRequestId=0;function setStatsMode(e){currentStatsMode=e,[{id:"statsModeDone",key:"doneTimestamp"},{id:"statsModeSend",key:"sendDate"},{id:"statsModeDisplay",key:"displayDate"}].forEach(t=>{const n=document.getElementById(t.id);n&&(t.key===e?(n.style.background="white",n.style.color="#2563eb",n.style.fontWeight="600",n.style.boxShadow="0 1px 2px rgba(0,0,0,0.05)"):(n.style.background="transparent",n.style.color="#64748b",n.style.fontWeight="500",n.style.boxShadow="none"))}),renderStatsCalendar()}function getStatsModeLabel(e){return"doneTimestamp"===e?"\u5b8c\u6210\u6642\u9593":"sendDate"===e?"\u767c\u6587\u65e5\u671f":"\u516c\u6587\u986f\u793a\u65e5\u671f"}function getStatsDateString(e,t,n){return`${e}-${String(t+1).padStart(2,"0")}-${String(n).padStart(2,"0")}`}function buildStatsDayQuery(e,t,n,o){const{db:a,collection:s,query:r,where:i}=window.firebaseAPI,d=[i("status","==","\u5df2\u767c\u6587")];if("doneTimestamp"===o){const o=new Date(e,t,n).getTime(),a=new Date(e,t,n+1).getTime();d.push(i("doneTimestamp",">=",o),i("doneTimestamp","<",a))}else d.push(i(o,"==",getStatsDateString(e,t,n)));return r(s(a,"docs"),...d)}async function loadStatsMonthCounts(e,t,n){const o=`${e}-${t}-${n}`;if(statsCountCache.has(o))return statsCountCache.get(o);const{getCountFromServer:a}=window.firebaseAPI,s=new Date(e,t+1,0).getDate(),r=await Promise.all(Array.from({length:s},async(o,s)=>{const r=s+1,i=await a(buildStatsDayQuery(e,t,r,n));return[r,Number(i.data().count||0)]})),i={dailyCounts:Object.fromEntries(r),total:r.reduce((e,[,t])=>e+t,0)};return statsCountCache.set(o,i),i}async function loadDoneDocsForStatsDay(e,t,n,o){const{getDocs:a}=window.firebaseAPI,s=getStatsDateString(e,t,n);setStartupLoader(!0,`\u8f09\u5165 ${s} \u7684\u516c\u6587\u4e2d...`);try{const r=(await a(buildStatsDayQuery(e,t,n,o))).docs.map(e=>{const t=e.data();return{...t,docNo:t.docNo||e.id}});normalizeDates(r),r.sort((e,t)=>(t.doneTimestamp||0)-(e.doneTimestamp||0)),doneDocs=r,doneDocsLoadedAll=!1,doneDocsPageHasNext=!1,doneDocsScopedQuery={type:"stats-day",mode:o,date:s,label:`${getStatsModeLabel(o)} ${s}`},currentPage=1,document.getElementById("doneStartDate").value="",document.getElementById("doneEndDate").value="",document.getElementById("pageTitle").innerText=`${s} \u516c\u6587`,clearQuickDateHighlight(),closeStatsModal(),render()}catch(e){console.error("Daily statistics document load failed:",e),showToast("\u8a72\u65e5\u516c\u6587\u8f09\u5165\u5931\u6557\uff0c\u8acb\u78ba\u8a8d Firestore \u7d22\u5f15\u5df2\u90e8\u7f72")}finally{setStartupLoader(!1)}}async function openStatsModal(){statsCurrentDate=new Date,document.getElementById("statsModal").style.display="flex",setStatsMode(currentStatsMode)}function closeStatsModal(){document.getElementById("statsModal").style.display="none"}function changeStatsMonth(e){statsCurrentDate.setMonth(statsCurrentDate.getMonth()+e),renderStatsCalendar()}async function renderStatsCalendar(){const e=++statsRenderRequestId,t=statsCurrentDate.getFullYear(),n=statsCurrentDate.getMonth();document.getElementById("statsMonthLabel").innerText=`${t} \u5e74 ${n+1} \u6708`;const o=document.getElementById("calendarGrid"),a=getStatsModeLabel(currentStatsMode);let s;document.getElementById("statsSubtitle").innerText=`\u6b63\u5728\u4ee5\u300c${a}\u300d\u8a08\u7b97\u6bcf\u65e5\u4ef6\u6578\uff0c\u4e0d\u4e0b\u8f09\u516c\u6587\u5167\u5bb9\u2026`,o.innerHTML='<div style="grid-column:1/-1;padding:32px;text-align:center;color:#64748b;">\u7d71\u8a08\u8f09\u5165\u4e2d\u2026</div>';try{s=await loadStatsMonthCounts(t,n,currentStatsMode)}catch(t){if(e!==statsRenderRequestId)return;return console.error("Monthly statistics count failed:",t),document.getElementById("statsSubtitle").innerText="\u7d71\u8a08\u8f09\u5165\u5931\u6557\uff0c\u8acb\u78ba\u8a8d Firestore \u65e5\u671f\u7d22\u5f15\u5df2\u90e8\u7f72",void(o.innerHTML='<div style="grid-column:1/-1;padding:32px;text-align:center;color:#b91c1c;">\u7121\u6cd5\u8f09\u5165\u672c\u6708\u7d71\u8a08</div>')}if(e!==statsRenderRequestId)return;const{dailyCounts:r,total:i}=s;document.getElementById("statsSubtitle").innerText=`\u672c\u6708\u4f9d\u300c${a}\u300d\u7d71\u8a08\uff1a\u5171 ${i} \u4ef6\uff08\u50c5\u8b80\u53d6\u6bcf\u65e5\u8a08\u6578\uff09`,o.innerHTML="",["\u65e5","\u4e00","\u4e8c","\u4e09","\u56db","\u4e94","\u516d"].forEach(e=>{const t=document.createElement("div");t.className="calendar-header",t.innerText=e,o.appendChild(t)});const d=new Date(t,n,1).getDay();for(let e=0;e<d;e++){const e=document.createElement("div");e.className="calendar-cell empty",o.appendChild(e)}const c=new Date(t,n+1,0).getDate(),l=new Date,u=l.getFullYear()===t&&l.getMonth()===n,m=l.getDate();for(let e=1;e<=c;e++){const a=document.createElement("div");a.className="calendar-cell",u&&e===m&&a.classList.add("today");const s=r[e]||0;let i=`<div class="date-num">${e}</div>`;s>0&&(i+=`<div class="doc-badge">${s} \u4ef6</div>`,a.classList.add("has-data"),a.onclick=()=>{loadDoneDocsForStatsDay(t,n,e,currentStatsMode)}),a.innerHTML=i,o.appendChild(a)}}function openCustomDateModal(){document.getElementById("modalStartDateInput").value=document.getElementById("doneStartDate").value,document.getElementById("modalEndDateInput").value=document.getElementById("doneEndDate").value,document.getElementById("customDateModal").style.display="flex"}function closeCustomDateModal(){document.getElementById("customDateModal").style.display="none"}async function applyCustomDateFilter(){document.getElementById("doneStartDate").value=document.getElementById("modalStartDateInput").value,document.getElementById("doneEndDate").value=document.getElementById("modalEndDateInput").value,document.querySelectorAll(".quick-date").forEach(e=>{e.classList.remove("blue"),e.classList.add("muted-btn")});const e=document.querySelector('.quick-date[data-range="custom"]');e&&(e.classList.remove("muted-btn"),e.classList.add("blue")),closeCustomDateModal(),doneDocsLoadedAll||(setStartupLoader(!0,"\u8f09\u5165\u5b8c\u6574\u6b77\u53f2\u4ee5\u5957\u7528\u65e5\u671f\u7be9\u9078..."),await loadAllDoneDocs(),setStartupLoader(!1),currentPage=1),render()}function applyCustomDate(){const e=document.getElementById("modalDateInput").value;e&&("display"===activeDateMode?updateDisplay(activeDateIndex,e):updateSend(activeDateIndex,e),closeDateQuickModal())}function updateSend(e,t){const n=getDocByNo(e);n&&(n.sendDate=t,n.displayDate||(n.displayDate=t),updateDocInCloud(n.docNo,{sendDate:t,displayDate:n.displayDate||t}),render(),showToast("\u767c\u6587\u65e5\u671f\u5df2\u66f4\u65b0"))}function quickDate(e,t){const n=new Date;n.setDate(n.getDate()+t);const o=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`,a=getDocByNo(e);a&&("display"===activeDateMode?(a.displayDate=o,updateDocInCloud(e,{displayDate:o})):(a.sendDate=o,a.displayDate?updateDocInCloud(e,{sendDate:o}):(a.displayDate=a.sendDate,updateDocInCloud(e,{sendDate:o,displayDate:o}))),render(),showToast("display"===activeDateMode?"\u986f\u793a\u65e5\u671f\u5df2\u66f4\u65b0":"\u767c\u6587\u65e5\u671f\u5df2\u66f4\u65b0"))}function updateDisplay(e,t){const n=getDocByNo(e);n&&(n.displayDate=t,updateDocInCloud(e,{displayDate:t}),render(),showToast("\u986f\u793a\u65e5\u671f\u5df2\u66f4\u65b0"))}let noteLayoutFrame=0,noteLayoutObserver=null;function scheduleNoteLayout(){noteLayoutFrame||(noteLayoutFrame=requestAnimationFrame(()=>{noteLayoutFrame=0,document.querySelectorAll("#tbody .note-field").forEach(e=>{const t=e.querySelector(".note-summary");if(!t.clientWidth)return;const n=parseFloat(getComputedStyle(t).lineHeight),o=t.scrollHeight>n+1||/[\r\n]/.test(t.textContent),a=t.scrollHeight>2*n+1,s=document.activeElement===e.querySelector("input.note");e.classList.toggle("has-preview",o&&!s),e.classList.toggle("has-note-overflow",a)})}))}function noteFieldFor(e){return[...document.querySelectorAll("#tbody .note-field")].find(t=>t.dataset.noteDoc===e)}function getNoteDocument(e){return getDocByNo(e)||(String(exactSearchDoc?.docNo)===e?exactSearchDoc:null)}async function updateNote(e,t){const n=getNoteDocument(e);if(!n||!1===navigator.onLine)return!1;if(String(n.note??"")===t)return!0;if(!await updateDocInCloud(e,{note:t}))return!1;const update=n=>{String(n?.docNo)===e&&(n.note=t)};update(getNoteDocument(e)),update(exactSearchDoc),doneDocsPageCache.forEach(t=>update(t.items.find(t=>String(t.docNo)===e)));const o=noteFieldFor(e);if(o){const e=o.querySelector("input.note");o.querySelector(".note-summary").textContent=t,document.activeElement!==e&&(e.value=t),e.defaultValue=t,scheduleNoteLayout()}return!0}async function saveInlineNote(e){if(!e.readOnly){e.readOnly=!0;try{await updateNote(e.dataset.docno,e.value)||showToast("\u5099\u8a3b\u672a\u5132\u5b58\uff0c\u8acb\u78ba\u8a8d\u9023\u7dda\u5f8c\u518d\u7de8\u8f2f\u3002")}finally{e.readOnly=!1,scheduleNoteLayout()}}}function openNoteEditor(e){const t=e.closest(".note-field").dataset.noteDoc,n=getNoteDocument(t),o=document.getElementById("noteEditor");if(!n||o.open)return;const a=document.getElementById("tbody").closest(".table-scroll");o.noteContext={docNo:t,pageX:window.scrollX,pageY:window.scrollY,tableX:a.scrollLeft,tableY:a.scrollTop},document.getElementById("noteEditorDoc").textContent=`\u8868\u55ae\u7de8\u865f ${t}`,document.getElementById("noteEditorText").value=n.note??"",document.getElementById("noteEditorError").hidden=!0,o.showModal()}function setupNoteEditor(){const e=document.getElementById("noteEditor"),t=document.getElementById("noteEditorForm"),n=document.getElementById("noteEditorText"),o=document.getElementById("noteEditorSave"),a=document.getElementById("noteEditorCancel"),s=document.getElementById("noteEditorClose"),r=document.getElementById("noteEditorError"),i=document.getElementById("tbody").closest(".table-scroll");noteLayoutObserver?.disconnect(),"function"==typeof ResizeObserver&&(noteLayoutObserver=new ResizeObserver(scheduleNoteLayout),noteLayoutObserver.observe(i)),window.addEventListener("resize",scheduleNoteLayout),document.fonts?.ready.then(scheduleNoteLayout),a.onclick=s.onclick=()=>e.close(),e.addEventListener("cancel",e=>{o.disabled&&e.preventDefault()}),e.addEventListener("close",()=>{const t=e.noteContext;e.noteContext=null,n.value="",t&&requestAnimationFrame(()=>{const e=noteFieldFor(t.docNo);e?.querySelector(e.classList.contains("has-preview")?".note-preview":"input.note")?.focus({preventScroll:!0}),i.scrollTo({left:t.tableX,top:t.tableY,behavior:"instant"}),window.scrollTo({left:t.pageX,top:t.pageY,behavior:"instant"})})}),t.addEventListener("submit",async t=>{t.preventDefault();const i=e.noteContext;if(i&&!o.disabled){o.disabled=a.disabled=s.disabled=n.readOnly=!0,o.textContent="\u5132\u5b58\u4e2d\u2026",r.hidden=!0;try{const t=await updateNote(i.docNo,n.value);if(!e.open||e.noteContext!==i)return;t?(e.close(),showToast("\u5099\u8a3b\u5df2\u5132\u5b58")):(r.textContent="\u5099\u8a3b\u672a\u5132\u5b58\uff0c\u8acb\u78ba\u8a8d\u9023\u7dda\u5f8c\u518d\u8a66\u3002",r.hidden=!1)}finally{o.disabled=a.disabled=s.disabled=n.readOnly=!1,o.textContent="\u5132\u5b58\u5099\u8a3b"}}})}function changeStatus(e,t){const n=getDocByNo(e);if(n){if(n.status=t,"\u5df2\u767c\u6587"===t){const t=getDoneInfo();n.doneTimestamp=t.timestamp,n.doneTime=t.display;let o=docs.findIndex(t=>String(t.docNo)===String(e));o>-1&&docs.splice(o,1),doneDocs.find(t=>String(t.docNo)===String(e))||(doneDocs.push(n),doneDocsCount++)}else{n.doneTime="",n.doneTimestamp=0;let t=doneDocs.findIndex(t=>String(t.docNo)===String(e));t>-1&&doneDocs.splice(t,1),docs.find(t=>String(t.docNo)===String(e))||(docs.push(n),doneDocsCount=Math.max(0,doneDocsCount-1))}updateDocInCloud(e,{status:t,doneTime:n.doneTime||"",doneTimestamp:n.doneTimestamp||0}),render(),showToast("\u5df2\u767c\u6587"===t?"\u5df2\u6a19\u8a18\u70ba\u5df2\u767c\u6587":"\u5df2\u6539\u56de\u5f85\u767c")}}function batchDone(){const e=getCheckedDocNos();if(0===e.length)return void alert("\u8acb\u5148\u52fe\u9078\u8cc7\u6599");const t=[];e.forEach(e=>{const n=getDocByNo(e);if(!n)return;n.status="\u5df2\u767c\u6587";const o=getDoneInfo();n.doneTimestamp=o.timestamp,n.doneTime=o.display;let a=docs.findIndex(t=>String(t.docNo)===String(e));a>-1&&docs.splice(a,1),doneDocs.find(t=>String(t.docNo)===String(e))||(doneDocs.push(n),doneDocsCount++),t.push(n)}),saveBatchToCloud(t),render(),showToast(`\u5df2\u5c07 ${e.length} \u7b46\u8cc7\u6599\u6a19\u8a18\u70ba\u5df2\u767c\u6587`)}function deleteDoc(e){if(confirm("\u78ba\u5b9a\u522a\u9664\u9019\u7b46\u8cc7\u6599\uff1f")){deleteDocInCloud(e);let t=docs.findIndex(t=>String(t.docNo)===String(e));t>-1&&docs.splice(t,1),t=doneDocs.findIndex(t=>String(t.docNo)===String(e)),t>-1&&doneDocs.splice(t,1),render(),showToast("\u8cc7\u6599\u5df2\u522a\u9664")}}function batchDelete(){const e=getCheckedDocNos();0!==e.length?confirm(`\u78ba\u5b9a\u522a\u9664 ${e.length} \u7b46\u8cc7\u6599\uff1f`)&&(e.forEach(e=>{deleteDocInCloud(e);let t=docs.findIndex(t=>String(t.docNo)===String(e));t>-1&&docs.splice(t,1),t=doneDocs.findIndex(t=>String(t.docNo)===String(e)),t>-1&&doneDocs.splice(t,1)}),render(),showToast(`\u5df2\u522a\u9664 ${e.length} \u7b46\u8cc7\u6599`)):alert("\u8acb\u5148\u52fe\u9078\u8cc7\u6599")}async function exportDoneExcel(){if(!doneDocsLoadedAll){setStartupLoader(!0,"\u8f09\u5165\u5b8c\u6574\u6b77\u53f2\u4ee5\u532f\u51fa Excel...");const e=await loadAllDoneDocs();if(setStartupLoader(!1),!e)return}const e=document.getElementById("doneStartDate")?.value||"",t=document.getElementById("doneEndDate")?.value||"",n=doneDocs.filter(n=>{if(e){const t=getLocalDateTimestamp(e);if((n.doneTimestamp||0)<t)return!1}if(t){const e=getLocalDateTimestamp(t,!0);if((n.doneTimestamp||0)>e)return!1}return!0}).sort((e,t)=>(t.doneTimestamp||0)-(e.doneTimestamp||0)),o=new Date,a=o.getFullYear()+"/"+String(o.getMonth()+1).padStart(2,"0")+"/"+String(o.getDate()).padStart(2,"0"),s=e||t?`${e||"\u4e0d\u9650"} ~ ${t||"\u4e0d\u9650"}`:"\u5168\u90e8\u7d2f\u8a08\u5df2\u767c\u8cc7\u6599";function xml(e){return String(e||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;")}function dataCell(e,t="Data"){return`<Cell ss:StyleID="${t}"><Data ss:Type="String">${xml(e)}</Data></Cell>`}const r=n.length?n.map((e,t)=>`\n<Row ss:AutoFitHeight="1" ss:Height="48">\n${dataCell(t+1,"DataCenter")}\n${dataCell(e.docNo,"DataCenterText")}\n${dataCell(e.handler,"DataCenter")}\n${dataCell(e.subject,"DataLeftMiddleWrap")}\n${dataCell(e.sendDate,"DataCenter")}\n${dataCell(e.displayDate,"DataCenter")}\n${dataCell(e.doneTime,"DataCenter")}\n${dataCell(e.note,"DataLeftMiddleWrap")}\n</Row>\n`).join(""):'<Row ss:Height="28"><Cell ss:MergeAcross="7" ss:StyleID="Empty"><Data ss:Type="String">\u67e5\u7121\u8cc7\u6599</Data></Cell></Row>',i=n.length?n.length+5:6,d=`<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"\n xmlns:o="urn:schemas-microsoft-com:office:office"\n xmlns:x="urn:schemas-microsoft-com:office:excel"\n xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"\n xmlns:html="http://www.w3.org/TR/REC-html40">\n<DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">\n<Author>\u767c\u6587\u6642\u7a0b\u7ba1\u7406\u5e73\u53f0</Author>\n<Title>\u767c\u6587\u5b8c\u6210\u7d00\u9304\u8868</Title>\n<Created>${(new Date).toISOString()}</Created>\n</DocumentProperties>\n<ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">\n<WindowHeight>9000</WindowHeight>\n<WindowWidth>16000</WindowWidth>\n<ProtectStructure>False</ProtectStructure>\n<ProtectWindows>False</ProtectWindows>\n</ExcelWorkbook>\n<Styles>\n<Style ss:ID="Default" ss:Name="Normal">\n<Alignment ss:Vertical="Center"/>\n<Font ss:FontName="Microsoft JhengHei" x:CharSet="136" ss:Size="11" ss:Color="#111111"/>\n</Style>\n<Style ss:ID="Title">\n<Alignment ss:Horizontal="Left" ss:Vertical="Center"/>\n<Font ss:FontName="Microsoft JhengHei" x:CharSet="136" ss:Size="16" ss:Bold="1" ss:Color="#111111"/>\n</Style>\n<Style ss:ID="Meta">\n<Alignment ss:Horizontal="Left" ss:Vertical="Center"/>\n<Font ss:FontName="Microsoft JhengHei" x:CharSet="136" ss:Size="10" ss:Color="#555555"/>\n</Style>\n<Style ss:ID="Header">\n<Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>\n<Borders>\n<Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#333333"/>\n<Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9D9D9"/>\n<Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9D9D9"/>\n<Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#333333"/>\n</Borders>\n<Font ss:FontName="Microsoft JhengHei" x:CharSet="136" ss:Size="11" ss:Bold="1" ss:Color="#111111"/>\n<Interior ss:Color="#F3F4F6" ss:Pattern="Solid"/>\n</Style>\n<Style ss:ID="Data">\n<Alignment ss:Vertical="Top"/>\n<Borders>\n<Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>\n<Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>\n<Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>\n<Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>\n</Borders>\n<Font ss:FontName="Microsoft JhengHei" x:CharSet="136" ss:Size="11" ss:Color="#111111"/>\n</Style>\n<Style ss:ID="DataLeftMiddleWrap" ss:Parent="Data">\n<Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>\n</Style>\n<Style ss:ID="DataCenter" ss:Parent="Data">\n<Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>\n</Style>\n<Style ss:ID="DataCenterText" ss:Parent="DataCenter">\n<NumberFormat ss:Format="@"/>\n</Style>\n<Style ss:ID="Empty" ss:Parent="DataCenter">\n<Font ss:FontName="Microsoft JhengHei" x:CharSet="136" ss:Size="11" ss:Color="#64748B"/>\n</Style>\n</Styles>\n<Worksheet ss:Name="\u767c\u6587\u5b8c\u6210\u7d00\u9304">\n<Table ss:ExpandedColumnCount="8" ss:ExpandedRowCount="${i}" x:FullColumns="1" x:FullRows="1" ss:DefaultRowHeight="18">\n<Column ss:AutoFitWidth="0" ss:Width="42"/>\n<Column ss:AutoFitWidth="0" ss:Width="96"/>\n<Column ss:AutoFitWidth="0" ss:Width="82"/>\n<Column ss:AutoFitWidth="0" ss:Width="500"/>\n<Column ss:AutoFitWidth="0" ss:Width="88"/>\n<Column ss:AutoFitWidth="0" ss:Width="108"/>\n<Column ss:AutoFitWidth="0" ss:Width="126"/>\n<Column ss:AutoFitWidth="0" ss:Width="190"/>\n<Row ss:Height="28"><Cell ss:MergeAcross="7" ss:StyleID="Title"><Data ss:Type="String">\u767c\u6587\u5b8c\u6210\u7d00\u9304\u8868</Data></Cell></Row>\n<Row ss:Height="21"><Cell ss:MergeAcross="7" ss:StyleID="Meta"><Data ss:Type="String">\u532f\u51fa\u65e5\u671f\uff1a${xml(a)}</Data></Cell></Row>\n<Row ss:Height="21"><Cell ss:MergeAcross="7" ss:StyleID="Meta"><Data ss:Type="String">\u8cc7\u6599\u7bc4\u570d\uff1a${xml(s)}</Data></Cell></Row>\n<Row ss:Height="8"><Cell ss:MergeAcross="7"></Cell></Row>\n<Row ss:Height="30">\n${["\u5e8f\u865f","\u8868\u55ae\u7de8\u865f","\u627f\u8fa6\u4eba","\u4e3b\u65e8","\u767c\u6587\u65e5\u671f","\u516c\u6587\u986f\u793a\u65e5\u671f","\u5b8c\u6210\u6642\u9593","\u5099\u8a3b"].map(e=>dataCell(e,"Header")).join("")}\n</Row>\n${r}\n</Table>\n<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">\n<PageSetup>\n<Layout x:Orientation="Landscape"/>\n<FitToPage/>\n</PageSetup>\n<Print>\n<FitWidth>1</FitWidth>\n<FitHeight>0</FitHeight>\n</Print>\n<Selected/>\n<FreezePanes/>\n<FrozenNoSplit/>\n<SplitHorizontal>5</SplitHorizontal>\n<TopRowBottomPane>5</TopRowBottomPane>\n<ActivePane>2</ActivePane>\n<Panes>\n<Pane>\n<Number>2</Number>\n<ActiveRow>5</ActiveRow>\n</Pane>\n</Panes>\n<ProtectObjects>False</ProtectObjects>\n<ProtectScenarios>False</ProtectScenarios>\n</WorksheetOptions>\n</Worksheet>\n</Workbook>`,c=new Blob(["\ufeff"+d],{type:"application/vnd.ms-excel;charset=utf-8;"}),l=document.createElement("a");l.href=URL.createObjectURL(c),l.download="\u767c\u6587\u5b8c\u6210\u7d00\u9304_"+getLocalDateString().replace(/-/g,"")+"_\u532f\u51fa.xls",l.click()}function exportToday(){const e=getLocalDateString(),t=docs.filter(t=>t.sendDate===e);let n='\n<h1>\u4eca\u65e5\u5f85\u767c\u6e05\u55ae</h1>\n<table border="1" cellspacing="0" cellpadding="8">\n<tr>\n<th>\u8868\u55ae\u7de8\u865f</th>\n<th>\u4e3b\u65e8</th>\n<th>\u627f\u8fa6\u4eba</th>\n</tr>\n';t.forEach(e=>{n+=`\n<tr>\n<td>${escapeHTML(normalizeDocNo(e.docNo))}</td>\n<td>${escapeHTML(cleanBoundedText(e.subject,500))}</td>\n<td>${escapeHTML(cleanBoundedText(e.handler,100))}</td>\n</tr>\n`}),n+="</table>";const o=window.open("");o.document.write(n),o.print()}async function loadAllDoneDocs(e=!1){if(!window.firebaseAPI)return!1;if(doneDocsLoadedAll&&!e)return!0;if(doneDocsLoadPromise)return doneDocsLoadPromise;const{db:t,collection:n,query:o,where:a,getDocs:s}=window.firebaseAPI;return doneDocsLoadPromise=(async()=>{try{const e=o(n(t,"docs"),a("status","==","\u5df2\u767c\u6587")),r=await s(e),i=[];return r.forEach(e=>i.push(e.data())),normalizeDates(i),doneDocs=i,doneDocsLoadedAll=!0,doneDocsScopedQuery=null,doneDocsPageCache.clear(),doneDocsPageCursors=[null,null],doneDocsPageHasNext=!1,!0}catch(e){return console.error("Error loading all done docs:",e),showToast("\u5b8c\u6574\u6b77\u53f2\u8f09\u5165\u5931\u6557\uff0c\u8acb\u7a0d\u5f8c\u91cd\u8a66"),!1}finally{doneDocsLoadPromise=null}})(),doneDocsLoadPromise}async function loadExactSearchDocument(e){const t=normalizeDocNo(e);if(!t||!window.firebaseAPI)return!1;if(exactSearchDocNo===t)return Boolean(exactSearchDoc);const n=getDocByNo(t);if(n)return exactSearchDocNo=t,exactSearchDoc=n,!0;if(exactSearchPromise)return exactSearchPromise;const{db:o,doc:a,getDoc:s}=window.firebaseAPI;return exactSearchPromise=(async()=>{try{const e=await s(a(o,"docs",t));return exactSearchDocNo=t,exactSearchDoc=e.exists()?{...e.data(),docNo:e.data().docNo||e.id}:null,exactSearchDoc&&normalizeDates([exactSearchDoc]),Boolean(exactSearchDoc)}catch(e){return console.error("Exact document search failed:",e),showToast("\u8868\u55ae\u7de8\u865f\u67e5\u8a62\u5931\u6557\uff0c\u8acb\u7a0d\u5f8c\u91cd\u8a66"),!1}finally{exactSearchPromise=null}})(),exactSearchPromise}async function runCompleteHistorySearch(){const e=document.getElementById("search"),t=String(e?.value||"").trim();if(!t||"done"!==currentFilter)return exactSearchDoc=null,exactSearchDocNo="",currentPage=1,void render();const n=document.getElementById("fullScreenLoader");/^\d{10}$/.test(t)?(setStartupLoader(!0,"\u67e5\u8a62\u8868\u55ae\u7de8\u865f\u4e2d..."),await loadExactSearchDocument(t),setStartupLoader(!1)):doneDocsLoadedAll||(n&&setStartupLoader(!0,"\u8f09\u5165\u5b8c\u6574\u6b77\u53f2\u4ee5\u641c\u5c0b\u4e3b\u65e8\u8207\u627f\u8fa6\u4eba..."),await loadAllDoneDocs(),n&&setStartupLoader(!1)),currentPage=1,render()}let isFiltersEventsSetup=!1;function initFiltersAndEvents(){if(isFiltersEventsSetup)return;let e;isFiltersEventsSetup=!0,document.getElementById("search").addEventListener("input",()=>{const t=document.getElementById("search").value,n=document.getElementById("clearSearchBtn");n&&(t&&t.length>0?n.classList.add("active"):n.classList.remove("active")),clearTimeout(e),e=setTimeout(async()=>{const e=document.getElementById("search").value.trim();"done"===currentFilter&&e?await runCompleteHistorySearch():(e!==exactSearchDocNo&&(exactSearchDoc=null,exactSearchDocNo=""),currentPage=1,render())},600)}),document.getElementById("search").addEventListener("keydown",t=>{"Enter"===t.key&&(t.preventDefault(),clearTimeout(e),"done"===currentFilter?runCompleteHistorySearch():(currentPage=1,render()))}),document.getElementById("doneStartDate").addEventListener("change",()=>{currentPage=1,render()}),document.getElementById("doneEndDate").addEventListener("change",()=>{currentPage=1,render()}),document.addEventListener("keydown",e=>{"Escape"===e.key&&(closeImport(),closeImportPreview(),closeDateQuickModal()),(e.ctrlKey||e.metaKey)&&"f"===e.key.toLowerCase()&&(e.preventDefault(),document.getElementById("search").focus())}),function(){const e=getLocalDateString(),t=docs.filter(t=>t.sendDate&&t.sendDate<e&&"\u5df2\u767c\u6587"!==t.status).length,n=docs.filter(t=>t.sendDate===e&&"\u5df2\u767c\u6587"!==t.status).length,o=docs.filter(e=>"\u5df2\u767c\u6587"!==e.status&&!e.sendDate).length;document.querySelectorAll(".nav").forEach(e=>e.classList.remove("active")),t>0?(currentFilter="overdue",document.getElementById("pageTitle").innerText="\u5df2\u903e\u671f",document.getElementById("navOverdue").classList.add("active")):n>0?(currentFilter="today",document.getElementById("pageTitle").innerText="\u4eca\u65e5\u5f85\u767c",document.getElementById("navToday").classList.add("active")):o>0?(currentFilter="nodate",document.getElementById("pageTitle").innerText="\u672a\u8a2d\u5b9a\u65e5\u671f",document.getElementById("navNodate").classList.add("active")):(currentFilter="pending",document.getElementById("pageTitle").innerText="\u5c1a\u5f85\u767c\u6587",document.getElementById("navPending").classList.add("active"))}(),document.getElementById("excelExportArea").style.display="done"===currentFilter?"inline-block":"none"}async function pasteFromClipboard(){try{const e=await navigator.clipboard.read();let t=!1;for(const n of e)if(n.types.includes("text/html")){const e=await n.getType("text/html");setSafeImportHTML(await e.text()),t=!0;break}if(!t){const e=await navigator.clipboard.readText();document.getElementById("importText").innerText=e}}catch(e){alert("\u7121\u6cd5\u8b80\u53d6\u526a\u8cbc\u7c3f\uff0c\u8acb\u78ba\u8a8d\u700f\u89bd\u5668\u5df2\u5141\u8a31\u8b80\u53d6\u526a\u8cbc\u7c3f\u6b0a\u9650\uff0c\u6216\u76f4\u63a5\u4f7f\u7528 Ctrl+V \u8cbc\u4e0a\u3002"),console.error("Failed to read clipboard contents: ",e)}}window.firebaseAPI?initApp():window.addEventListener("firebase-ready",()=>{initApp()});let pendingImportJSON=null,autoImportInProgress=!1;const queuedAutoImports=[],acceptedAutoImportRequestIds=new Set,AUTO_IMPORT_ALLOWED_ORIGINS=new Set([location.origin,"https://web.sinotech-eng.com","http://iiseng.sinotech-eng.com","https://iiseng.sinotech-eng.com"]);function sendAutoImportAck(e,t,n,o,a=""){if(e&&n)try{e.postMessage({type:"AUTO_BATCH_IMPORT_ACK",requestId:n,status:o,message:a},t)}catch(e){console.warn("Unable to acknowledge auto-import request:",e)}}function autoImportReady(){return Boolean(currentUserRole&&document.getElementById("importModal"))}async function processAutoImportRequest(e){if(autoImportInProgress||!autoImportReady())return!1;autoImportInProgress=!0;try{pendingImportJSON=e.json||null,openImport(),setSafeImportHTML(e.payload);try{window.focus()}catch(e){}return sendAutoImportAck(e.source,e.origin,e.requestId,"processed"),await new Promise(e=>setTimeout(e,100)),await confirmImport(),!0}catch(t){return console.error("Auto-import processing failed:",t),sendAutoImportAck(e.source,e.origin,e.requestId,"error","\u532f\u5165\u8655\u7406\u5931\u6557"),!1}finally{autoImportInProgress=!1}}async function flushQueuedAutoImports(){if(autoImportReady()&&!autoImportInProgress)for(;queuedAutoImports.length&&autoImportReady();){const e=queuedAutoImports.shift();await processAutoImportRequest(e)}}window.addEventListener("message",async e=>{if(!AUTO_IMPORT_ALLOWED_ORIGINS.has(e.origin)||!e.source)return;if(!e.data||"AUTO_BATCH_IMPORT"!==e.data.type)return;const t="string"==typeof e.data.requestId&&e.data.requestId.length<=100?e.data.requestId:`legacy-${Date.now()}-${Math.random().toString(36).slice(2)}`,n="string"==typeof e.data.navigationToken?e.data.navigationToken:"";if(n&&(new URLSearchParams(location.hash.slice(1)).get("auto-import")||"")!==n)return;const o=e.data.payload;if("string"!=typeof o||!o.trim()||o.length>1e6)return console.warn("Rejected invalid auto-import payload."),void sendAutoImportAck(e.source,e.origin,t,"error","\u532f\u5165\u5167\u5bb9\u70ba\u7a7a\u6216\u8d85\u904e\u5927\u5c0f\u4e0a\u9650");if(e.data.json&&(!Array.isArray(e.data.json)||e.data.json.length>5e3))return console.warn("Rejected invalid auto-import JSON."),void sendAutoImportAck(e.source,e.origin,t,"error","\u532f\u5165\u7b46\u6578\u6216\u8cc7\u6599\u683c\u5f0f\u4e0d\u7b26");if(acceptedAutoImportRequestIds.has(t))return void sendAutoImportAck(e.source,e.origin,t,"duplicate");const a={requestId:t,payload:o,json:e.data.json||null,source:e.source,origin:e.origin};if(acceptedAutoImportRequestIds.add(t),n)try{history.replaceState(null,"",`${location.pathname}${location.search}`)}catch(e){}if(!autoImportReady()||autoImportInProgress)return queuedAutoImports.push(a),void sendAutoImportAck(e.source,e.origin,t,"queued","\u5df2\u63a5\u6536\uff0c\u767b\u5165\u5b8c\u6210\u5f8c\u81ea\u52d5\u532f\u5165");await processAutoImportRequest(a),await flushQueuedAutoImports()});
+// 延續既有書籤使用的名稱，讓舊版與新版書籤都能尋找同一個管理平台分頁。
+const AUTO_IMPORT_TARGET_NAME = 'AutoImportApp';
+
+function claimAutoImportWindowName() {
+    try { window.name = AUTO_IMPORT_TARGET_NAME; } catch (error) {}
+}
+
+claimAutoImportWindowName();
+window.addEventListener('pageshow', claimAutoImportWindowName);
+
+const AppTemplate = `
+<div class="sidebar">
+<div class="logo collapsed-logo">
+☰
+</div>
+<div class="logo expanded-logo">
+<svg class="logo-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+  <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+  <path d="M10 9H8"></path>
+  <path d="M16 13H8"></path>
+  <path d="M16 17H8"></path>
+</svg>
+<span>發文時程管理平台</span>
+</div>
+<div class="section"><span>工作狀態</span></div>
+<div class="nav active" id="navPending" onclick="setFilter('pending',this)">
+<span>尚待發文</span>
+<span class="badge" id="pendingBadge">0</span>
+</div>
+<div class="nav" id="navNodate" onclick="setFilter('nodate',this)">
+<span>未設定日期</span>
+<span class="badge" id="nodateBadge">0</span>
+</div>
+<div class="nav" id="navToday" onclick="setFilter('today',this)">
+<span>今日待發</span>
+<span class="badge" id="todayBadge">0</span>
+</div>
+<div class="nav" id="navOverdue" onclick="setFilter('overdue',this)">
+<span>已逾期</span>
+<span class="badge" id="overdueBadge">0</span>
+</div>
+<div class="nav" onclick="setFilter('done',this)">
+<span>累計已發</span>
+<span class="badge" id="doneBadge">0</span>
+</div>
+<div class="section"><span>未來一週發文量</span></div>
+<div id="forecastBox"></div>
+<div class="section"><span>資料管理</span></div>
+<div class="nav data-nav" onclick="exportBackup()">
+<span class="nav-label">
+<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path>
+</svg>
+匯出備份
+</span>
+</div>
+<div class="nav data-nav" onclick="document.getElementById('backupFile').click()">
+<span class="nav-label">
+<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 21V9"></path><path d="m7 14 5-5 5 5"></path><path d="M5 3h14"></path>
+</svg>
+匯入備份
+</span>
+</div>
+<div class="nav data-nav" data-admin-only="true" onclick="openAccessModal()">
+<span class="nav-label">
+<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M16 11h6"></path>
+</svg>
+同仁白名單
+</span>
+</div>
+<div class="sidebar-settings" style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--sidebar-item-border, rgba(255,255,255,0.1));">
+<div class="section" style="margin: 0 0 10px 0;">系統設定</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;">
+  <div style="display: flex; flex-direction: column; gap: 4px;">
+    <label for="themeSelect" style="font-size: 12px; color: var(--sidebar-text); opacity: 0.8; font-weight: 600;">風格主題</label>
+    <select id="themeSelect" onchange="document.documentElement.className = this.value; localStorage.setItem('dispatch_theme', this.value)" style="padding: 8px 10px; border-radius: 8px; border: 1px solid var(--sidebar-item-border); background: var(--sidebar-item-bg); font-size: 13px; font-weight: 500; cursor: pointer; color: var(--sidebar-text); width: 100%;">
+      <option value="" style="color:#333;">清新全白</option>
+      <option value="theme-ocean" style="color:#333;">柔和海洋藍</option>
+      <option value="theme-gray" style="color:#333;">莫蘭迪淺灰</option>
+      <option value="theme-dark" style="color:#333;">經典深藍</option>
+      <option value="theme-obsidian" style="color:#333;">曜石黑 (OLED)</option>
+      <option value="theme-milktea" style="color:#333;">焦糖奶茶棕</option>
+      <option value="theme-sakura" style="color:#333;">初戀櫻花粉</option>
+      <option value="theme-sepia" style="color:#333;">溫暖護眼黃</option>
+    </select>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 4px;">
+    <label for="linkMode" style="font-size: 12px; color: var(--sidebar-text); opacity: 0.8; font-weight: 600;">連線模式</label>
+    <select id="linkMode" title="切換主旨連結使用內網或外網" onchange="setLinkMode(this.value)" style="padding: 8px 10px; border-radius: 8px; border: 1px solid var(--sidebar-item-border); background: var(--sidebar-item-bg); font-size: 13px; font-weight: 500; cursor: pointer; color: var(--sidebar-text); width: 100%;">
+      <option value="auto" style="color:#333;">自動判斷</option>
+      <option value="internal" style="color:#333;">公司內網</option>
+      <option value="external" style="color:#333;">公司外網</option>
+    </select>
+  </div>
+  <div id="sessionRole" style="font-size:12px;color:var(--sidebar-text);opacity:.82;">權限：驗證中</div>
+</div>
+</div>
+<div class="nav data-nav" onclick="logout()" style="margin-top: 12px; color: var(--danger);">
+<span class="nav-label">
+<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line>
+</svg>
+登出系統
+</span>
+</div>
+</div>
+<div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+<div class="main">
+<div class="topbar">
+<div class="page-title-wrap">
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="選單">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="18" x2="20" y2="18"></line>
+</svg>
+</button>
+<h1 id="pageTitle">尚待發文</h1>
+</div>
+<div class="top-actions">
+<button class="btn primary-import" onclick="openImport()">
+<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 19h16"></path>
+</svg>
+批次匯入
+</button>
+<button class="btn secondary" onclick="openDispatchList()">
+<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M14 3h7v7"></path><path d="M10 14 21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path>
+</svg>
+發文作業
+</button>
+<button class="btn review-link" onclick="openMyReview()">
+<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M9 12l2 2 4-5"></path><path d="M21 12a9 9 0 1 1-4.2-7.6"></path><path d="M21 3v6h-6"></path>
+</svg>
+線上簽核
+</button>
+<button class="btn success-soft" onclick="batchDone()">
+<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path>
+</svg>
+批次完成
+</button>
+<button class="btn danger-soft" id="batchDeleteButton" onclick="batchDelete()">
+<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="m6 7 1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path>
+</svg>
+批次刪除
+</button>
+<span id="excelExportArea" style="display:none; gap: 8px;">
+<button class="btn blue-soft" onclick="openStatsModal()" style="background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe;">
+<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line>
+</svg>
+公文統計
+</button>
+<button class="btn excel-export" onclick="exportDoneExcel()">
+<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"></path>
+</svg>
+匯出 Excel
+</button>
+</span>
+<input type="file" id="backupFile" accept=".json" style="display:none" onchange="importBackup(event)">
+</div>
+</div>
+<div id="warningBox" class="warning" style="display:none"></div>
+<div class="cards">
+<div class="card"><p>尚待發文</p><h2 id="pendingCount">0</h2></div>
+<div class="card"><p>今日待發</p><h2 id="todayCount">0</h2></div>
+<div class="card"><p>已逾期</p><h2 id="overdueCount">0</h2></div>
+<div class="card"><p>累計已發</p><h2 id="doneCount">0</h2></div>
+</div>
+<div class="table-wrap">
+<div class="toolbar">
+<div class="dispatch-search">
+<div class="search-wrap">
+<input id="search" name="dispatch-search-keyword" autocomplete="off" placeholder=" " aria-describedby="dispatchSearchHint">
+<label for="search" class="dispatch-search-label">搜尋公文</label>
+<button type="button" id="clearSearchBtn" class="clear-search-btn" onclick="clearSearch()" title="清除搜尋" aria-label="清除搜尋">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;">
+<line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+</button>
+</div>
+<p id="dispatchSearchHint" class="dispatch-search-hint">可搜尋表單編號、主旨或承辦人。</p>
+</div>
+<span id="doneFilterArea" style="display:none; align-items:center; gap:8px;">
+<button class="btn blue quick-date" data-range="all" onclick="setQuickDate('all')">全部</button>
+<button class="btn muted-btn quick-date" data-range="today" onclick="setQuickDate('today')">今天</button>
+<button class="btn muted-btn quick-date" data-range="week" onclick="setQuickDate('week')">本週</button>
+<button class="btn muted-btn quick-date" data-range="month" onclick="setQuickDate('month')">本月</button>
+<span style="color:#cbd5e1; margin:0 4px;">|</span>
+<button class="btn muted-btn quick-date" data-range="custom" onclick="openCustomDateModal()">
+<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;margin-bottom:-3px;">
+<rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path>
+</svg>
+自訂區間
+</button>
+<input type="date" id="doneStartDate" style="display:none;">
+<input type="date" id="doneEndDate" style="display:none;">
+</span>
+</div>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th><input type="checkbox" id="selectAllVisible" class="select-all" title="全選目前畫面" onchange="toggleSelectAllVisible(this.checked)"></th>
+<th><button class="sort-btn" onclick="setSort('docNo')">表單編號 <span class="sort-mark" data-sort-mark="docNo"></span></button></th>
+<th><button class="sort-btn" onclick="setSort('subject')">主旨 <span class="sort-mark" data-sort-mark="subject"></span></button></th>
+<th><button class="sort-btn" onclick="setSort('projectNo')">計畫編號 <span class="sort-mark" data-sort-mark="projectNo"></span></button></th>
+<th><button class="sort-btn" onclick="setSort('handler')">承辦人 <span class="sort-mark" data-sort-mark="handler"></span></button></th>
+<th><button class="sort-btn" onclick="setSort('sendDate')">發文日期 <span class="sort-mark" data-sort-mark="sendDate"></span></button></th>
+<th><button class="sort-btn" onclick="setSort('displayDate')">公文顯示日期 <span class="sort-mark" data-sort-mark="displayDate"></span></button></th>
+<th><button class="sort-btn" onclick="setSort('status')">狀態 <span class="sort-mark" data-sort-mark="status"></span></button></th>
+<th>備註說明</th>
+<th class="done-column"><button class="sort-btn" onclick="setSort('doneTime')">完成時間 <span class="sort-mark" data-sort-mark="doneTime"></span></button></th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+<div id="paginationBar" style="margin-top:15px;text-align:center;"></div>
+</div>
+</div>
+<div class="modal" id="importModal">
+<div class="modal-box">
+<h2>智慧批次匯入</h2>
+<div style="position:relative; width:100%;">
+<div 
+id="importText"
+contenteditable="true"
+data-placeholder="💡 請貼入從「電子表單 → 待審表單 → 總發」項下的所有公文資料"
+style="
+width:100%;
+height:320px;
+padding:12px;
+border-radius:12px;
+border:1px solid #ccc;
+overflow:auto;
+background:white;
+white-space:pre-wrap;
+"></div>
+<button class="btn secondary" onclick="pasteFromClipboard()" style="position:absolute; top:8px; right:16px; padding:6px 10px; font-size:13px; display:flex; align-items:center; gap:6px; background:white; box-shadow:0 2px 4px rgba(0,0,0,0.05);">
+<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+快速貼上
+</button>
+</div>
+<div style="margin-top:14px;display:flex;gap:10px;">
+<button class="btn green" onclick="confirmImport()">確認匯入</button>
+<button class="btn blue" onclick="closeImport()">關閉</button>
+</div>
+</div>
+</div>
+<div class="modal" id="importPreviewModal">
+<div class="modal-box" style="width:720px;">
+<h2>確認同步內容</h2>
+<p style="margin-top:8px;color:#64748b;">請確認以下變更，按下「執行同步」後才會更新資料。</p>
+<div class="preview-summary">
+<div class="preview-stat">新增公文<strong id="previewAddedCount">0</strong></div>
+<div class="preview-stat">既有公文<strong id="previewExistingCount">0</strong></div>
+<div class="preview-stat danger">將標記已發文<strong id="previewAutoDoneCount">0</strong></div>
+</div>
+<div style="margin-bottom:14px;">
+<strong>新增公文</strong>
+<div id="previewAddedList" class="preview-list"></div>
+</div>
+<div style="margin-bottom:14px;">
+<strong>既有公文（保留原狀）</strong>
+<div id="previewExistingList" class="preview-list"></div>
+</div>
+<div style="margin-bottom:14px;">
+<strong style="color:#991b1b;">將自動標記為已發文</strong>
+<div id="previewAutoDoneList" class="preview-list"></div>
+</div>
+<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+<button class="btn secondary" onclick="closeImportPreview()">返回檢查</button>
+<button class="btn primary-import" onclick="executeImport()">執行同步</button>
+</div>
+</div>
+</div>
+<div class="modal" id="accessModal">
+<div class="modal-box access-modal-box" style="width:760px;max-width:95%;">
+<div class="access-modal-heading">
+<h2>帳號與同仁白名單</h2>
+<button type="button" class="access-modal-close" onclick="closeAccessModal()" aria-label="關閉帳號與同仁白名單" title="關閉">×</button>
+</div>
+<p style="margin:8px 0 14px;color:#64748b;">管理員可建立、停用或刪除承辦帳號，也可管理既有帳號的發文系統權限；新帳號首次登入必須更改臨時密碼。</p>
+<strong>建立新帳號</strong>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+<input id="newAccountEmployeeId" inputmode="numeric" maxlength="12" placeholder="輸入 4–12 位員工編號" style="flex:1;min-width:220px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;">
+<input id="newAccountTemporaryPassword" type="password" autocomplete="new-password" maxlength="128" placeholder="自訂臨時密碼（8–128 碼，不限組合）" style="flex:1;min-width:220px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;">
+<button class="btn primary-import" onclick="createManagedAccount()">建立帳號</button>
+</div>
+<div id="temporaryCredential" style="display:none;margin-top:10px;padding:12px;border:1px solid #f59e0b;background:#fffbeb;border-radius:8px;white-space:pre-wrap;"></div>
+<strong style="display:block;margin-top:18px;">既有登入帳號加入權限</strong>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+<input id="accessEmployeeId" inputmode="numeric" maxlength="12" placeholder="輸入 4–12 位員工編號" style="flex:1;min-width:220px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;">
+<button class="btn green" onclick="addAccessUser()">加入權限</button>
+</div>
+<strong style="display:block;margin-top:18px;">承辦帳號與權限</strong>
+<div id="managedAccountList" class="account-management-list" style="margin-top:8px;max-height:390px;"></div>
+<div style="display:flex;justify-content:flex-end;margin-top:14px;">
+<button class="btn secondary" onclick="closeAccessModal()">關閉</button>
+</div>
+</div>
+</div>
+<div class="modal" id="dateQuickModal">
+<div class="modal-box" style="width:380px; max-width:95%;">
+<h3 id="dateQuickModalTitle" style="margin-bottom:15px;">設定發文日期</h3>
+<div style="display:flex;flex-direction:column;gap:8px;">
+<button class="btn blue" onclick="quickDate(activeDateIndex,0);closeDateQuickModal();">今天</button>
+<button class="btn green" onclick="quickDate(activeDateIndex,1);closeDateQuickModal();">明天</button>
+<button class="btn orange" onclick="quickDate(activeDateIndex,2);closeDateQuickModal();">後天</button>
+<input type="date" id="modalDateInput" style="padding:10px;border:1px solid #ccc;border-radius:8px;">
+<button class="btn secondary" onclick="applyCustomDate()">
+<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path>
+</svg>
+選擇日期
+</button>
+<button class="btn red" onclick="closeDateQuickModal()">取消</button>
+</div>
+</div>
+</div>
+<div class="modal" id="statsModal">
+<div class="modal-box" style="width:700px; max-width:95%; padding:22px 26px;">
+<h2 style="margin-bottom:10px; display:flex; align-items:center; gap:8px; font-size:19px;">
+<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;color:#3b82f6;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+公文發送統計
+</h2>
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+    <p id="statsSubtitle" style="color:#64748b; margin:0; font-size:13px;"></p>
+    <div style="display:inline-flex; background:#f1f5f9; padding:3px; border-radius:8px; gap:3px;">
+        <button class="btn stats-mode-btn" id="statsModeDone" onclick="setStatsMode('doneTimestamp')" style="padding:4px 10px; font-size:12px; border-radius:6px; border:none; background:white; color:#2563eb; font-weight:600; box-shadow:0 1px 2px rgba(0,0,0,0.05);">完成時間</button>
+        <button class="btn stats-mode-btn" id="statsModeSend" onclick="setStatsMode('sendDate')" style="padding:4px 10px; font-size:12px; border-radius:6px; border:none; background:transparent; color:#64748b; font-weight:500;">發文日期</button>
+        <button class="btn stats-mode-btn" id="statsModeDisplay" onclick="setStatsMode('displayDate')" style="padding:4px 10px; font-size:12px; border-radius:6px; border:none; background:transparent; color:#64748b; font-weight:500;">公文顯示日期</button>
+    </div>
+</div>
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <button class="btn secondary" onclick="changeStatsMonth(-1)" style="padding:4px 10px; font-size:12px;">◀ 上個月</button>
+    <h3 id="statsMonthLabel" style="margin:0; color:var(--text-main, #334155); font-size:16px;"></h3>
+    <button class="btn secondary" onclick="changeStatsMonth(1)" style="padding:4px 10px; font-size:12px;">下個月 ▶</button>
+</div>
+<div id="calendarGrid" class="calendar-grid"></div>
+<div style="margin-top:12px; display:flex; justify-content:flex-end;">
+<button class="btn secondary" onclick="closeStatsModal()" style="padding:5px 14px; font-size:13px;">關閉</button>
+</div>
+</div>
+</div>
+<div class="modal" id="customDateModal">
+<div class="modal-box" style="width:380px; max-width:95%;">
+<h3 style="margin-bottom:15px;">自訂篩選區間</h3>
+<div style="display:flex;flex-direction:column;gap:8px;">
+<label style="font-size:14px; color:var(--text-muted, #64748b);">起始日期</label>
+<input type="date" id="modalStartDateInput" style="padding:10px;border:1px solid #ccc;border-radius:8px;">
+<label style="font-size:14px; color:var(--text-muted, #64748b); margin-top:8px;">結束日期</label>
+<input type="date" id="modalEndDateInput" style="padding:10px;border:1px solid #ccc;border-radius:8px;">
+<button class="btn blue" style="margin-top:12px;" onclick="applyCustomDateFilter()">
+套用篩選
+</button>
+<button class="btn red" onclick="closeCustomDateModal()">取消</button>
+</div>
+</div>
+</div>
+<dialog id="noteEditor" class="note-editor" aria-labelledby="noteEditorTitle" aria-describedby="noteEditorDoc">
+  <form id="noteEditorForm">
+    <header class="note-editor-heading">
+      <div><h2 id="noteEditorTitle">備註說明</h2><p id="noteEditorDoc"></p></div>
+      <button type="button" id="noteEditorClose" class="access-modal-close" aria-label="關閉備註">×</button>
+    </header>
+    <label for="noteEditorText">完整備註</label>
+    <textarea id="noteEditorText" rows="7" maxlength="2000" autofocus></textarea>
+    <p id="noteEditorError" class="note-editor-error" role="alert" hidden></p>
+    <div class="note-editor-actions">
+      <button type="button" id="noteEditorCancel" class="btn secondary">取消</button>
+      <button type="submit" id="noteEditorSave" class="btn blue">儲存備註</button>
+    </div>
+  </form>
+</dialog>
+`;
+
+function toggleMobileMenu() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.getElementById('mobileOverlay');
+    if (sidebar && overlay) {
+        sidebar.classList.toggle('mobile-open');
+        overlay.classList.toggle('active');
+    }
+}
+
+let isFirstSync = true;
+let doneDocsCount = 0; // 儀表板使用的累計已發數量
+let doneDocs = [];     // 已載入的歷史公文
+let doneDocsLoadedAll = false; // 是否已載入所有歷史公文
+let doneDocsLoadPromise = null; // 合併同時間的歷史查詢，避免重複計費讀取
+let doneDocsPageLoadPromise = null;
+let doneDocsPageHasNext = false;
+let doneDocsPageCursors = [null, null];
+const doneDocsPageCache = new Map();
+let doneDocsUseDocumentIdOrder = true;
+let doneDocsScopedQuery = null;
+let exactSearchDoc = null;
+let exactSearchDocNo = '';
+let exactSearchPromise = null;
+const statsCountCache = new Map();
+let currentUserRole = null;
+let activeSessionUid = null;
+let syncUnsubscribe = null;
+let accountManagementCache = { users: [], fetchedAt: 0 };
+const AUTH_PERSISTENCE_KEY = 'dispatch_remember_login';
+const AUTO_SESSION_RETRY_DELAYS = [2000, 5000, 15000];
+let sessionRetryTimer = null;
+let sessionRetryAttempt = 0;
+let sessionRetryInProgress = false;
+
+const SENSITIVE_STORAGE_KEYS = [
+    'syncAccount',
+    'syncPassword',
+    'syncToken',
+    'cachedDocs',
+    'syncOngoingUntil',
+    'firebase_done_docs_cache',
+    'firebase_done_docs_time'
+];
+
+function clearSensitiveBrowserStorage() {
+    SENSITIVE_STORAGE_KEYS.forEach(key => {
+        try { localStorage.removeItem(key); } catch(e) {}
+        try { sessionStorage.removeItem(key); } catch(e) {}
+    });
+}
+
+function rememberLoginEnabled() {
+    try { return localStorage.getItem(AUTH_PERSISTENCE_KEY) === '1'; }
+    catch (error) { return false; }
+}
+
+function saveRememberLogin(enabled) {
+    try {
+        if (enabled) localStorage.setItem(AUTH_PERSISTENCE_KEY, '1');
+        else localStorage.removeItem(AUTH_PERSISTENCE_KEY);
+    } catch (error) {}
+}
+
+function clearSessionRetryTimer() {
+    if (sessionRetryTimer) clearTimeout(sessionRetryTimer);
+    sessionRetryTimer = null;
+}
+
+function showConnectionIssue(message = '登入仍保留，系統正在重新驗證連線。') {
+    setStartupLoader(false);
+    const loginModal = document.getElementById('loginModal');
+    if (loginModal) loginModal.classList.add('hidden');
+    const messageEl = document.getElementById('connectionMessage');
+    if (messageEl) messageEl.textContent = message;
+    const modal = document.getElementById('connectionModal');
+    if (modal) modal.classList.remove('hidden');
+}
+
+function hideConnectionIssue() {
+    const modal = document.getElementById('connectionModal');
+    if (modal) modal.classList.add('hidden');
+}
+
+function isTerminalAuthError(error) {
+    const code = String(error?.code || '').toLowerCase();
+    return [
+        'auth/user-disabled',
+        'auth/user-not-found',
+        'auth/id-token-revoked',
+        'auth/user-token-expired',
+        'auth/invalid-user-token'
+    ].includes(code);
+}
+
+async function endSessionForAccessFailure(message) {
+    document.getElementById('noteEditor')?.close();
+    clearSessionRetryTimer();
+    sessionRetryAttempt = 0;
+    saveRememberLogin(false);
+    activeSessionUid = null;
+    currentUserRole = null;
+    isFirebaseError = true;
+    docs = [];
+    doneDocs = [];
+    if (typeof syncUnsubscribe === 'function') syncUnsubscribe();
+    syncUnsubscribe = null;
+    clearSensitiveBrowserStorage();
+    try {
+        const { auth, signOut } = window.firebaseAPI;
+        await signOut(auth);
+    } catch (error) {}
+    hideConnectionIssue();
+    setStartupLoader(false);
+    const errorEl = document.getElementById('loginError');
+    if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.classList.remove('hidden');
+    }
+    const loginModal = document.getElementById('loginModal');
+    if (loginModal) loginModal.classList.remove('hidden');
+}
+
+function scheduleSessionRetry() {
+    if (sessionRetryTimer || sessionRetryAttempt >= AUTO_SESSION_RETRY_DELAYS.length) return;
+    const delay = AUTO_SESSION_RETRY_DELAYS[sessionRetryAttempt];
+    sessionRetryAttempt += 1;
+    sessionRetryTimer = setTimeout(() => {
+        sessionRetryTimer = null;
+        retryCurrentSession({ automatic: true });
+    }, delay);
+}
+
+async function retryCurrentSession({ automatic = false } = {}) {
+    if (sessionRetryInProgress) return;
+    clearSessionRetryTimer();
+    if (!automatic) sessionRetryAttempt = 0;
+
+    const { auth } = window.firebaseAPI || {};
+    const user = auth?.currentUser;
+    if (!user) {
+        hideConnectionIssue();
+        const loginModal = document.getElementById('loginModal');
+        if (loginModal) loginModal.classList.remove('hidden');
+        return;
+    }
+
+    sessionRetryInProgress = true;
+    const retryButton = document.getElementById('retrySessionBtn');
+    if (retryButton) {
+        retryButton.disabled = true;
+        retryButton.textContent = '重新連線中…';
+    }
+
+    try {
+        await user.getIdToken(true);
+        const role = await resolveDocumentRole(user);
+        if (role === 'password_change_required') {
+            sessionRetryAttempt = 0;
+            hideConnectionIssue();
+            document.getElementById('changePasswordModal').classList.remove('hidden');
+            return;
+        }
+        if (!role) {
+            await endSessionForAccessFailure('此帳號的發文系統權限已移除，請聯絡系統管理員');
+            return;
+        }
+
+        currentUserRole = role;
+        activeSessionUid = user.uid;
+        isFirebaseError = false;
+        sessionRetryAttempt = 0;
+        if (!document.getElementById('tbody')) renderAppShell();
+        applyRoleToUI();
+        document.getElementById('loginModal').classList.add('hidden');
+        hideConnectionIssue();
+        setStartupLoader(true, '重新載入公文資料中...');
+        await initFirebaseSync();
+        await flushQueuedAutoImports();
+    } catch (error) {
+        console.warn('Session recovery failed:', error);
+        if (isTerminalAuthError(error)) {
+            await endSessionForAccessFailure('登入狀態已失效，請重新登入');
+            return;
+        }
+        const remaining = AUTO_SESSION_RETRY_DELAYS.length - sessionRetryAttempt;
+        showConnectionIssue(remaining > 0
+            ? `登入仍保留，連線驗證暫時失敗；系統將自動重試（剩餘 ${remaining} 次）。`
+            : '登入仍保留，但目前無法連線。請確認網路後點「立即重新連線」。');
+        scheduleSessionRetry();
+    } finally {
+        sessionRetryInProgress = false;
+        if (retryButton) {
+            retryButton.disabled = false;
+            retryButton.textContent = '立即重新連線';
+        }
+    }
+}
+
+function isAdmin() {
+    return currentUserRole === 'admin';
+}
+
+function applyRoleToUI() {
+    const roleEl = document.getElementById('sessionRole');
+    if (roleEl) roleEl.textContent = `權限：${isAdmin() ? '管理員' : '承辦人員'}`;
+    document.querySelectorAll('[data-admin-only="true"]').forEach(el => {
+        el.hidden = !isAdmin();
+    });
+}
+
+function setStartupLoader(visible, message = '確認登入狀態中...') {
+    const loader = document.getElementById('fullScreenLoader');
+    if (!loader) return;
+    const text = document.getElementById('fsLoaderText');
+    if (text) text.innerText = message;
+    loader.classList.toggle('hidden', !visible);
+}
+
+async function resolveDocumentRole(user) {
+    const { db, doc, getDoc, getIdTokenResult } = window.firebaseAPI;
+    const token = await getIdTokenResult(user);
+    if (token.claims.documentManagementMustChangePassword === true) {
+        return 'password_change_required';
+    }
+    if (token.claims.documentManagementAdmin === true) return 'admin';
+    const email = String(user.email || '').toLowerCase();
+    if (!email) return null;
+    const accessSnapshot = await getDoc(doc(db, 'document_management_access', email));
+    const access = accessSnapshot.exists() ? accessSnapshot.data() : null;
+    return access && access.active === true && access.role === 'staff' && access.email === email
+        ? 'staff'
+        : null;
+}
+
+function waitForFirstSync() {
+    return new Promise((resolve) => {
+        if (!isFirstSync) return resolve();
+        const check = setInterval(() => {
+            if (!isFirstSync) {
+                clearInterval(check);
+                resolve();
+            }
+        }, 100);
+    });
+}
+
+async function initFirebaseSync() {
+    if (!window.firebaseAPI) {
+        console.error("Firebase API not ready");
+        return;
+    }
+    const { db, collection, query, where, onSnapshot, getCountFromServer } = window.firebaseAPI;
+    
+    // 1. 取得歷史公文總數 (極低 Reads，只需抓 Count)
+    try {
+        const doneQuery = query(collection(db, "docs"), where("status", "==", "已發文"));
+        const snapshot = await getCountFromServer(doneQuery);
+        doneDocsCount = snapshot.data().count;
+        
+        const countEl = document.getElementById('doneCount');
+        if (countEl) countEl.innerText = doneDocsCount;
+        
+        const badgeEl = document.getElementById('doneBadge');
+        if (badgeEl) badgeEl.innerText = doneDocsCount;
+        
+        // 如果已經拿到主資料，再強制更新一次畫面確保同步
+        if (docs.length > 0) render();
+    } catch(e) {
+        console.error("Error getting done count:", e);
+    }
+    
+    // 2. 只即時監聽活躍公文 (大幅減少 Reads)
+    const activeQuery = query(collection(db, "docs"), where("status", "!=", "已發文"));
+    
+    if (typeof syncUnsubscribe === 'function') syncUnsubscribe();
+    syncUnsubscribe = onSnapshot(activeQuery, (snapshot) => {
+        // 防止首次空快取提前解除載入畫面與導致重複匯入
+        if (snapshot.metadata.fromCache && snapshot.empty) {
+            return;
+        }
+        
+        const loadedDocs = [];
+        snapshot.forEach(doc => {
+            loadedDocs.push(doc.data());
+        });
+        
+        docs = loadedDocs;
+        normalizeDates(docs);
+        
+        if (isFirstSync) {
+            setupEvents();
+            initFiltersAndEvents();
+            isFirstSync = false;
+        }
+        
+        // 若使用者正在輸入備註，暫緩重新渲染 DOM，避免輸入法中斷
+        const activeEl = document.activeElement;
+        const isEditingNote = activeEl && activeEl.tagName === 'INPUT' && activeEl.classList.contains('note');
+        if (!isEditingNote) {
+            render();
+        }
+        
+        // 資料載入完成，隱藏全螢幕載入動畫
+        const fsLoader = document.getElementById('fullScreenLoader');
+        if (fsLoader) fsLoader.classList.add('hidden');
+    }, async (error) => {
+        console.error("Firebase sync error:", error);
+        isFirebaseError = true;
+        if (typeof syncUnsubscribe === 'function') syncUnsubscribe();
+        syncUnsubscribe = null;
+        showConnectionIssue('登入仍保留，雲端連線或權限驗證暫時失敗；系統正在重新連線。');
+        scheduleSessionRetry();
+    });
+}
+
+function renderAppShell() {
+    document.getElementById('app').innerHTML = AppTemplate;
+    setupNoteEditor();
+    
+    const linkModeSelect = document.getElementById('linkMode');
+    if(linkModeSelect){
+        linkModeSelect.value = linkMode;
+    }
+    
+    const savedTheme = localStorage.getItem('dispatch_theme') ?? 'theme-dark';
+    document.documentElement.className = savedTheme;
+    const themeSelect = document.getElementById('themeSelect');
+    if(themeSelect) {
+        themeSelect.value = savedTheme;
+    }
+}
+
+let isFirebaseError = false;
+
+async function initApp() {
+    clearSensitiveBrowserStorage();
+    const {
+        auth,
+        signInWithEmailAndPassword,
+        onAuthStateChanged,
+        setPersistence,
+        browserSessionPersistence,
+        browserLocalPersistence
+    } = window.firebaseAPI;
+    const rememberInput = document.getElementById('rememberLogin');
+    if (rememberInput) rememberInput.checked = rememberLoginEnabled();
+    document.getElementById('retrySessionBtn')?.addEventListener('click', () => retryCurrentSession());
+    document.getElementById('connectionLogoutBtn')?.addEventListener('click', logout);
+    setStartupLoader(true);
+
+    onAuthStateChanged(auth, async user => {
+        if (!user) {
+            document.getElementById('noteEditor')?.close();
+            clearSessionRetryTimer();
+            sessionRetryAttempt = 0;
+            activeSessionUid = null;
+            currentUserRole = null;
+            hideConnectionIssue();
+            setStartupLoader(false);
+            document.getElementById('loginModal').classList.remove('hidden');
+            return;
+        }
+
+        if (activeSessionUid === user.uid && currentUserRole) return;
+
+        try {
+            const role = await resolveDocumentRole(user);
+            if (role === 'password_change_required') {
+                setStartupLoader(false);
+                document.getElementById('loginModal').classList.add('hidden');
+                document.getElementById('changePasswordModal').classList.remove('hidden');
+                return;
+            }
+            if (!role) {
+                await endSessionForAccessFailure('此帳號尚未取得發文系統權限，請聯絡系統管理員');
+                return;
+            }
+
+            currentUserRole = role;
+            activeSessionUid = user.uid;
+            isFirebaseError = false;
+            sessionRetryAttempt = 0;
+            hideConnectionIssue();
+            renderAppShell();
+            applyRoleToUI();
+            document.getElementById('loginModal').classList.add('hidden');
+
+            const fsLoader = document.getElementById('fullScreenLoader');
+            if (fsLoader) {
+                document.getElementById('fsLoaderText').innerText = "載入公文資料中...";
+                fsLoader.classList.remove('hidden');
+            }
+            await initFirebaseSync();
+            await flushQueuedAutoImports();
+        } catch (error) {
+            console.error('Role verification error:', error);
+            if (isTerminalAuthError(error)) {
+                await endSessionForAccessFailure('登入狀態已失效，請重新登入');
+                return;
+            }
+            showConnectionIssue('登入仍保留，但目前無法驗證系統權限；系統正在重新連線。');
+            scheduleSessionRetry();
+        }
+    });
+    
+    document.getElementById('loginBtn').addEventListener('click', async () => {
+        const accInput = document.getElementById('loginAccount').value.trim();
+        const pwdInput = document.getElementById('loginPassword').value;
+        
+        if(!/^\d{4,12}$/.test(accInput) || !pwdInput) {
+            document.getElementById('loginError').innerText = "請輸入 4–12 位數字員工編號與密碼";
+            document.getElementById('loginError').classList.remove('hidden');
+            return;
+        }
+        
+        document.getElementById('loginBtn').innerText = "驗證中...";
+        document.getElementById('loginError').classList.add('hidden');
+        
+        try {
+            const remember = document.getElementById('rememberLogin')?.checked === true;
+            await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
+
+            // 將員工編號轉換為虛擬 Email 格式供 Firebase 認證使用
+            const virtualEmail = `${accInput}@sinotech.com`;
+            await signInWithEmailAndPassword(auth, virtualEmail, pwdInput);
+            saveRememberLogin(remember);
+
+            // 只保存登入模式，不在 Web Storage 留存員工編號或密碼。
+            document.getElementById('loginPassword').value = '';
+        } catch (error) {
+            console.error("Login verification error:", error);
+            const code = String(error?.code || '');
+            document.getElementById('loginError').innerText = code === 'auth/network-request-failed'
+                ? '網路連線失敗，請確認連線後再試'
+                : '帳號不存在或密碼錯誤';
+            document.getElementById('loginError').classList.remove('hidden');
+        } finally {
+            document.getElementById('loginBtn').innerText = "登入";
+        }
+    });
+}
+
+async function logout() {
+    if (typeof syncUnsubscribe === 'function') {
+        syncUnsubscribe();
+        syncUnsubscribe = null;
+    }
+    clearSensitiveBrowserStorage();
+    saveRememberLogin(false);
+    clearSessionRetryTimer();
+    sessionRetryAttempt = 0;
+    try {
+        const { auth, signOut } = window.firebaseAPI;
+        await signOut(auth);
+    } catch (error) {
+        console.error('Logout error:', error);
+    } finally {
+        location.reload();
+    }
+}
+
+async function changeOwnPassword() {
+    const password = document.getElementById('newPassword').value;
+    const confirmation = document.getElementById('confirmNewPassword').value;
+    const errorEl = document.getElementById('changePasswordError');
+    const button = document.getElementById('changePasswordBtn');
+    errorEl.classList.add('hidden');
+
+    if (password.length < 8 || password.length > 128) {
+        errorEl.textContent = '密碼長度需為 8–128 碼';
+        errorEl.classList.remove('hidden');
+        return;
+    }
+    if (password !== confirmation) {
+        errorEl.textContent = '兩次輸入的密碼不一致';
+        errorEl.classList.remove('hidden');
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = '更新中…';
+    try {
+        const { functions, httpsCallable, auth } = window.firebaseAPI;
+        const changePassword = httpsCallable(functions, 'documentManagementChangeOwnPassword');
+        await changePassword({ password });
+        await auth.currentUser.getIdToken(true);
+        location.reload();
+    } catch (error) {
+        console.error('Password change error:', error);
+        errorEl.textContent = '密碼更新失敗，請確認 App Check 與後端功能已部署';
+        errorEl.classList.remove('hidden');
+    } finally {
+        button.disabled = false;
+        button.textContent = '更新密碼';
+    }
+}
+
+async function openAccessModal() {
+    if (!isAdmin()) return;
+    document.getElementById('accessModal').style.display = 'flex';
+    await loadManagedAccounts();
+}
+
+function closeAccessModal() {
+    document.getElementById('accessModal').style.display = 'none';
+}
+
+async function callDocumentFunction(name, data = {}) {
+    const { functions, httpsCallable } = window.firebaseAPI;
+    return httpsCallable(functions, name)(data);
+}
+
+async function createManagedAccount() {
+    if (!isAdmin()) return;
+    const input = document.getElementById('newAccountEmployeeId');
+    const passwordInput = document.getElementById('newAccountTemporaryPassword');
+    const employeeId = input.value.trim();
+    const temporaryPassword = passwordInput.value;
+    if (!/^\d{4,12}$/.test(employeeId)) {
+        alert('請輸入 4–12 位數字員工編號。');
+        return;
+    }
+    if (temporaryPassword.length < 8 || temporaryPassword.length > 128) {
+        alert('臨時密碼長度需為 8–128 碼。');
+        return;
+    }
+    try {
+        const result = await callDocumentFunction('documentManagementCreateUser', { employeeId, temporaryPassword });
+        const credential = document.getElementById('temporaryCredential');
+        const message = document.createElement('div');
+        message.textContent = `帳號：${result.data.email}\n一次性臨時密碼：${temporaryPassword}\n請安全交付本人，首次登入會強制變更。`;
+        const copyButton = document.createElement('button');
+        copyButton.type = 'button';
+        copyButton.className = 'btn secondary';
+        copyButton.style.cssText = 'margin-top:8px;padding:5px 10px;';
+        copyButton.textContent = '複製帳密';
+        copyButton.addEventListener('click', () => copyToClipboard(
+            `帳號：${employeeId}\n臨時密碼：${temporaryPassword}`
+        ));
+        credential.replaceChildren(message, copyButton);
+        credential.style.display = 'block';
+        input.value = '';
+        passwordInput.value = '';
+        await loadManagedAccounts(true);
+    } catch (error) {
+        console.error('Create account error:', error);
+        alert('建立帳號失敗；若帳號已存在，請改用「加入權限」。');
+    }
+}
+
+function formatLastSignInTime(value) {
+    if (!value) return '尚未登入';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '尚未登入';
+    const formatter = new Intl.DateTimeFormat('zh-TW', {
+        timeZone: 'Asia/Taipei',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+    });
+    const parts = Object.fromEntries(
+        formatter.formatToParts(date)
+            .filter(part => part.type !== 'literal')
+            .map(part => [part.type, part.value])
+    );
+    return `${parts.year}/${parts.month}/${parts.day} ${parts.hour}:${parts.minute}`;
+}
+
+function createAccountStatusBadge(text, state) {
+    const badge = document.createElement('span');
+    badge.className = `account-status-badge ${state}`;
+    badge.textContent = text;
+    return badge;
+}
+
+function createAccountActionButton(text, className, handler) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `btn account-action ${className}`;
+    button.textContent = text;
+    button.addEventListener('click', handler);
+    return button;
+}
+
+function renderManagedAccountList(entries) {
+    const list = document.getElementById('managedAccountList');
+    list.replaceChildren();
+    if (entries.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'account-list-message';
+        empty.textContent = '目前沒有已授權的承辦帳號。';
+        list.appendChild(empty);
+        return;
+    }
+    entries.forEach(entry => {
+        const row = document.createElement('div');
+        row.className = 'account-management-row';
+
+        const details = document.createElement('div');
+        details.className = 'account-details';
+        const identity = document.createElement('div');
+        identity.className = 'account-identity';
+        const employeeId = document.createElement('strong');
+        employeeId.textContent = entry.employeeId || '未知員編';
+        const email = document.createElement('span');
+        email.textContent = entry.email || '無電子郵件';
+        identity.append(employeeId, email);
+
+        const statuses = document.createElement('div');
+        statuses.className = 'account-statuses';
+        if (entry.authExists === false) {
+            statuses.append(createAccountStatusBadge('帳號：不存在', 'missing'));
+        } else if (entry.disabled) {
+            statuses.append(createAccountStatusBadge('帳號：已停用', 'disabled'));
+        } else {
+            statuses.append(createAccountStatusBadge('帳號：使用中', 'active'));
+        }
+        statuses.append(createAccountStatusBadge(
+            entry.active === false ? '權限：已停用' : '權限：已開通',
+            entry.active === false ? 'disabled' : 'active'
+        ));
+
+        const lastLogin = document.createElement('div');
+        lastLogin.className = 'account-last-login';
+        lastLogin.textContent = entry.authExists === false
+            ? '最近登入：無登入帳號'
+            : `最近登入：${formatLastSignInTime(entry.lastSignInTime)}`;
+        details.append(identity, statuses, lastLogin);
+
+        const actions = document.createElement('div');
+        actions.className = 'account-actions';
+        if (entry.authExists !== false && entry.uid) {
+            actions.append(createAccountActionButton(
+                entry.disabled ? '啟用帳號' : '停用帳號',
+                'secondary',
+                () => setManagedAccountDisabled(entry.uid, !entry.disabled)
+            ));
+            actions.append(createAccountActionButton(
+                '移除權限',
+                'permission-soft',
+                () => removeAccessUser(entry.email)
+            ));
+            actions.append(createAccountActionButton(
+                '刪除帳號',
+                'danger-soft',
+                () => deleteManagedAccount(entry.uid, entry.email)
+            ));
+        } else {
+            actions.append(createAccountActionButton(
+                '移除失效紀錄',
+                'danger-soft',
+                () => removeAccessUser(entry.email)
+            ));
+        }
+        row.append(details, actions);
+        list.appendChild(row);
+    });
+}
+
+function showAccountManagementError(messageText) {
+    const list = document.getElementById('managedAccountList');
+    list.replaceChildren();
+    const message = document.createElement('div');
+    message.className = 'account-list-message error';
+    message.textContent = messageText;
+    list.appendChild(message);
+}
+
+async function loadManagedAccounts(forceRefresh = false) {
+    if (!isAdmin()) return;
+    const list = document.getElementById('managedAccountList');
+    let users = accountManagementCache.users;
+    const cacheFresh = Date.now() - accountManagementCache.fetchedAt < 30000;
+
+    if (!forceRefresh && cacheFresh) {
+        renderManagedAccountList(users);
+    } else {
+        list.replaceChildren();
+        const loading = document.createElement('div');
+        loading.className = 'account-list-message';
+        loading.textContent = '載入中…';
+        list.appendChild(loading);
+    }
+    try {
+        if (forceRefresh || !cacheFresh) {
+            const result = await callDocumentFunction('documentManagementListUsers');
+            users = Array.isArray(result.data.users) ? result.data.users : [];
+            users.sort((a, b) => String(a.employeeId || '').localeCompare(String(b.employeeId || '')));
+            accountManagementCache = { users, fetchedAt: Date.now() };
+        }
+        renderManagedAccountList(users);
+    } catch (error) {
+        console.error('Managed account list error:', error);
+        showAccountManagementError('帳號與權限讀取失敗，請確認 App Check 與 Cloud Functions 已部署。');
+    }
+}
+
+async function setManagedAccountDisabled(uid, disabled) {
+    if (!isAdmin()) return;
+    if (!confirm(`確定${disabled ? '停用' : '啟用'}這個帳號？`)) return;
+    try {
+        await callDocumentFunction('documentManagementSetUserDisabled', { uid, disabled });
+        await loadManagedAccounts(true);
+        showToast(disabled ? '帳號已停用' : '帳號已啟用');
+    } catch (error) {
+        console.error('Account status error:', error);
+        alert('帳號狀態更新失敗。');
+    }
+}
+
+async function deleteManagedAccount(uid, email) {
+    if (!isAdmin()) return;
+    if (!confirm(`確定永久刪除 ${email}？此操作無法復原。`)) return;
+    try {
+        await callDocumentFunction('documentManagementDeleteUser', { uid });
+        await loadManagedAccounts(true);
+        showToast('帳號與系統權限已刪除');
+    } catch (error) {
+        console.error('Delete account error:', error);
+        alert('帳號刪除失敗。');
+    }
+}
+
+async function addAccessUser() {
+    if (!isAdmin()) return;
+    const input = document.getElementById('accessEmployeeId');
+    const employeeId = input.value.trim();
+    if (!/^\d{4,12}$/.test(employeeId)) {
+        alert('請輸入 4–12 位數字員工編號。');
+        return;
+    }
+
+    const email = `${employeeId}@sinotech.com`.toLowerCase();
+    try {
+        const { db, doc, setDoc } = window.firebaseAPI;
+        await setDoc(doc(db, 'document_management_access', email), {
+            employeeId,
+            email,
+            role: 'staff',
+            active: true
+        });
+        input.value = '';
+        await loadManagedAccounts(true);
+        showToast(`已開通 ${employeeId} 的系統權限`);
+    } catch (error) {
+        console.error('Add access error:', error);
+        alert('加入系統權限失敗，請確認該帳號已存在且管理員權限有效。');
+    }
+}
+
+async function removeAccessUser(email) {
+    if (!isAdmin()) return;
+    if (!confirm(`確定移除 ${email} 的發文系統權限？帳號本身不會刪除。`)) return;
+    try {
+        const { db, doc, deleteDoc } = window.firebaseAPI;
+        await deleteDoc(doc(db, 'document_management_access', String(email)));
+        await loadManagedAccounts(true);
+        showToast('已移除發文系統權限');
+    } catch (error) {
+        console.error('Remove access error:', error);
+        alert('移除系統權限失敗。');
+    }
+}
+
+// Firestore Helpers
+function clearDoneDocsCache() {
+    doneDocsLoadedAll = false;
+    doneDocsPageHasNext = false;
+    doneDocsPageCursors = [null, null];
+    doneDocsPageCache.clear();
+    doneDocsScopedQuery = null;
+    statsCountCache.clear();
+}
+
+async function loadDoneDocsPage(page = 1, forceRefresh = false) {
+    if (!window.firebaseAPI || doneDocsLoadedAll) return false;
+    const targetPage = Math.max(1, Number(page) || 1);
+    const cached = doneDocsPageCache.get(targetPage);
+    if (cached && !forceRefresh) {
+        doneDocs = cached.items.slice();
+        doneDocsPageHasNext = cached.hasNext;
+        doneDocsScopedQuery = null;
+        currentPage = targetPage;
+        return true;
+    }
+    if (targetPage > 1 && !doneDocsPageCursors[targetPage]) return false;
+    if (doneDocsPageLoadPromise) return doneDocsPageLoadPromise;
+
+    const {
+        db, collection, query, where, orderBy, documentId,
+        limit, startAfter, getDocs
+    } = window.firebaseAPI;
+
+    doneDocsPageLoadPromise = (async () => {
+        try {
+            const buildQuery = useDocumentIdOrder => {
+                const constraints = [where("status", "==", "已發文")];
+                if (useDocumentIdOrder) constraints.push(orderBy(documentId(), "desc"));
+                const cursor = doneDocsPageCursors[targetPage];
+                if (cursor) constraints.push(startAfter(cursor));
+                constraints.push(limit(doneDocsPageSize));
+                return query(collection(db, "docs"), ...constraints);
+            };
+
+            let snapshot;
+            try {
+                snapshot = await getDocs(buildQuery(doneDocsUseDocumentIdOrder));
+            } catch (error) {
+                if (!doneDocsUseDocumentIdOrder || error?.code !== 'failed-precondition') throw error;
+                // 若現有 Firestore 索引不支援文件編號倒序，退回預設文件順序，仍維持 50 筆分批讀取。
+                console.warn('Falling back to default completed-document ordering:', error);
+                doneDocsUseDocumentIdOrder = false;
+                snapshot = await getDocs(buildQuery(false));
+            }
+
+            const loaded = snapshot.docs.map(item => {
+                const data = item.data();
+                return { ...data, docNo: data.docNo || item.id };
+            });
+            normalizeDates(loaded);
+            loaded.sort((a, b) => (b.doneTimestamp || 0) - (a.doneTimestamp || 0));
+
+            const hasNext = loaded.length === doneDocsPageSize && targetPage * doneDocsPageSize < doneDocsCount;
+            doneDocs = loaded;
+            doneDocsPageHasNext = hasNext;
+            doneDocsScopedQuery = null;
+            currentPage = targetPage;
+            doneDocsPageCache.set(targetPage, { items: loaded.slice(), hasNext });
+            if (snapshot.docs.length) doneDocsPageCursors[targetPage + 1] = snapshot.docs[snapshot.docs.length - 1];
+            return true;
+        } catch (error) {
+            console.error('Error loading completed-document page:', error);
+            showToast('歷史公文載入失敗，請稍後重試');
+            return false;
+        } finally {
+            doneDocsPageLoadPromise = null;
+        }
+    })();
+    return doneDocsPageLoadPromise;
+}
+
+async function updateDocInCloud(docNo, data) {
+    if(!window.firebaseAPI) return false;
+    const { db, doc, setDoc } = window.firebaseAPI;
+    try {
+        await setDoc(doc(db, "docs", String(docNo)), data, { merge: true });
+        // 一般日期／備註更新不影響歷史集合，避免因此重讀全部已發文公文。
+        if (Object.prototype.hasOwnProperty.call(data, 'status')) clearDoneDocsCache();
+        if (['doneTimestamp', 'sendDate', 'displayDate'].some(key => Object.prototype.hasOwnProperty.call(data, key))) {
+            statsCountCache.clear();
+        }
+        return true;
+    } catch(e) {
+        console.error("Error updating doc:", e);
+        return false;
+    }
+}
+
+async function setDocInCloud(docNo, data) {
+    if(!window.firebaseAPI) return;
+    const { db, doc, setDoc } = window.firebaseAPI;
+    try {
+        await setDoc(doc(db, "docs", String(docNo)), data);
+        if (data?.status === '已發文') clearDoneDocsCache();
+    } catch(e) { console.error("Error setting doc:", e); }
+}
+
+async function deleteDocInCloud(docNo) {
+    if(!window.firebaseAPI) return;
+    const { db, doc, deleteDoc } = window.firebaseAPI;
+    const removesHistoricalDocument = getDocByNo(docNo)?.status === '已發文';
+    try {
+        await deleteDoc(doc(db, "docs", String(docNo)));
+        if (removesHistoricalDocument) clearDoneDocsCache();
+    } catch(e) { console.error("Error deleting doc:", e); }
+}
+
+async function saveBatchToCloud(docsArray) {
+    if(!window.firebaseAPI) return;
+    const { db, doc, writeBatch } = window.firebaseAPI;
+    
+    // Firestore batch limit is 500
+    const CHUNK_SIZE = 500;
+    for (let i = 0; i < docsArray.length; i += CHUNK_SIZE) {
+        const chunk = docsArray.slice(i, i + CHUNK_SIZE);
+        try {
+            const batch = writeBatch(db);
+            chunk.forEach(d => {
+                if(d.docNo) {
+                    batch.set(doc(db, "docs", String(d.docNo)), d, { merge: true });
+                }
+            });
+            await batch.commit();
+        } catch (e) {
+            console.error("Error committing batch:", e);
+        }
+    }
+    if (docsArray.some(item => item?.status === '已發文')) clearDoneDocsCache();
+}
+
+
+async function loadDataAndRender(silent = false) {
+    const result = await fetchFromCloud(silent);
+    if (result && result.success) {
+        docs = result.data;
+        normalizeDates(docs);
+        setupEvents();
+        initFiltersAndEvents();
+        render();
+        return { success: true };
+    }
+    return result;
+}
+
+let isEventsSetup = false;
+function setupEvents() {
+    if (isEventsSetup) return;
+    isEventsSetup = true;
+    const tbody = document.getElementById('tbody');
+    if(tbody) {
+        tbody.addEventListener('click', e => {
+            const btn = e.target.closest('[data-action]');
+            if (!btn || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+            const action = btn.dataset.action;
+            const docNo = btn.dataset.docno;
+            
+            if (action === 'openDateQuickModal') openDateQuickModal(docNo);
+            else if (action === 'openDateQuickModalDisplay') openDateQuickModal(docNo, 'display');
+            else if (action === 'openCompare') openCompare(docNo);
+            else if (action === 'openNoteEditor') openNoteEditor(btn);
+            else if (action === 'deleteDoc') deleteDoc(docNo);
+            else if (action === 'copyDocNo' && docNo) copyToClipboard(docNo);
+            else if (action === 'setFilter') setFilter(btn.dataset.filter, btn);
+        });
+
+        tbody.addEventListener('change', e => {
+            if (!e.target.dataset.action) return;
+            const action = e.target.dataset.action;
+            const docNo = e.target.dataset.docno;
+            const val = e.target.value;
+            
+            if (action === 'updateSend') updateSend(docNo, val);
+            else if (action === 'updateDisplay') updateDisplay(docNo, val);
+            else if (action === 'changeStatus') changeStatus(docNo, val);
+            else if (action === 'updateNote') saveInlineNote(e.target);
+        });
+
+        tbody.addEventListener('focusout', e => {
+            if (e.target.matches('input.note')) scheduleNoteLayout();
+        });
+    }
+    
+    // Add setFilter delegation for sidebar links
+    const sidebar = document.querySelector('.sidebar');
+    if(sidebar) {
+        sidebar.addEventListener('click', e => {
+            const btn = e.target.closest('[data-action="setFilter"]');
+            if (btn) setFilter(btn.dataset.filter, btn);
+        });
+        sidebar.addEventListener('mouseleave', () => {
+            sidebar.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+}
+
+function normalizeDates(docsArray) {
+    docsArray.forEach(d=>{
+        if (!d || typeof d !== 'object') return;
+        ['sendDate', 'displayDate'].forEach(field => {
+            d[field] = String(d[field] ?? '');
+            if (d[field] && d[field].includes('T')) {
+                const dateObj = new Date(d[field]);
+                if (!isNaN(dateObj)) {
+                    d[field] = dateObj.getFullYear() + '-' + String(dateObj.getMonth() + 1).padStart(2, '0') + '-' + String(dateObj.getDate()).padStart(2, '0');
+                }
+            }
+        });
+        
+        d.doneTime = String(d.doneTime ?? '');
+        if(d.status !== '已發文' || !d.doneTime) return;
+        if(
+            d.doneTime.includes('上午') ||
+            d.doneTime.includes('下午')
+        ){
+            const m = d.doneTime.match(/(\d+)\/(\d+)\/(\d+)\s*(上午|下午)(\d+):(\d+):(\d+)/);
+            if(m){
+                let hour = Number(m[5]);
+                if(m[4] === '下午' && hour < 12){ hour += 12; }
+                if(m[4] === '上午' && hour === 12){ hour = 0; }
+                d.doneTimestamp = new Date(`${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')} ${String(hour).padStart(2,'0')}:${m[6]}`).getTime();
+                d.doneTime = `${m[1]}/${String(m[2]).padStart(2,'0')}/${String(m[3]).padStart(2,'0')} ${String(hour).padStart(2,'0')}:${String(m[6]).padStart(2,'0')}`;
+            }
+        }else{
+            const dateObj = new Date(d.doneTime);
+            if(!isNaN(dateObj)){
+                d.doneTimestamp = dateObj.getTime();
+                d.doneTime = dateObj.getFullYear() + '/' + String(dateObj.getMonth()+1).padStart(2,'0') + '/' + String(dateObj.getDate()).padStart(2,'0') + ' ' + String(dateObj.getHours()).padStart(2,'0') + ':' + String(dateObj.getMinutes()).padStart(2,'0');
+            }
+        }
+    });
+}
+
+let docs = [];
+
+let currentFilter = 'pending';
+let selectedForecastDate = '';
+let pendingImportPlan = null;
+let currentPage = 1;
+let sortState = { key: '', direction: 'asc' };
+let linkMode = localStorage.getItem('dispatch_link_mode') || 'auto';
+const pageSize = 20;
+const doneDocsPageSize = 50;
+const internalSinoSignHost = 'iiseng.sinotech-eng.com';
+const externalSinoSignHost = 'web.sinotech-eng.com';
+const dispatchListPath = '/SinoForm/Doc/Dispatch';
+const dispatchDetailPath = '/SinoForm/Doc/Dispatch1/';
+const signEditPath = '/SinoSign/Form/Edit/';
+const myReviewPath = '/SinoSign/#/MyReview';
+
+function getLocalDateString(date = new Date()){
+
+return (
+date.getFullYear() + '-' +
+String(date.getMonth()+1).padStart(2,'0') + '-' +
+String(date.getDate()).padStart(2,'0')
+);
+
+}
+
+function getLocalDateTimestamp(dateString,endOfDay=false){
+
+const [year,month,day]=dateString.split('-').map(Number);
+
+return new Date(
+year,
+month-1,
+day,
+endOfDay ? 23 : 0,
+endOfDay ? 59 : 0,
+endOfDay ? 59 : 0,
+endOfDay ? 999 : 0
+).getTime();
+
+}
+
+function getDoneInfo(){
+
+const now = new Date();
+
+return {
+    timestamp: now.getTime(),
+    display:
+        now.getFullYear() + '/' +
+        String(now.getMonth()+1).padStart(2,'0') + '/' +
+        String(now.getDate()).padStart(2,'0') + ' ' +
+        String(now.getHours()).padStart(2,'0') + ':' +
+        String(now.getMinutes()).padStart(2,'0')
+};
+
+}
+
+function escapeHTML(value){
+return String(value ?? '')
+.replace(/&/g,'&amp;')
+.replace(/</g,'&lt;')
+.replace(/>/g,'&gt;')
+.replace(/"/g,'&quot;')
+.replace(/'/g,'&#039;');
+}
+
+function cleanBoundedText(value, maxLength) {
+return String(value ?? '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, maxLength);
+}
+
+function normalizeDocNo(value) {
+const docNo = String(value ?? '').trim();
+return /^\d{10}$/.test(docNo) ? docNo : '';
+}
+
+function normalizeDateValue(value) {
+const date = String(value ?? '').trim();
+return date === '' || /^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(date) ? date : '';
+}
+
+function isAllowedBusinessUrl(value) {
+if (!value) return true;
+try {
+const url = new URL(String(value));
+return (url.protocol === 'https:' || url.protocol === 'http:') &&
+    (url.hostname === internalSinoSignHost || url.hostname === externalSinoSignHost);
+} catch (error) {
+return false;
+}
+}
+
+function normalizeImportItem(item, index = 0) {
+if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
+const docNo = normalizeDocNo(item.docNo);
+const subject = cleanBoundedText(item.subject, 500);
+const url = String(item.url ?? '').trim().slice(0, 2000);
+if (!docNo || !subject || !isAllowedBusinessUrl(url)) return null;
+return {
+    projectNo: cleanBoundedText(item.projectNo, 50),
+    docNo,
+    subject,
+    handler: cleanBoundedText(item.handler, 100),
+    url,
+    sortOrder: Number.isInteger(item.sortOrder) && item.sortOrder >= 0 ? item.sortOrder : index + 1
+};
+}
+
+function normalizeBackupRecord(item, index = 0) {
+const base = normalizeImportItem(item, index);
+if (!base) return null;
+const status = item.status === '已發文' ? '已發文' : (item.status === '待發' ? '待發' : null);
+if (!status) return null;
+const doneTimestamp = Number(item.doneTimestamp ?? 0);
+if (!Number.isSafeInteger(doneTimestamp) || doneTimestamp < 0) return null;
+return {
+    ...base,
+    sendDate: normalizeDateValue(item.sendDate),
+    displayDate: normalizeDateValue(item.displayDate),
+    status,
+    doneTime: cleanBoundedText(item.doneTime, 50),
+    doneTimestamp,
+    note: cleanBoundedText(item.note, 2000)
+};
+}
+
+function setSafeImportHTML(rawHtml) {
+const editor = document.getElementById('importText');
+const parsed = new DOMParser().parseFromString(String(rawHtml ?? ''), 'text/html');
+const fragment = document.createDocumentFragment();
+const blockTags = new Set(['DIV', 'P', 'TR', 'LI', 'SECTION', 'ARTICLE', 'HEADER']);
+
+function appendSafeNode(node, parent) {
+    if (node.nodeType === Node.TEXT_NODE) {
+        parent.appendChild(document.createTextNode(node.textContent || ''));
+        return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    if (node.tagName === 'BR') {
+        parent.appendChild(document.createElement('br'));
+        return;
+    }
+    if (node.tagName === 'A') {
+        const href = node.getAttribute('href') || '';
+        if (isAllowedBusinessUrl(href)) {
+            const anchor = document.createElement('a');
+            anchor.href = href;
+            anchor.textContent = node.textContent || '';
+            anchor.rel = 'noopener noreferrer';
+            parent.appendChild(anchor);
+        } else {
+            parent.appendChild(document.createTextNode(node.textContent || ''));
+        }
+    } else {
+        [...node.childNodes].forEach(child => appendSafeNode(child, parent));
+    }
+    if (blockTags.has(node.tagName)) parent.appendChild(document.createElement('br'));
+}
+
+[...parsed.body.childNodes].forEach(node => appendSafeNode(node, fragment));
+editor.replaceChildren(fragment);
+}
+
+function normalizeText(value){
+return String(value ?? '').toLowerCase().replace(/\s+/g,'');
+}
+
+function getEffectiveLinkMode(){
+if(linkMode !== 'auto'){
+return linkMode;
+}
+
+return location.hostname === internalSinoSignHost ? 'internal' : 'external';
+}
+
+function getSmartUrl(rawUrl){
+if(!rawUrl){
+return '';
+}
+
+try{
+const url = new URL(rawUrl);
+const isSinoSignEdit =
+(url.hostname === internalSinoSignHost || url.hostname === externalSinoSignHost) &&
+url.pathname.startsWith('/SinoSign/Form/Edit/');
+
+if(!isSinoSignEdit){
+return rawUrl;
+}
+
+url.protocol = 'https:';
+url.hostname = getEffectiveLinkMode() === 'internal'
+? internalSinoSignHost
+: externalSinoSignHost;
+
+if(getEffectiveLinkMode() === 'internal'){
+url.protocol = 'http:';
+}
+
+return url.toString();
+}catch(err){
+return rawUrl;
+}
+}
+
+function getSmartBaseUrl(){
+return getEffectiveLinkMode() === 'internal'
+? `http://${internalSinoSignHost}`
+: `https://${externalSinoSignHost}`;
+}
+
+function extractFormId(rawUrl){
+if(!rawUrl){
+return '';
+}
+
+try{
+const url = new URL(rawUrl);
+const match = url.pathname.match(/\/(?:SinoSign\/Form\/Edit|SinoForm\/Doc\/Dispatch1)\/([^/?#]+)/i);
+return match ? match[1] : '';
+}catch(err){
+const match = String(rawUrl).match(/\/(?:SinoSign\/Form\/Edit|SinoForm\/Doc\/Dispatch1)\/([^/?#]+)/i);
+return match ? match[1] : '';
+}
+}
+
+function getSignEditUrl(rawUrl){
+const id=extractFormId(rawUrl);
+return id ? `${getSmartBaseUrl()}${signEditPath}${id}` : getSmartUrl(rawUrl);
+}
+
+function getDispatchDetailUrl(rawUrl){
+const id=extractFormId(rawUrl);
+return id ? `${getSmartBaseUrl()}${dispatchDetailPath}${id}` : '';
+}
+
+function getDispatchListUrl(){
+return `${getSmartBaseUrl()}${dispatchListPath}`;
+}
+
+function getMyReviewUrl(){
+return `${getSmartBaseUrl()}${myReviewPath}`;
+}
+
+function getLinkModeLabel(){
+const mode=getEffectiveLinkMode();
+return mode === 'internal' ? '公司內連結' : '公司外連結';
+}
+
+let toastQueue = [];
+let isToastShowing = false;
+
+function showToast(message) {
+  toastQueue.push(message);
+  processToastQueue();
+}
+
+function processToastQueue() {
+  if (isToastShowing || toastQueue.length === 0) return;
+  
+  isToastShowing = true;
+  const message = toastQueue.shift();
+  
+  let toast = document.getElementById('toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'toast';
+    toast.className = 'toast';
+    document.body.appendChild(toast);
+  }
+  
+  toast.textContent = message;
+  // Trigger reflow
+  void toast.offsetWidth;
+  toast.classList.add('show');
+  
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => {
+      isToastShowing = false;
+      processToastQueue();
+    }, 400);
+  }, 2200);
+}
+
+function save(){
+    console.warn("save() is deprecated. Using direct Firestore updates instead.");
+}
+
+async function copyToClipboard(text) {
+    if (!text) return;
+    try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(String(text));
+        } else {
+            const textarea = document.createElement('textarea');
+            textarea.value = String(text);
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+        }
+        showToast(`已複製表單編號：${text}`);
+    } catch(err) {
+        console.error('Failed to copy text: ', err);
+        showToast(`複製失敗：${text}`);
+    }
+}
+
+function setLinkMode(value){
+linkMode=value;
+localStorage.setItem('dispatch_link_mode',linkMode);
+render();
+showToast(linkMode === 'auto' ? `已切回自動模式，目前使用${getLinkModeLabel()}` : `已切換為${getLinkModeLabel()}`);
+}
+
+function openDispatchList(){
+window.open(getDispatchListUrl(),'_blank','noopener');
+}
+
+function openMyReview(){
+window.open(getMyReviewUrl(),'_blank','noopener');
+}
+
+function getDocByNo(docNo) {
+    return docs.find(d => String(d.docNo) === String(docNo)) || doneDocs.find(d => String(d.docNo) === String(docNo));
+}
+
+/**
+ * 智慧匯入只比對本次匯入的公文編號，不預先載入整批已發文歷史。
+ * Firestore 的 in 查詢每批最多 30 個值；任何一批失敗都回傳 false，
+ * 由呼叫端中止匯入，避免把無法確認的既有公文誤判為新公文。
+ */
+async function loadImportedDocMatches(rawDocNos) {
+    if (!window.firebaseAPI) return false;
+
+    const uniqueDocNos = [...new Set(
+        (Array.isArray(rawDocNos) ? rawDocNos : [])
+            .map(normalizeDocNo)
+            .filter(Boolean)
+    )];
+    const missingDocNos = uniqueDocNos.filter(docNo => !getDocByNo(docNo));
+    if (!missingDocNos.length) return true;
+
+    const { db, collection, query, where, documentId, getDocs } = window.firebaseAPI;
+    if (!db || !collection || !query || !where || !documentId || !getDocs) {
+        console.error('Targeted import lookup is unavailable: incomplete Firebase API.');
+        return false;
+    }
+
+    try {
+        const chunkSize = 30;
+        for (let offset = 0; offset < missingDocNos.length; offset += chunkSize) {
+            const chunk = missingDocNos.slice(offset, offset + chunkSize);
+            const targetedQuery = query(
+                collection(db, 'docs'),
+                where(documentId(), 'in', chunk)
+            );
+            const snapshot = await getDocs(targetedQuery);
+            const loaded = [];
+            snapshot.forEach(item => {
+                const data = item.data();
+                loaded.push({ ...data, docNo: data.docNo || item.id });
+            });
+            normalizeDates(loaded);
+
+            loaded.forEach(item => {
+                if (getDocByNo(item.docNo)) return;
+                if (item.status === '已發文') {
+                    doneDocs.push(item);
+                } else {
+                    docs.push(item);
+                }
+            });
+        }
+        return true;
+    } catch (error) {
+        console.error('Targeted import document lookup failed:', error);
+        return false;
+    }
+}
+
+function openCompare(docNo){
+const doc=getDocByNo(docNo);
+if(!doc){
+alert('找不到資料。');
+return;
+}
+const signUrl=getSignEditUrl(doc.url);
+const dispatchUrl=getDispatchDetailUrl(doc.url);
+
+if(!dispatchUrl || !signUrl){
+alert('這筆資料沒有可辨識的表單連結，無法開啟對照。');
+return;
+}
+
+window.open(dispatchUrl,'_blank','noopener');
+window.open(signUrl,'_blank','noopener');
+showToast('已開啟發文作業與電子表單對照');
+}
+
+function setSort(key){
+if(sortState.key===key){
+sortState.direction=sortState.direction==='asc' ? 'desc' : 'asc';
+}else{
+sortState={key,direction:key==='doneTime' ? 'desc' : 'asc'};
+}
+currentPage=1;
+render();
+}
+
+function clearSearch(){
+const search=document.getElementById('search');
+if (search) search.value='';
+exactSearchDoc = null;
+exactSearchDocNo = '';
+const clearBtn = document.getElementById('clearSearchBtn');
+if (clearBtn) clearBtn.classList.remove('active');
+currentPage=1;
+render();
+if (search) search.focus();
+}
+
+function getCheckedDocNos(){
+return [...document.querySelectorAll('.batch-check:checked')]
+.map(check=>check.dataset.docno);
+}
+
+async function setQuickDate(range) {
+    const startInput = document.getElementById('doneStartDate');
+    const endInput = document.getElementById('doneEndDate');
+    const today = new Date();
+    
+    const formatDate = (date) => {
+        return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+    };
+
+    if (range === 'all') {
+        startInput.value = '';
+        endInput.value = '';
+    } else if (range === 'today') {
+        const d = formatDate(today);
+        startInput.value = d;
+        endInput.value = d;
+    } else if (range === 'week') {
+        const start = new Date(today);
+        const day = start.getDay();
+        const diff = start.getDate() - day + (day === 0 ? -6 : 1); 
+        start.setDate(diff);
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+        startInput.value = formatDate(start);
+        endInput.value = formatDate(end);
+    } else if (range === 'month') {
+        const start = new Date(today.getFullYear(), today.getMonth(), 1);
+        const end = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+        startInput.value = formatDate(start);
+        endInput.value = formatDate(end);
+    }
+    
+    document.querySelectorAll('.quick-date').forEach(btn => {
+        btn.classList.remove('blue');
+        btn.classList.add('muted-btn');
+    });
+    const clickedBtn = document.querySelector(`.quick-date[data-range="${range}"]`);
+    if(clickedBtn) {
+        clickedBtn.classList.remove('muted-btn');
+        clickedBtn.classList.add('blue');
+    }
+
+    if (range !== 'all' && !doneDocsLoadedAll) {
+        setStartupLoader(true, '載入完整歷史以套用日期篩選...');
+        await loadAllDoneDocs();
+        setStartupLoader(false);
+        currentPage = 1;
+    }
+    render();
+}
+
+function clearQuickDateHighlight() {
+    document.querySelectorAll('.quick-date').forEach(btn => {
+        btn.classList.remove('blue');
+        btn.classList.add('muted-btn');
+    });
+}
+
+async function setFilter(type,el){
+window.isManualNav = true;
+currentFilter = type;
+selectedForecastDate = '';
+currentPage = 1;
+doneDocsScopedQuery = null;
+
+const searchInput = document.getElementById('search');
+if (searchInput) searchInput.value = '';
+exactSearchDoc = null;
+exactSearchDocNo = '';
+document.getElementById('clearSearchBtn')?.classList.remove('active');
+
+document.querySelectorAll('.nav').forEach(v=>v.classList.remove('active'));
+
+el.classList.add('active');
+
+const sidebar = document.querySelector('.sidebar');
+const overlay = document.getElementById('mobileOverlay');
+if (sidebar && sidebar.classList.contains('mobile-open')) {
+    sidebar.classList.remove('mobile-open');
+    if(overlay) overlay.classList.remove('active');
+}
+
+const titles = {
+pending:'尚待發文',
+nodate:'未設定日期',
+today:'今日待發',
+overdue:'已逾期',
+done:'累計已發'
+};
+
+document.getElementById('pageTitle').innerText = titles[type];
+
+const dateControls = document.getElementById('doneFilterArea');
+
+const excelArea =
+document.getElementById('excelExportArea');
+
+if(excelArea){
+
+excelArea.style.display =
+type === 'done'
+? 'inline-block'
+: 'none';
+
+}
+
+if(dateControls){
+    dateControls.style.display = (type === 'done' ? 'flex' : 'none');
+}
+
+if (type === 'done' && !doneDocsLoadedAll) {
+    const fsLoader = document.getElementById('fullScreenLoader');
+    if (fsLoader) {
+        document.getElementById('fsLoaderText').innerText = "載入最近 50 筆歷史公文中...";
+        fsLoader.classList.remove('hidden');
+    }
+    await loadDoneDocsPage(1);
+    if (fsLoader) fsLoader.classList.add('hidden');
+}
+
+render();
+
+}
+
+function filterForecastDate(dateStr){
+
+currentFilter = 'forecast';
+selectedForecastDate = dateStr;
+currentPage = 1;
+
+document.querySelectorAll('.nav').forEach(v=>v.classList.remove('active'));
+
+const date = new Date(dateStr + 'T00:00:00');
+const weekNames = ['日','一','二','三','四','五','六'];
+
+document.getElementById('pageTitle').innerText =
+`${date.getMonth()+1}月${date.getDate()}日（週${weekNames[date.getDay()]}）待發公文`;
+
+document.getElementById('doneFilterArea').style.display = 'none';
+document.getElementById('excelExportArea').style.display = 'none';
+
+render();
+
+}
+
+function openImport(){
+document.getElementById('importModal').style.display='flex';
+setTimeout(()=>document.getElementById('importText').focus(),0);
+}
+
+function closeImport(){
+document.getElementById('importModal').style.display='none';
+}
+
+function cleanLine(text){
+return text
+.replace(/\*\*/g,'')
+.replace(/函``/g,'')
+.replace(/\[|\]/g,'')
+.replace(/\(https?:\/\/[^\s]+\)/g,'')
+.replace(/https?:\/\/[^\s]+/g,'')
+.replace(/\s+/g,' ')
+.trim();
+}
+
+
+
+async function confirmImport(){
+
+const fsLoader = document.getElementById('fullScreenLoader');
+
+if (isFirstSync) {
+    if (fsLoader) {
+        document.getElementById('fsLoaderText').innerText = "雲端資料初始化中，請稍候...";
+        fsLoader.classList.remove('hidden');
+    }
+    await waitForFirstSync();
+}
+
+if (fsLoader) fsLoader.classList.add('hidden');
+
+if (isFirebaseError) {
+    alert('⚠️ 雲端連線權限已過期或驗證失敗，請先重新登入後再執行匯入，避免公文比對錯誤！');
+    const loginModal = document.getElementById('loginModal');
+    if (loginModal) loginModal.classList.remove('hidden');
+    return;
+}
+
+const editor = document.getElementById('importText');
+
+const htmlContent = editor.innerHTML;
+const textContent = editor.innerText;
+
+if(!textContent.trim()){
+alert('尚未貼上任何資料，未執行匯入。');
+return;
+}
+
+const parser = new DOMParser();
+const parsed = parser.parseFromString(htmlContent,'text/html');
+
+const links = [...parsed.querySelectorAll('a')];
+
+const linkEntries = [];
+
+links.forEach(link=>{
+
+const text = cleanLine(link.innerText);
+const href = link.href;
+
+if(text && href && isAllowedBusinessUrl(href)){
+linkEntries.push({
+text,
+href,
+used:false
+});
+}
+
+});
+
+function takeMatchingUrl(subject){
+
+const exactMatch=linkEntries.find(entry=>
+!entry.used &&
+entry.text===subject
+);
+
+const match=exactMatch || linkEntries.find(entry=>
+!entry.used &&
+(subject.includes(entry.text) || entry.text.includes(subject))
+);
+
+if(!match){
+return '';
+}
+
+match.used=true;
+return match.href;
+
+}
+
+let lines = textContent.split('\n')
+.map(v=>cleanLine(v))
+.filter(v=>v && v!=='函');
+
+const importedDocNos = [];
+let parsedItems = [];
+const seenDocNos = new Set();
+
+if (pendingImportJSON) {
+    if (!Array.isArray(pendingImportJSON) || pendingImportJSON.length > 5000) {
+        pendingImportJSON = null;
+        alert('自動匯入資料格式錯誤或筆數超過上限。');
+        return;
+    }
+    parsedItems = pendingImportJSON.map((item, index) => normalizeImportItem(item, index));
+    if (parsedItems.some(item => !item)) {
+        pendingImportJSON = null;
+        alert('自動匯入資料包含不合法欄位，已拒絕匯入。');
+        return;
+    }
+    parsedItems.forEach(item => {
+        importedDocNos.push(item.docNo);
+        seenDocNos.add(item.docNo);
+    });
+    pendingImportJSON = null;
+} else {
+    let currentSection = '總發'; // 預設狀態為「總發」，支援單純貼上無標題的資料
+
+    for(let i=0;i<lines.length;i++){
+
+    // --- 區塊狀態追蹤 (Context-Aware) ---
+    if (lines[i] === '總檔') {
+        currentSection = '其他';
+        continue;
+} else if (lines[i] === '總發') {
+    currentSection = '總發';
+    continue;
+} else if (/^\d{4}$/.test(lines[i])) {
+    // 若為 4 碼數字，判斷是「員編標題」還是「計畫編號」
+    // 若下一行是收創日期 (YYYY/MM/DD)，代表這行是剛好 4 碼的計畫編號
+    if (i + 1 < lines.length && /^\d{4}\/\d{2}\/\d{2}$/.test(lines[i+1])) {
+        // 這是計畫編號，不切換狀態，繼續往下執行
+    } else {
+        // 這是員編區塊標題
+        currentSection = '其他';
+        continue;
+    }
+}
+
+if(/^[A-Z0-9]+$/.test(lines[i])){
+
+    // 核心邏輯：只處理「總發」區塊內的資料
+    if (currentSection !== '總發') {
+        continue;
+    }
+
+const projectNo = lines[i];
+const rawDocNo = lines[i+2] || '';
+const docNo = rawDocNo.replace(/[^\d]/g,'');
+
+let subject='';
+let handler='';
+let url='';
+
+for(let j=i+3;j<i+8 && j<lines.length;j++){
+
+if(lines[j].length >= 8 && !subject){
+
+subject = lines[j];
+url = takeMatchingUrl(subject);
+
+continue;
+
+}
+
+if(/^[\u4e00-\u9fa5]{2,4}$/.test(lines[j])){
+handler = lines[j];
+break;
+}
+
+}
+
+// 嚴格過濾：必須有數字與主旨、原本沒有橫槓，且萃取出的數字剛好 10 碼 (排除表單)
+if(docNo && subject && !rawDocNo.includes('-') && docNo.length === 10){
+
+if(seenDocNos.has(docNo)){
+continue;
+}
+
+seenDocNos.add(docNo);
+importedDocNos.push(docNo);
+
+const order = importedDocNos.length;
+parsedItems.push({
+projectNo,
+docNo,
+subject,
+handler,
+url:url,
+sortOrder:order
+});
+
+}
+
+}
+
+}
+}
+
+parsedItems = parsedItems
+    .map((item, index) => normalizeImportItem(item, index))
+    .filter(Boolean);
+importedDocNos.length = 0;
+parsedItems.forEach(item => importedDocNos.push(item.docNo));
+
+if(importedDocNos.length===0){
+alert('未解析到有效的發文資料，未變更任何既有資料。請確認貼上的內容格式是否正確。');
+return;
+}
+
+if (!doneDocsLoadedAll) {
+    if (fsLoader) {
+        document.getElementById('fsLoaderText').innerText = "比對本次匯入的公文編號...";
+        fsLoader.classList.remove('hidden');
+    }
+    const lookupSucceeded = await loadImportedDocMatches(importedDocNos);
+    if (fsLoader) fsLoader.classList.add('hidden');
+    if (!lookupSucceeded) {
+        alert('本次匯入的既有公文比對失敗，為避免重複新增，已中止匯入。請確認網路連線後再試一次。');
+        return;
+    }
+}
+
+const importedSet = new Set(importedDocNos.map(String));
+const newItems = parsedItems.filter(item=>!getDocByNo(item.docNo));
+const existingItems = parsedItems.filter(item=>getDocByNo(item.docNo));
+const autoDoneItems = docs.filter(d=>
+d.status==='待發' &&
+!importedSet.has(String(d.docNo))
+);
+
+pendingImportPlan = {
+parsedItems,
+newItems,
+existingItems,
+autoDoneItems,
+importedSet
+};
+
+document.getElementById('previewAddedCount').innerText=newItems.length;
+document.getElementById('previewExistingCount').innerText=existingItems.length;
+document.getElementById('previewAutoDoneCount').innerText=autoDoneItems.length;
+
+fillPreviewList('previewAddedList',newItems);
+fillPreviewList('previewExistingList',existingItems);
+fillPreviewList('previewAutoDoneList',autoDoneItems);
+
+document.getElementById('importPreviewModal').style.display='flex';
+
+}
+
+function fillPreviewList(elementId,items){
+
+const box=document.getElementById(elementId);
+box.innerHTML='';
+
+items.forEach(item=>{
+const div=document.createElement('div');
+div.textContent=`${item.docNo || '無表單編號'}　${item.subject || ''}`;
+box.appendChild(div);
+});
+
+}
+
+function closeImportPreview(){
+pendingImportPlan=null;
+document.getElementById('importPreviewModal').style.display='none';
+}
+
+function executeImport(){
+
+if(!pendingImportPlan){
+alert('沒有可執行的同步內容。');
+return;
+}
+
+const changedDocs = [];
+
+pendingImportPlan.parsedItems.forEach(item=>{
+
+const existingDoc=getDocByNo(item.docNo);
+
+if(existingDoc){
+existingDoc.sortOrder=item.sortOrder;
+if(item.url) existingDoc.url=item.url;
+changedDocs.push(existingDoc);
+return;
+}
+
+const newDoc = {
+projectNo:item.projectNo,
+docNo:item.docNo,
+subject:item.subject,
+handler:item.handler,
+sendDate:'',
+displayDate:'',
+status:'待發',
+doneTime:'',
+doneTimestamp:0,
+note:'',
+url:item.url,
+sortOrder:item.sortOrder
+};
+
+docs.push(newDoc);
+changedDocs.push(newDoc);
+
+});
+
+pendingImportPlan.autoDoneItems.forEach(item=>{
+
+const doc=docs.find(d=>d.docNo===item.docNo);
+
+if(doc && doc.status==='待發'){
+const doneInfo=getDoneInfo();
+doc.status='已發文';
+doc.doneTimestamp=doneInfo.timestamp;
+doc.doneTime=doneInfo.display;
+
+// Move to doneDocs locally
+let idx = docs.indexOf(doc);
+if (idx > -1) docs.splice(idx, 1);
+if (!doneDocs.find(d => String(d.docNo) === String(doc.docNo))) {
+    doneDocs.push(doc);
+    doneDocsCount++;
+}
+
+changedDocs.push(doc);
+}
+
+});
+
+const added=pendingImportPlan.newItems.length;
+const autoDone=pendingImportPlan.autoDoneItems.length;
+const hasNoDate=docs.some(d=>d.status!=='已發文' && !d.sendDate);
+
+if(hasNoDate){
+currentFilter='nodate';
+selectedForecastDate='';
+currentPage=1;
+
+document.querySelectorAll('.nav').forEach(v=>v.classList.remove('active'));
+document.getElementById('navNodate').classList.add('active');
+document.getElementById('pageTitle').innerText='未設定日期';
+document.getElementById('doneFilterArea').style.display='none';
+document.getElementById('excelExportArea').style.display='none';
+}
+
+saveBatchToCloud(changedDocs);
+render();
+document.getElementById('importText').innerHTML = '';
+document.getElementById('importPreviewModal').style.display='none';
+pendingImportPlan=null;
+closeImport();
+
+alert(
+`同步完成
+
+新增：${added} 筆
+自動完成：${autoDone} 筆`
+);
+
+}
+
+
+
+async function exportBackup(){
+
+if (!doneDocsLoadedAll) {
+    const fsLoader = document.getElementById('fullScreenLoader');
+    if (fsLoader) {
+        document.getElementById('fsLoaderText').innerText = "載入歷史資料中...";
+        fsLoader.classList.remove('hidden');
+    }
+    await loadAllDoneDocs();
+    if (fsLoader) fsLoader.classList.add('hidden');
+}
+
+const allData = [...docs, ...doneDocs];
+const dataStr = JSON.stringify(allData,null,2);
+
+const blob = new Blob([dataStr],{
+type:'application/json'
+});
+
+const a = document.createElement('a');
+
+const today = new Date();
+
+const fileName =
+'總收發備份_' +
+today.getFullYear() +
+String(today.getMonth()+1).padStart(2,'0') +
+String(today.getDate()).padStart(2,'0') +
+'_' +
+String(today.getHours()).padStart(2,'0') +
+String(today.getMinutes()).padStart(2,'0') +
+'.json';
+
+a.href = URL.createObjectURL(blob);
+a.download = fileName;
+a.click();
+
+}
+
+function importBackup(event){
+
+const file = event.target.files[0];
+
+if(!file) return;
+
+const reader = new FileReader();
+
+reader.onload = function(e){
+
+try{
+
+const imported = JSON.parse(e.target.result);
+
+if(!Array.isArray(imported)){
+
+alert('備份格式錯誤');
+return;
+
+}
+
+if(imported.length > 10000){
+alert('備份筆數超過 10,000 筆安全上限。');
+return;
+}
+
+const normalizedImported = imported.map((item, index) => normalizeBackupRecord(item, index));
+if(normalizedImported.some(item => !item)){
+alert('備份檔包含不合法、缺漏或非本系統欄位，已拒絕匯入。');
+return;
+}
+
+if(!confirm(`確定匯入 ${normalizedImported.length} 筆資料？\n同文號資料將被覆蓋。`)){
+return;
+}
+
+saveBatchToCloud(normalizedImported).then(() => {
+    alert('備份匯入完成，將重新載入畫面');
+    window.location.reload();
+});
+
+}catch(err){
+    console.error("Import error:", err);
+    alert('JSON格式錯誤或寫入失敗：' + err.message);
+}
+
+};
+
+reader.readAsText(file);
+
+}
+
+
+function render(){
+
+const tbody = document.getElementById('tbody');
+tbody.innerHTML='';
+const fragment = document.createDocumentFragment();
+
+const isDonePage = currentFilter==='done';
+
+document.querySelectorAll('.done-column').forEach(v=>{
+v.style.display = isDonePage ? '' : 'none';
+});
+
+document.querySelectorAll('.done-cell').forEach(v=>{
+v.style.display = isDonePage ? '' : 'none';
+});
+
+
+const now = new Date();
+const todayFull = getLocalDateString(now);
+const search = normalizeText(document.getElementById('search').value || '');
+
+const doneStartDate =
+document.getElementById('doneStartDate')?.value || '';
+
+const doneEndDate =
+document.getElementById('doneEndDate')?.value || '';
+
+let pending=0,nodateCount=0,todayCount=0,overdue=0;
+
+docs.forEach(v=>{
+if(v.status!=='已發文') pending++;
+if(v.status!=='已發文' && !v.sendDate) nodateCount++;
+if(v.sendDate===todayFull && v.status!=='已發文') todayCount++;
+if(v.sendDate && v.sendDate<todayFull && v.status!=='已發文') overdue++;
+});
+
+let rows = [];
+
+let currentSourceData = currentFilter === 'done' ? doneDocs : docs;
+if (search && currentFilter === 'done' && exactSearchDoc) {
+    // 累計已發輸入完整表單編號時，額外合併單筆直接查詢結果。
+    const combined = [...doneDocs, exactSearchDoc];
+    const seenDocNos = new Set();
+    currentSourceData = combined.filter(item => {
+        const key = String(item?.docNo || '');
+        if (!key || seenDocNos.has(key)) return false;
+        seenDocNos.add(key);
+        return true;
+    });
+}
+
+currentSourceData.forEach((d,i)=>{
+
+const text = normalizeText(`${d.docNo} ${d.subject} ${d.handler} ${d.note || ''}`);
+
+if(search && !text.includes(search)) return;
+if(currentFilter==='pending' && d.status==='已發文') return;
+if(currentFilter==='nodate' && !(d.status!=='已發文' && !d.sendDate)) return;
+if(currentFilter==='today' && !(d.sendDate===todayFull && d.status!=='已發文')) return;
+if(currentFilter==='overdue' && !(d.sendDate && d.sendDate<todayFull && d.status!=='已發文')) return;
+if(currentFilter==='done' && d.status!=='已發文') return;
+if(currentFilter==='forecast' && !(d.sendDate===selectedForecastDate && d.status!=='已發文')) return;
+
+if(currentFilter==='done' && !doneDocsScopedQuery){
+
+if(doneStartDate){
+
+const start =
+getLocalDateTimestamp(doneStartDate);
+
+if((d.doneTimestamp||0) < start){
+return;
+}
+
+}
+
+if(doneEndDate){
+
+const end =
+getLocalDateTimestamp(doneEndDate,true);
+
+if((d.doneTimestamp||0) > end){
+return;
+}
+
+}
+
+}
+
+rows.push({d,i});
+
+})
+
+if(sortState.key){
+rows.sort((a,b)=>{
+const direction=sortState.direction==='asc' ? 1 : -1;
+
+if(sortState.key==='doneTime'){
+return ((a.d.doneTimestamp || 0) - (b.d.doneTimestamp || 0)) * direction;
+}
+
+const av=normalizeText(a.d[sortState.key] || '');
+const bv=normalizeText(b.d[sortState.key] || '');
+return av.localeCompare(bv,'zh-Hant') * direction;
+});
+} else {
+    if (currentFilter === 'done') {
+        rows.sort((a, b) => (b.d.doneTimestamp || 0) - (a.d.doneTimestamp || 0));
+    } else {
+        rows.sort((a, b) => (a.d.sortOrder || 999999) - (b.d.sortOrder || 999999));
+    }
+}
+
+
+const shouldClientPaginate = doneDocsLoadedAll && (currentFilter === 'done' || Boolean(search));
+const start = shouldClientPaginate ? (currentPage-1)*pageSize : 0;
+const end = shouldClientPaginate ? start+pageSize : rows.length;
+const paged=rows.slice(start,end);
+
+paged.forEach((item)=>{
+    const d = item.d;
+    const i = item.i;
+
+    const isOverdue = d.sendDate && d.sendDate < todayFull && d.status!=='已發文';
+    const isToday = d.sendDate === todayFull && d.status!=='已發文';
+    
+    let rowClass = '';
+    if(isOverdue) rowClass='overdue-row';
+    else if(isToday) rowClass='today-row';
+    
+    const safeSubject = escapeHTML(d.subject);
+    const safeNote = escapeHTML(d.note || '');
+    const safeDoneTime = d.doneTime ? escapeHTML(d.doneTime) : '';
+    const normalizedDocNo = normalizeDocNo(d.docNo);
+    const safeDocNo = escapeHTML(normalizedDocNo || '無效文號');
+    const safeProjectNo = escapeHTML(cleanBoundedText(d.projectNo, 50));
+    const safeHandler = escapeHTML(cleanBoundedText(d.handler, 100));
+    const safeSendDate = normalizeDateValue(d.sendDate);
+    const safeDisplayDate = normalizeDateValue(d.displayDate);
+    
+    const tr = document.createElement('tr');
+    tr.className = rowClass;
+    
+    const smartUrl = getSignEditUrl(d.url);
+    const dispatchUrl = getDispatchDetailUrl(d.url);
+    const safeUrl = escapeHTML(smartUrl);
+    
+    let subjectContent = dispatchUrl 
+        ? `<a class="subject-link" href="${safeUrl}" target="_blank" rel="noopener" title="${escapeHTML(getLinkModeLabel())}">${safeSubject}</a>` 
+        : `<div class="subject-link">${safeSubject}</div>`;
+        
+    tr.innerHTML = `
+        <td data-label="選取">
+            <input type="checkbox" class="batch-check" data-docno="${normalizedDocNo}" ${normalizedDocNo ? '' : 'disabled'}>
+        </td>
+        <td data-label="表單編號">
+            <div class="doc-no" data-action="copyDocNo" data-docno="${normalizedDocNo}" title="點擊複製表單編號">${safeDocNo}</div>
+        </td>
+        <td data-label="主旨">
+            ${subjectContent}
+        </td>
+        <td data-label="計畫編號">
+            <span class="val">${safeProjectNo}</span>
+        </td>
+        <td data-label="承辦人">
+            <span class="val">${safeHandler}</span>
+        </td>
+
+        <td data-label="應發文日">
+        <div class="pill send-pill" data-action="openDateQuickModal" data-docno="${normalizedDocNo}">
+        ${safeSendDate ? safeSendDate.replace(/^\d{4}-/,'').replace('-','/') : '未設'}
+        </div>
+        <input id="send_${normalizedDocNo}" class="hidden-date" type="date" value="${safeSendDate}" data-action="updateSend" data-docno="${normalizedDocNo}">
+        </td>
+
+        <td data-label="顯示發文">
+        <div class="pill display-pill" data-action="openDateQuickModalDisplay" data-docno="${normalizedDocNo}">
+        ${safeDisplayDate ? safeDisplayDate.replace(/^\d{4}-/,'').replace('-','/') : '未設'}
+        </div>
+        <input id="display_${normalizedDocNo}" class="hidden-date" type="date" value="${safeDisplayDate}" data-action="updateDisplay" data-docno="${normalizedDocNo}">
+        </td>
+
+        <td data-label="狀態">
+        <select 
+        class="status-btn ${d.status==='已發文'?'done':'pending'}"
+        data-action="changeStatus" data-docno="${normalizedDocNo}">
+        <option value="待發" ${d.status==='待發'?'selected':''}>待發</option>
+        <option value="已發文" ${d.status==='已發文'?'selected':''}>已發文</option>
+        </select>
+        </td>
+
+        <td data-label="備註">
+        <div class="note-field" data-note-doc="${safeDocNo}">
+          <input class="note" maxlength="2000" value="${safeNote}" data-action="updateNote" data-docno="${safeDocNo}" aria-label="表單 ${safeDocNo} 的備註" placeholder="輸入備註">
+          <button type="button" class="note-preview" data-action="openNoteEditor" aria-label="表單 ${safeDocNo} 的完整備註">
+            <span class="note-summary">${safeNote}</span>
+            <span class="note-preview-more">查看全文</span>
+          </button>
+        </div>
+        </td>
+
+        ${isDonePage ? `<td data-label="完成時間" class="done-cell">${safeDoneTime}</td>` : ``}
+        <td data-label="操作">
+        ${dispatchUrl ? `<button class="btn secondary" style="padding:6px 10px;min-height:34px;margin-right:4px;" data-action="openCompare" data-docno="${normalizedDocNo}" title="同時開啟發文作業與電子表單">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="7" height="16" rx="1"></rect><rect x="14" y="4" width="7" height="16" rx="1"></rect>
+        </svg>
+        </button>` : ``}
+        <button class="btn danger-soft" style="padding:6px 10px;min-height:34px;" data-action="deleteDoc" data-docno="${normalizedDocNo}" title="刪除">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="m6 7 1 14h10l1-14"></path>
+        </svg>
+        </button>
+        </td>
+        `;
+
+        fragment.appendChild(tr);
+
+    });
+
+if(rows.length===0){
+tbody.innerHTML='<tr><td colspan="9" style="text-align:center;padding:40px;color:#94a3b8;">此分類目前無資料</td></tr>';
+}else{
+tbody.appendChild(fragment);
+}
+scheduleNoteLayout();
+
+const selectAll=document.getElementById('selectAllVisible');
+const visibleChecks=[...document.querySelectorAll('.batch-check')];
+
+selectAll.checked=false;
+selectAll.indeterminate=false;
+selectAll.disabled=visibleChecks.length===0;
+
+visibleChecks.forEach(check=>{
+check.addEventListener('change',updateSelectAllState);
+});
+
+document.querySelectorAll('[data-sort-mark]').forEach(mark=>{
+mark.textContent = mark.dataset.sortMark===sortState.key
+? (sortState.direction==='asc' ? '▲' : '▼')
+: '';
+});
+
+document.getElementById('pendingBadge').innerText=pending;
+document.getElementById('nodateBadge').innerText=nodateCount;
+document.getElementById('todayBadge').innerText=todayCount;
+document.getElementById('overdueBadge').innerText=overdue;
+document.getElementById('doneBadge').innerText=doneDocsCount;
+
+document.getElementById('pendingCount').innerText=pending;
+document.getElementById('todayCount').innerText=todayCount;
+document.getElementById('overdueCount').innerText=overdue;
+document.getElementById('doneCount').innerText=doneDocsCount;
+
+
+
+const warning = document.getElementById('warningBox');
+
+if(overdue>0){
+warning.style.display='block';
+warning.innerText=`⚠ 目前有 ${overdue} 件已逾期未發文`;
+}else{
+warning.style.display='none';
+}
+
+// --- 瀑布式工作流自動跳轉 (Waterfall Auto-Routing) ---
+const justBecameEmpty = (window.lastRenderedFilter === currentFilter && window.lastRenderedRowsCount > 0 && rows.length === 0);
+if (justBecameEmpty && !search && currentFilter !== 'done' && currentFilter !== 'forecast') {
+    let targetFilter = null;
+    let navId = null;
+    
+    if (currentFilter === 'nodate') {
+        if (overdue > 0) { targetFilter = 'overdue'; navId = 'navOverdue'; }
+        else if (todayCount > 0) { targetFilter = 'today'; navId = 'navToday'; }
+        else if (pending > 0) { targetFilter = 'pending'; navId = 'navPending'; }
+    } else if (currentFilter === 'overdue') {
+        if (todayCount > 0) { targetFilter = 'today'; navId = 'navToday'; }
+        else if (nodateCount > 0) { targetFilter = 'nodate'; navId = 'navNodate'; }
+        else if (pending > 0) { targetFilter = 'pending'; navId = 'navPending'; }
+    } else if (currentFilter === 'today') {
+        if (nodateCount > 0) { targetFilter = 'nodate'; navId = 'navNodate'; }
+        else if (pending > 0) { targetFilter = 'pending'; navId = 'navPending'; }
+    }
+
+    if (targetFilter && navId) {
+        const navEl = document.getElementById(navId);
+        if (navEl) {
+            setTimeout(() => setFilter(targetFilter, navEl), 10);
+            return;
+        }
+    }
+}
+// --------------------------------------
+
+renderForecast();
+
+const pageBar=document.getElementById('paginationBar');
+if(pageBar){
+pageBar.innerHTML='';
+
+if(currentFilter==='done' && doneDocsScopedQuery){
+    const pagination=document.createElement('div');
+    pagination.className='pagination';
+
+    const info=document.createElement('div');
+    info.className='pagination-info';
+    info.textContent=`${doneDocsScopedQuery.label}：共 ${rows.length} 筆`;
+    pagination.appendChild(info);
+
+    const back=document.createElement('button');
+    back.className='page-btn page-nav';
+    back.textContent='返回累計已發';
+    back.onclick=async()=>{
+        setStartupLoader(true, '返回最近 50 筆歷史公文中...');
+        await loadDoneDocsPage(1);
+        setStartupLoader(false);
+        document.getElementById('pageTitle').innerText='累計已發';
+        render();
+    };
+    pagination.appendChild(back);
+    pageBar.appendChild(pagination);
+} else if(currentFilter==='done' && !doneDocsLoadedAll){
+    const totalBatches = Math.max(1, Math.ceil(doneDocsCount / doneDocsPageSize));
+    const pagination=document.createElement('div');
+    pagination.className='pagination';
+
+    const info=document.createElement('div');
+    info.className='pagination-info';
+    info.textContent=`共 ${doneDocsCount} 筆；第 ${currentPage} / ${totalBatches} 批，本批顯示 ${rows.length} 筆`;
+    pagination.appendChild(info);
+
+    const loadPage = async targetPage => {
+        setStartupLoader(true, `載入第 ${targetPage} 批歷史公文中...`);
+        await loadDoneDocsPage(targetPage);
+        setStartupLoader(false);
+        render();
+    };
+
+    const prev=document.createElement('button');
+    prev.className='page-btn page-nav';
+    prev.textContent='上一批';
+    prev.disabled=currentPage===1;
+    prev.onclick=()=>loadPage(currentPage-1);
+    pagination.appendChild(prev);
+
+    const current=document.createElement('button');
+    current.className='page-btn active';
+    current.textContent=currentPage;
+    current.disabled=true;
+    pagination.appendChild(current);
+
+    const next=document.createElement('button');
+    next.className='page-btn page-nav';
+    next.textContent='下一批';
+    next.disabled=!doneDocsPageHasNext;
+    next.onclick=()=>loadPage(currentPage+1);
+    pagination.appendChild(next);
+
+    pageBar.appendChild(pagination);
+} else if(currentFilter==='done' || (search && doneDocsLoadedAll)){
+
+    const totalPages=Math.ceil(rows.length/pageSize)||1;
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const pagination=document.createElement('div');
+    pagination.className='pagination';
+
+    const info=document.createElement('div');
+    info.className='pagination-info';
+    info.textContent=`完整搜尋共 ${rows.length} 筆資料　第 ${currentPage} / ${totalPages} 頁`;
+    pagination.appendChild(info);
+
+    const prev=document.createElement('button');
+    prev.className='page-btn page-nav';
+    prev.textContent='上一頁';
+    prev.disabled=currentPage===1;
+    prev.onclick=()=>{currentPage--;render();};
+    pagination.appendChild(prev);
+
+    function getVisiblePages(total,current){
+        const pages=new Set([1,total,current,current-1,current+1]);
+        if(current<=4){
+            for(let p=1;p<=Math.min(5,total);p++) pages.add(p);
+        }
+        if(current>=total-3){
+            for(let p=Math.max(1,total-4);p<=total;p++) pages.add(p);
+        }
+        return [...pages].filter(p=>p>=1 && p<=total).sort((a,b)=>a-b);
+    }
+
+    let lastPage=0;
+    getVisiblePages(totalPages,currentPage).forEach(p=>{
+        if(lastPage && p-lastPage>1){
+            const ellipsis=document.createElement('span');
+            ellipsis.className='page-ellipsis';
+            ellipsis.textContent='…';
+            pagination.appendChild(ellipsis);
+        }
+        const b=document.createElement('button');
+        b.className='page-btn';
+        if(p===currentPage) b.classList.add('active');
+        b.textContent=p;
+        b.onclick=()=>{currentPage=p;render();};
+        pagination.appendChild(b);
+        lastPage=p;
+    });
+
+    const next=document.createElement('button');
+    next.className='page-btn page-nav';
+    next.textContent='下一頁';
+    next.disabled=currentPage===totalPages;
+    next.onclick=()=>{currentPage++;render();};
+    pagination.appendChild(next);
+
+    pageBar.appendChild(pagination);
+}
+
+}
+
+window.lastRenderedRowsCount = rows.length;
+window.lastRenderedFilter = currentFilter;
+}
+
+function toggleSelectAllVisible(checked){
+
+document.querySelectorAll('.batch-check').forEach(check=>{
+check.checked=checked;
+});
+
+updateSelectAllState();
+
+}
+
+function updateSelectAllState(){
+
+const selectAll=document.getElementById('selectAllVisible');
+const checks=[...document.querySelectorAll('.batch-check')];
+const checkedCount=checks.filter(check=>check.checked).length;
+
+selectAll.disabled=checks.length===0;
+selectAll.checked=checks.length>0 && checkedCount===checks.length;
+selectAll.indeterminate=checkedCount>0 && checkedCount<checks.length;
+
+}
+
+function renderForecast(){
+
+const box = document.getElementById('forecastBox');
+box.innerHTML='';
+
+const today = new Date();
+
+const weekNames = ['日','一','二','三','四','五','六'];
+for(let i=0;i<7;i++){
+
+const d = new Date();
+d.setDate(today.getDate()+i);
+
+const yyyy=d.getFullYear();
+const mm=String(d.getMonth()+1).padStart(2,'0');
+const dd=String(d.getDate()).padStart(2,'0');
+const dayName = weekNames[d.getDay()];
+
+const dateStr=`${yyyy}-${mm}-${dd}`;
+
+const count = docs.filter(v=>v.sendDate===dateStr && v.status!=='已發文').length;
+
+const div = document.createElement('div');
+
+div.className='forecast-item';
+div.title=`查看 ${mm}/${dd} 待發公文`;
+div.onclick=()=>filterForecastDate(dateStr);
+
+if(currentFilter==='forecast' && selectedForecastDate===dateStr){
+div.classList.add('active');
+}
+
+if(i===0){
+div.classList.add('forecast-today');
+}
+
+if(count>=5){
+div.classList.add('forecast-danger');
+}
+
+div.innerHTML=`<span>${mm}/${dd} (${dayName})</span><span>${count} 件</span>`;
+
+box.appendChild(div);
+
+}
+
+}
+
+
+let activeDateIndex=null;
+let activeDateMode='send';
+
+function openDateQuickModal(docNo, mode='send') {
+activeDateIndex = docNo;
+activeDateMode = mode;
+
+const title = document.getElementById('dateQuickModalTitle');
+const input = document.getElementById('modalDateInput');
+
+if (title) {
+title.innerText = mode === 'display' ? '設定公文顯示日期' : '設定發文日期';
+}
+
+const doc = getDocByNo(docNo);
+if (input && doc) {
+input.value = mode === 'display' ? (doc.displayDate || '') : (doc.sendDate || '');
+}
+
+document.getElementById('dateQuickModal').style.display = 'flex';
+}
+
+function closeDateQuickModal(){
+document.getElementById('dateQuickModal').style.display='none';
+}
+
+let statsCurrentDate = new Date();
+let currentStatsMode = 'doneTimestamp'; // 'doneTimestamp' | 'sendDate' | 'displayDate'
+let statsRenderRequestId = 0;
+
+function setStatsMode(mode) {
+    currentStatsMode = mode;
+    
+    const modes = [
+        { id: 'statsModeDone', key: 'doneTimestamp' },
+        { id: 'statsModeSend', key: 'sendDate' },
+        { id: 'statsModeDisplay', key: 'displayDate' }
+    ];
+    
+    modes.forEach(m => {
+        const btn = document.getElementById(m.id);
+        if (btn) {
+            if (m.key === mode) {
+                btn.style.background = 'white';
+                btn.style.color = '#2563eb';
+                btn.style.fontWeight = '600';
+                btn.style.boxShadow = '0 1px 2px rgba(0,0,0,0.05)';
+            } else {
+                btn.style.background = 'transparent';
+                btn.style.color = '#64748b';
+                btn.style.fontWeight = '500';
+                btn.style.boxShadow = 'none';
+            }
+        }
+    });
+    
+    renderStatsCalendar();
+}
+
+function getStatsModeLabel(mode) {
+    return mode === 'doneTimestamp' ? '完成時間' : (mode === 'sendDate' ? '發文日期' : '公文顯示日期');
+}
+
+function getStatsDateString(year, month, day) {
+    return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function buildStatsDayQuery(year, month, day, mode) {
+    const { db, collection, query, where } = window.firebaseAPI;
+    const constraints = [where('status', '==', '已發文')];
+    if (mode === 'doneTimestamp') {
+        const start = new Date(year, month, day).getTime();
+        const end = new Date(year, month, day + 1).getTime();
+        constraints.push(where('doneTimestamp', '>=', start), where('doneTimestamp', '<', end));
+    } else {
+        constraints.push(where(mode, '==', getStatsDateString(year, month, day)));
+    }
+    return query(collection(db, 'docs'), ...constraints);
+}
+
+async function loadStatsMonthCounts(year, month, mode) {
+    const cacheKey = `${year}-${month}-${mode}`;
+    if (statsCountCache.has(cacheKey)) return statsCountCache.get(cacheKey);
+    const { getCountFromServer } = window.firebaseAPI;
+    const lastDate = new Date(year, month + 1, 0).getDate();
+    const entries = await Promise.all(Array.from({ length: lastDate }, async (_, index) => {
+        const day = index + 1;
+        const snapshot = await getCountFromServer(buildStatsDayQuery(year, month, day, mode));
+        return [day, Number(snapshot.data().count || 0)];
+    }));
+    const dailyCounts = Object.fromEntries(entries);
+    const total = entries.reduce((sum, [, count]) => sum + count, 0);
+    const result = { dailyCounts, total };
+    statsCountCache.set(cacheKey, result);
+    return result;
+}
+
+async function loadDoneDocsForStatsDay(year, month, day, mode) {
+    const { getDocs } = window.firebaseAPI;
+    const dateStr = getStatsDateString(year, month, day);
+    setStartupLoader(true, `載入 ${dateStr} 的公文中...`);
+    try {
+        const snapshot = await getDocs(buildStatsDayQuery(year, month, day, mode));
+        const loaded = snapshot.docs.map(item => {
+            const data = item.data();
+            return { ...data, docNo: data.docNo || item.id };
+        });
+        normalizeDates(loaded);
+        loaded.sort((a, b) => (b.doneTimestamp || 0) - (a.doneTimestamp || 0));
+        doneDocs = loaded;
+        doneDocsLoadedAll = false;
+        doneDocsPageHasNext = false;
+        doneDocsScopedQuery = {
+            type: 'stats-day',
+            mode,
+            date: dateStr,
+            label: `${getStatsModeLabel(mode)} ${dateStr}`
+        };
+        currentPage = 1;
+        document.getElementById('doneStartDate').value = '';
+        document.getElementById('doneEndDate').value = '';
+        document.getElementById('pageTitle').innerText = `${dateStr} 公文`;
+        clearQuickDateHighlight();
+        closeStatsModal();
+        render();
+    } catch (error) {
+        console.error('Daily statistics document load failed:', error);
+        showToast('該日公文載入失敗，請確認 Firestore 索引已部署');
+    } finally {
+        setStartupLoader(false);
+    }
+}
+
+async function openStatsModal() {
+
+    statsCurrentDate = new Date();
+    document.getElementById('statsModal').style.display = 'flex';
+    setStatsMode(currentStatsMode);
+}
+
+function closeStatsModal() {
+    document.getElementById('statsModal').style.display = 'none';
+}
+
+function changeStatsMonth(delta) {
+    statsCurrentDate.setMonth(statsCurrentDate.getMonth() + delta);
+    renderStatsCalendar();
+}
+
+async function renderStatsCalendar() {
+    const requestId = ++statsRenderRequestId;
+    const year = statsCurrentDate.getFullYear();
+    const month = statsCurrentDate.getMonth();
+    
+    document.getElementById('statsMonthLabel').innerText = `${year} 年 ${month + 1} 月`;
+    
+    const grid = document.getElementById('calendarGrid');
+    const modeLabel = getStatsModeLabel(currentStatsMode);
+    document.getElementById('statsSubtitle').innerText = `正在以「${modeLabel}」計算每日件數，不下載公文內容…`;
+    grid.innerHTML = '<div style="grid-column:1/-1;padding:32px;text-align:center;color:#64748b;">統計載入中…</div>';
+
+    let stats;
+    try {
+        stats = await loadStatsMonthCounts(year, month, currentStatsMode);
+    } catch (error) {
+        if (requestId !== statsRenderRequestId) return;
+        console.error('Monthly statistics count failed:', error);
+        document.getElementById('statsSubtitle').innerText = '統計載入失敗，請確認 Firestore 日期索引已部署';
+        grid.innerHTML = '<div style="grid-column:1/-1;padding:32px;text-align:center;color:#b91c1c;">無法載入本月統計</div>';
+        return;
+    }
+    if (requestId !== statsRenderRequestId) return;
+    const { dailyCounts, total } = stats;
+    document.getElementById('statsSubtitle').innerText = `本月依「${modeLabel}」統計：共 ${total} 件（僅讀取每日計數）`;
+    grid.innerHTML = '';
+    
+    // 星期表頭
+    const days = ['日', '一', '二', '三', '四', '五', '六'];
+    days.forEach(d => {
+        const div = document.createElement('div');
+        div.className = 'calendar-header';
+        div.innerText = d;
+        grid.appendChild(div);
+    });
+    
+    // 空白格子
+    const firstDay = new Date(year, month, 1).getDay();
+    for (let i = 0; i < firstDay; i++) {
+        const div = document.createElement('div');
+        div.className = 'calendar-cell empty';
+        grid.appendChild(div);
+    }
+    
+    // 每一天的格子
+    const lastDate = new Date(year, month + 1, 0).getDate();
+    const today = new Date();
+    const isThisMonth = today.getFullYear() === year && today.getMonth() === month;
+    const todayDate = today.getDate();
+
+    for (let i = 1; i <= lastDate; i++) {
+        const div = document.createElement('div');
+        div.className = 'calendar-cell';
+        if (isThisMonth && i === todayDate) {
+            div.classList.add('today');
+        }
+        
+        const count = dailyCounts[i] || 0;
+        
+        let html = `<div class="date-num">${i}</div>`;
+        if (count > 0) {
+            html += `<div class="doc-badge">${count} 件</div>`;
+            div.classList.add('has-data');
+            div.onclick = () => {
+                loadDoneDocsForStatsDay(year, month, i, currentStatsMode);
+            };
+        }
+        
+        div.innerHTML = html;
+        grid.appendChild(div);
+    }
+}
+
+function openCustomDateModal() {
+    document.getElementById('modalStartDateInput').value = document.getElementById('doneStartDate').value;
+    document.getElementById('modalEndDateInput').value = document.getElementById('doneEndDate').value;
+    document.getElementById('customDateModal').style.display = 'flex';
+}
+
+function closeCustomDateModal() {
+    document.getElementById('customDateModal').style.display = 'none';
+}
+
+async function applyCustomDateFilter() {
+    document.getElementById('doneStartDate').value = document.getElementById('modalStartDateInput').value;
+    document.getElementById('doneEndDate').value = document.getElementById('modalEndDateInput').value;
+    
+    // Highlight the custom button, remove highlight from others
+    document.querySelectorAll('.quick-date').forEach(btn => {
+        btn.classList.remove('blue');
+        btn.classList.add('muted-btn');
+    });
+    const clickedBtn = document.querySelector(`.quick-date[data-range="custom"]`);
+    if(clickedBtn) {
+        clickedBtn.classList.remove('muted-btn');
+        clickedBtn.classList.add('blue');
+    }
+    
+    closeCustomDateModal();
+    if (!doneDocsLoadedAll) {
+        setStartupLoader(true, '載入完整歷史以套用日期篩選...');
+        await loadAllDoneDocs();
+        setStartupLoader(false);
+        currentPage = 1;
+    }
+    render();
+}
+
+function applyCustomDate(){
+const val=document.getElementById('modalDateInput').value;
+if(!val) return;
+
+if(activeDateMode === 'display'){
+updateDisplay(activeDateIndex,val);
+}else{
+updateSend(activeDateIndex,val);
+}
+
+closeDateQuickModal();
+}
+
+function updateSend(docNo,val){
+
+const doc = getDocByNo(docNo);
+if (!doc) return;
+
+doc.sendDate=val;
+
+if(!doc.displayDate){
+doc.displayDate=val;
+}
+
+updateDocInCloud(doc.docNo, { sendDate: val, displayDate: doc.displayDate || val });
+render();
+showToast('發文日期已更新');
+
+}
+
+function quickDate(docNo,offset){
+
+const d=new Date();
+d.setDate(d.getDate()+offset);
+
+const yyyy=d.getFullYear();
+const mm=String(d.getMonth()+1).padStart(2,'0');
+const dd=String(d.getDate()).padStart(2,'0');
+const dateStr=`${yyyy}-${mm}-${dd}`;
+
+const doc = getDocByNo(docNo);
+if (!doc) return;
+
+if(activeDateMode === 'display'){
+doc.displayDate=dateStr;
+updateDocInCloud(docNo, { displayDate: dateStr });
+}else{
+doc.sendDate=dateStr;
+
+if(!doc.displayDate){
+doc.displayDate=doc.sendDate;
+updateDocInCloud(docNo, { sendDate: dateStr, displayDate: dateStr });
+} else {
+updateDocInCloud(docNo, { sendDate: dateStr });
+}
+}
+
+render();
+showToast(activeDateMode === 'display' ? '顯示日期已更新' : '發文日期已更新');
+}
+
+
+function updateDisplay(docNo,val){
+const doc = getDocByNo(docNo);
+if (!doc) return;
+doc.displayDate=val;
+updateDocInCloud(docNo, { displayDate: val });
+render();
+showToast('顯示日期已更新');
+}
+
+let noteLayoutFrame = 0;
+let noteLayoutObserver = null;
+
+function scheduleNoteLayout() {
+    if (noteLayoutFrame) return;
+    noteLayoutFrame = requestAnimationFrame(() => {
+        noteLayoutFrame = 0;
+        document.querySelectorAll('#tbody .note-field').forEach(field => {
+            const summary = field.querySelector('.note-summary');
+            if (!summary.clientWidth) return;
+            const lineHeight = parseFloat(getComputedStyle(summary).lineHeight);
+            const isMultiline = summary.scrollHeight > lineHeight + 1 || /[\r\n]/.test(summary.textContent);
+            const needsFullView = summary.scrollHeight > lineHeight * 2 + 1;
+            const isEditingInline = document.activeElement === field.querySelector('input.note');
+            field.classList.toggle('has-preview', isMultiline && !isEditingInline);
+            field.classList.toggle('has-note-overflow', needsFullView);
+        });
+    });
+}
+
+function noteFieldFor(docNo) {
+    return [...document.querySelectorAll('#tbody .note-field')].find(field => field.dataset.noteDoc === docNo);
+}
+
+function getNoteDocument(docNo) {
+    return getDocByNo(docNo) || (String(exactSearchDoc?.docNo) === docNo ? exactSearchDoc : null);
+}
+
+async function updateNote(docNo, value) {
+    const doc = getNoteDocument(docNo);
+    if (!doc || navigator.onLine === false) return false;
+    if (String(doc.note ?? '') === value) return true;
+    if (!await updateDocInCloud(docNo, { note: value })) return false;
+
+    const update = record => { if (String(record?.docNo) === docNo) record.note = value; };
+    update(getNoteDocument(docNo));
+    update(exactSearchDoc);
+    doneDocsPageCache.forEach(page => update(page.items.find(record => String(record.docNo) === docNo)));
+
+    const field = noteFieldFor(docNo);
+    if (field) {
+        const input = field.querySelector('input.note');
+        field.querySelector('.note-summary').textContent = value;
+        if (document.activeElement !== input) input.value = value;
+        input.defaultValue = value;
+        scheduleNoteLayout();
+    }
+    return true;
+}
+
+async function saveInlineNote(input) {
+    if (input.readOnly) return;
+    input.readOnly = true;
+    try {
+        if (!await updateNote(input.dataset.docno, input.value)) {
+            showToast('備註未儲存，請確認連線後再編輯。');
+        }
+    } finally {
+        input.readOnly = false;
+        scheduleNoteLayout();
+    }
+}
+
+function openNoteEditor(button) {
+    const docNo = button.closest('.note-field').dataset.noteDoc;
+    const doc = getNoteDocument(docNo);
+    const dialog = document.getElementById('noteEditor');
+    if (!doc || dialog.open) return;
+    const table = document.getElementById('tbody').closest('.table-scroll');
+    dialog.noteContext = {
+        docNo,
+        pageX: window.scrollX,
+        pageY: window.scrollY,
+        tableX: table.scrollLeft,
+        tableY: table.scrollTop
+    };
+    document.getElementById('noteEditorDoc').textContent = `表單編號 ${docNo}`;
+    document.getElementById('noteEditorText').value = doc.note ?? '';
+    document.getElementById('noteEditorError').hidden = true;
+    dialog.showModal();
+}
+
+function setupNoteEditor() {
+    const dialog = document.getElementById('noteEditor');
+    const form = document.getElementById('noteEditorForm');
+    const text = document.getElementById('noteEditorText');
+    const save = document.getElementById('noteEditorSave');
+    const cancel = document.getElementById('noteEditorCancel');
+    const close = document.getElementById('noteEditorClose');
+    const error = document.getElementById('noteEditorError');
+    const table = document.getElementById('tbody').closest('.table-scroll');
+
+    noteLayoutObserver?.disconnect();
+    if (typeof ResizeObserver === 'function') {
+        noteLayoutObserver = new ResizeObserver(scheduleNoteLayout);
+        noteLayoutObserver.observe(table);
+    }
+    window.addEventListener('resize', scheduleNoteLayout);
+    document.fonts?.ready.then(scheduleNoteLayout);
+    cancel.onclick = close.onclick = () => dialog.close();
+    dialog.addEventListener('cancel', event => {
+        if (save.disabled) event.preventDefault();
+    });
+    dialog.addEventListener('close', () => {
+        const context = dialog.noteContext;
+        dialog.noteContext = null;
+        text.value = '';
+        if (!context) return;
+        requestAnimationFrame(() => {
+            const field = noteFieldFor(context.docNo);
+            field?.querySelector(field.classList.contains('has-preview') ? '.note-preview' : 'input.note')?.focus({ preventScroll: true });
+            table.scrollTo({ left: context.tableX, top: context.tableY, behavior: 'instant' });
+            window.scrollTo({ left: context.pageX, top: context.pageY, behavior: 'instant' });
+        });
+    });
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const context = dialog.noteContext;
+        if (!context || save.disabled) return;
+        save.disabled = cancel.disabled = close.disabled = text.readOnly = true;
+        save.textContent = '儲存中…';
+        error.hidden = true;
+        try {
+            const saved = await updateNote(context.docNo, text.value);
+            if (!dialog.open || dialog.noteContext !== context) return;
+            if (saved) {
+                dialog.close();
+                showToast('備註已儲存');
+            } else {
+                error.textContent = '備註未儲存，請確認連線後再試。';
+                error.hidden = false;
+            }
+        } finally {
+            save.disabled = cancel.disabled = close.disabled = text.readOnly = false;
+            save.textContent = '儲存備註';
+        }
+    });
+}
+
+function changeStatus(docNo,val){
+
+const doc=getDocByNo(docNo);
+if(!doc) return;
+
+doc.status = val;
+
+if(val==='已發文'){
+
+const doneInfo = getDoneInfo();
+
+doc.doneTimestamp = doneInfo.timestamp;
+doc.doneTime = doneInfo.display;
+
+// Move to doneDocs locally
+let idx = docs.findIndex(d => String(d.docNo) === String(docNo));
+if (idx > -1) docs.splice(idx, 1);
+if (!doneDocs.find(d => String(d.docNo) === String(docNo))) {
+    doneDocs.push(doc);
+    doneDocsCount++;
+}
+
+}else{
+
+doc.doneTime = '';
+doc.doneTimestamp = 0;
+
+// Move to docs locally
+let idx = doneDocs.findIndex(d => String(d.docNo) === String(docNo));
+if (idx > -1) doneDocs.splice(idx, 1);
+if (!docs.find(d => String(d.docNo) === String(docNo))) {
+    docs.push(doc);
+    doneDocsCount = Math.max(0, doneDocsCount - 1);
+}
+
+}
+
+updateDocInCloud(docNo, { 
+    status: val,
+    doneTime: doc.doneTime || '',
+    doneTimestamp: doc.doneTimestamp || 0
+});
+render();
+showToast(val==='已發文' ? '已標記為已發文' : '已改回待發');
+
+}
+
+function batchDone(){
+
+const docNos = getCheckedDocNos();
+
+if(docNos.length===0){
+
+alert('請先勾選資料');
+return;
+
+}
+
+const changedDocs = [];
+
+docNos.forEach(docNo=>{
+
+const doc=getDocByNo(docNo);
+if(!doc) return;
+
+doc.status='已發文';
+
+const doneInfo = getDoneInfo();
+
+doc.doneTimestamp = doneInfo.timestamp;
+doc.doneTime = doneInfo.display;
+
+// Move to doneDocs locally
+let idx = docs.findIndex(d => String(d.docNo) === String(docNo));
+if (idx > -1) docs.splice(idx, 1);
+if (!doneDocs.find(d => String(d.docNo) === String(docNo))) {
+    doneDocs.push(doc);
+    doneDocsCount++;
+}
+
+changedDocs.push(doc);
+
+});
+
+saveBatchToCloud(changedDocs);
+render();
+
+showToast(`已將 ${docNos.length} 筆資料標記為已發文`);
+
+}
+
+
+
+function deleteDoc(docNo){
+
+if(confirm('確定刪除這筆資料？')){
+
+deleteDocInCloud(docNo);
+
+let idx = docs.findIndex(d => String(d.docNo) === String(docNo));
+if (idx > -1) docs.splice(idx, 1);
+idx = doneDocs.findIndex(d => String(d.docNo) === String(docNo));
+if (idx > -1) doneDocs.splice(idx, 1);
+
+render();
+showToast('資料已刪除');
+
+}
+
+}
+
+function batchDelete(){
+
+const docNos = getCheckedDocNos();
+
+if(docNos.length===0){
+
+alert('請先勾選資料');
+return;
+
+}
+
+if(!confirm(`確定刪除 ${docNos.length} 筆資料？`)){
+return;
+}
+
+docNos.forEach(docNo=>{
+deleteDocInCloud(docNo);
+let idx = docs.findIndex(d => String(d.docNo) === String(docNo));
+if (idx > -1) docs.splice(idx, 1);
+idx = doneDocs.findIndex(d => String(d.docNo) === String(docNo));
+if (idx > -1) doneDocs.splice(idx, 1);
+});
+
+render();
+showToast(`已刪除 ${docNos.length} 筆資料`);
+
+}
+
+
+async function exportDoneExcel(){
+
+if (!doneDocsLoadedAll) {
+    setStartupLoader(true, '載入完整歷史以匯出 Excel...');
+    const loaded = await loadAllDoneDocs();
+    setStartupLoader(false);
+    if (!loaded) return;
+}
+
+const startDate =
+document.getElementById('doneStartDate')?.value || '';
+
+const endDate =
+document.getElementById('doneEndDate')?.value || '';
+
+const rows = doneDocs.filter(v=>{
+
+if(startDate){
+
+const start =
+getLocalDateTimestamp(startDate);
+
+if((v.doneTimestamp||0) < start){
+return false;
+}
+
+}
+
+if(endDate){
+
+const end =
+getLocalDateTimestamp(endDate,true);
+
+if((v.doneTimestamp||0) > end){
+return false;
+}
+
+}
+
+return true;
+
+})
+.sort((a,b)=>
+(b.doneTimestamp||0)-
+(a.doneTimestamp||0)
+);
+
+const exportDate = new Date();
+const exportDateText =
+exportDate.getFullYear() + '/' +
+String(exportDate.getMonth()+1).padStart(2,'0') + '/' +
+String(exportDate.getDate()).padStart(2,'0');
+
+const rangeText = startDate || endDate
+? `${startDate || '不限'} ~ ${endDate || '不限'}`
+: '全部累計已發資料';
+
+function xml(value){
+return String(value || '')
+.replace(/&/g,'&amp;')
+.replace(/</g,'&lt;')
+.replace(/>/g,'&gt;')
+.replace(/"/g,'&quot;')
+.replace(/'/g,'&apos;');
+}
+
+function dataCell(value,style='Data'){
+return `<Cell ss:StyleID="${style}"><Data ss:Type="String">${xml(value)}</Data></Cell>`;
+}
+
+const bodyRows = rows.length
+? rows.map((r,index)=>`
+<Row ss:AutoFitHeight="1" ss:Height="48">
+${dataCell(index + 1,'DataCenter')}
+${dataCell(r.docNo,'DataCenterText')}
+${dataCell(r.handler,'DataCenter')}
+${dataCell(r.subject,'DataLeftMiddleWrap')}
+${dataCell(r.sendDate,'DataCenter')}
+${dataCell(r.displayDate,'DataCenter')}
+${dataCell(r.doneTime,'DataCenter')}
+${dataCell(r.note,'DataLeftMiddleWrap')}
+</Row>
+`).join('')
+: `<Row ss:Height="28"><Cell ss:MergeAcross="7" ss:StyleID="Empty"><Data ss:Type="String">查無資料</Data></Cell></Row>`;
+
+const xmlRowCount = rows.length ? rows.length + 5 : 6;
+
+const workbookXml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+<DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+<Author>發文時程管理平台</Author>
+<Title>發文完成紀錄表</Title>
+<Created>${new Date().toISOString()}</Created>
+</DocumentProperties>
+<ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+<WindowHeight>9000</WindowHeight>
+<WindowWidth>16000</WindowWidth>
+<ProtectStructure>False</ProtectStructure>
+<ProtectWindows>False</ProtectWindows>
+</ExcelWorkbook>
+<Styles>
+<Style ss:ID="Default" ss:Name="Normal">
+<Alignment ss:Vertical="Center"/>
+<Font ss:FontName="Microsoft JhengHei" x:CharSet="136" ss:Size="11" ss:Color="#111111"/>
+</Style>
+<Style ss:ID="Title">
+<Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+<Font ss:FontName="Microsoft JhengHei" x:CharSet="136" ss:Size="16" ss:Bold="1" ss:Color="#111111"/>
+</Style>
+<Style ss:ID="Meta">
+<Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+<Font ss:FontName="Microsoft JhengHei" x:CharSet="136" ss:Size="10" ss:Color="#555555"/>
+</Style>
+<Style ss:ID="Header">
+<Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+<Borders>
+<Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#333333"/>
+<Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9D9D9"/>
+<Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9D9D9"/>
+<Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#333333"/>
+</Borders>
+<Font ss:FontName="Microsoft JhengHei" x:CharSet="136" ss:Size="11" ss:Bold="1" ss:Color="#111111"/>
+<Interior ss:Color="#F3F4F6" ss:Pattern="Solid"/>
+</Style>
+<Style ss:ID="Data">
+<Alignment ss:Vertical="Top"/>
+<Borders>
+<Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+<Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+<Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+<Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+</Borders>
+<Font ss:FontName="Microsoft JhengHei" x:CharSet="136" ss:Size="11" ss:Color="#111111"/>
+</Style>
+<Style ss:ID="DataLeftMiddleWrap" ss:Parent="Data">
+<Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+</Style>
+<Style ss:ID="DataCenter" ss:Parent="Data">
+<Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+</Style>
+<Style ss:ID="DataCenterText" ss:Parent="DataCenter">
+<NumberFormat ss:Format="@"/>
+</Style>
+<Style ss:ID="Empty" ss:Parent="DataCenter">
+<Font ss:FontName="Microsoft JhengHei" x:CharSet="136" ss:Size="11" ss:Color="#64748B"/>
+</Style>
+</Styles>
+<Worksheet ss:Name="發文完成紀錄">
+<Table ss:ExpandedColumnCount="8" ss:ExpandedRowCount="${xmlRowCount}" x:FullColumns="1" x:FullRows="1" ss:DefaultRowHeight="18">
+<Column ss:AutoFitWidth="0" ss:Width="42"/>
+<Column ss:AutoFitWidth="0" ss:Width="96"/>
+<Column ss:AutoFitWidth="0" ss:Width="82"/>
+<Column ss:AutoFitWidth="0" ss:Width="500"/>
+<Column ss:AutoFitWidth="0" ss:Width="88"/>
+<Column ss:AutoFitWidth="0" ss:Width="108"/>
+<Column ss:AutoFitWidth="0" ss:Width="126"/>
+<Column ss:AutoFitWidth="0" ss:Width="190"/>
+<Row ss:Height="28"><Cell ss:MergeAcross="7" ss:StyleID="Title"><Data ss:Type="String">發文完成紀錄表</Data></Cell></Row>
+<Row ss:Height="21"><Cell ss:MergeAcross="7" ss:StyleID="Meta"><Data ss:Type="String">匯出日期：${xml(exportDateText)}</Data></Cell></Row>
+<Row ss:Height="21"><Cell ss:MergeAcross="7" ss:StyleID="Meta"><Data ss:Type="String">資料範圍：${xml(rangeText)}</Data></Cell></Row>
+<Row ss:Height="8"><Cell ss:MergeAcross="7"></Cell></Row>
+<Row ss:Height="30">
+${['序號','表單編號','承辦人','主旨','發文日期','公文顯示日期','完成時間','備註'].map(label=>dataCell(label,'Header')).join('')}
+</Row>
+${bodyRows}
+</Table>
+<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+<PageSetup>
+<Layout x:Orientation="Landscape"/>
+<FitToPage/>
+</PageSetup>
+<Print>
+<FitWidth>1</FitWidth>
+<FitHeight>0</FitHeight>
+</Print>
+<Selected/>
+<FreezePanes/>
+<FrozenNoSplit/>
+<SplitHorizontal>5</SplitHorizontal>
+<TopRowBottomPane>5</TopRowBottomPane>
+<ActivePane>2</ActivePane>
+<Panes>
+<Pane>
+<Number>2</Number>
+<ActiveRow>5</ActiveRow>
+</Pane>
+</Panes>
+<ProtectObjects>False</ProtectObjects>
+<ProtectScenarios>False</ProtectScenarios>
+</WorksheetOptions>
+</Worksheet>
+</Workbook>`;
+
+const blob = new Blob(
+['\uFEFF' + workbookXml],
+{type:'application/vnd.ms-excel;charset=utf-8;'}
+);
+
+const link = document.createElement('a');
+
+link.href =
+URL.createObjectURL(blob);
+
+link.download =
+'發文完成紀錄_' +
+getLocalDateString().replace(/-/g,'') +
+'_匯出.xls';
+
+link.click();
+
+}
+
+function exportToday(){
+
+const today = getLocalDateString();
+
+const rows = docs.filter(v=>v.sendDate===today);
+
+let content = `
+<h1>今日待發清單</h1>
+<table border="1" cellspacing="0" cellpadding="8">
+<tr>
+<th>表單編號</th>
+<th>主旨</th>
+<th>承辦人</th>
+</tr>
+`;
+
+rows.forEach(r=>{
+
+content += `
+<tr>
+<td>${escapeHTML(normalizeDocNo(r.docNo))}</td>
+<td>${escapeHTML(cleanBoundedText(r.subject, 500))}</td>
+<td>${escapeHTML(cleanBoundedText(r.handler, 100))}</td>
+</tr>
+`;
+
+});
+
+content += '</table>';
+
+const w = window.open('');
+w.document.write(content);
+w.print();
+
+}
+
+async function loadAllDoneDocs(forceRefresh = false) {
+    if (!window.firebaseAPI) return false;
+    if (doneDocsLoadedAll && !forceRefresh) return true;
+    if (doneDocsLoadPromise) return doneDocsLoadPromise;
+
+    const { db, collection, query, where, getDocs } = window.firebaseAPI;
+    doneDocsLoadPromise = (async () => {
+        try {
+            const q = query(collection(db, "docs"), where("status", "==", "已發文"));
+            const snapshot = await getDocs(q);
+            const loaded = [];
+            snapshot.forEach(doc => loaded.push(doc.data()));
+            normalizeDates(loaded);
+            doneDocs = loaded;
+            doneDocsLoadedAll = true;
+            doneDocsScopedQuery = null;
+            doneDocsPageCache.clear();
+            doneDocsPageCursors = [null, null];
+            doneDocsPageHasNext = false;
+            return true;
+        } catch(e) {
+            console.error("Error loading all done docs:", e);
+            showToast('完整歷史載入失敗，請稍後重試');
+            return false;
+        } finally {
+            doneDocsLoadPromise = null;
+        }
+    })();
+    return doneDocsLoadPromise;
+}
+
+async function loadExactSearchDocument(rawDocNo) {
+    const docNo = normalizeDocNo(rawDocNo);
+    if (!docNo || !window.firebaseAPI) return false;
+    if (exactSearchDocNo === docNo) return Boolean(exactSearchDoc);
+    const existing = getDocByNo(docNo);
+    if (existing) {
+        exactSearchDocNo = docNo;
+        exactSearchDoc = existing;
+        return true;
+    }
+    if (exactSearchPromise) return exactSearchPromise;
+
+    const { db, doc, getDoc } = window.firebaseAPI;
+    exactSearchPromise = (async () => {
+        try {
+            const snapshot = await getDoc(doc(db, 'docs', docNo));
+            exactSearchDocNo = docNo;
+            exactSearchDoc = snapshot.exists()
+                ? { ...snapshot.data(), docNo: snapshot.data().docNo || snapshot.id }
+                : null;
+            if (exactSearchDoc) normalizeDates([exactSearchDoc]);
+            return Boolean(exactSearchDoc);
+        } catch (error) {
+            console.error('Exact document search failed:', error);
+            showToast('表單編號查詢失敗，請稍後重試');
+            return false;
+        } finally {
+            exactSearchPromise = null;
+        }
+    })();
+    return exactSearchPromise;
+}
+
+async function runCompleteHistorySearch() {
+    const searchInput = document.getElementById('search');
+    const searchValue = String(searchInput?.value || '').trim();
+    if (!searchValue || currentFilter !== 'done') {
+        exactSearchDoc = null;
+        exactSearchDocNo = '';
+        currentPage = 1;
+        render();
+        return;
+    }
+
+    const fsLoader = document.getElementById('fullScreenLoader');
+    if (/^\d{10}$/.test(searchValue)) {
+        setStartupLoader(true, '查詢表單編號中...');
+        await loadExactSearchDocument(searchValue);
+        setStartupLoader(false);
+    } else if (!doneDocsLoadedAll) {
+        if (fsLoader) setStartupLoader(true, '載入完整歷史以搜尋主旨與承辦人...');
+        await loadAllDoneDocs();
+        if (fsLoader) setStartupLoader(false);
+    }
+    currentPage = 1;
+    render();
+}
+
+let isFiltersEventsSetup = false;
+function initFiltersAndEvents() {
+    if (isFiltersEventsSetup) return;
+    isFiltersEventsSetup = true;
+let searchTimeout;
+document.getElementById('search').addEventListener('input',()=>{
+    const rawVal = document.getElementById('search').value;
+    const clearBtn = document.getElementById('clearSearchBtn');
+    if (clearBtn) {
+        if (rawVal && rawVal.length > 0) {
+            clearBtn.classList.add('active');
+        } else {
+            clearBtn.classList.remove('active');
+        }
+    }
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(async () => {
+        const searchVal = document.getElementById('search').value.trim();
+        if (currentFilter === 'done' && searchVal) {
+            await runCompleteHistorySearch();
+            return;
+        }
+        if (searchVal !== exactSearchDocNo) {
+            exactSearchDoc = null;
+            exactSearchDocNo = '';
+        }
+        currentPage=1;
+        render();
+    }, 600);
+});
+
+document.getElementById('search').addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        clearTimeout(searchTimeout);
+        if (currentFilter === 'done') runCompleteHistorySearch();
+        else {
+            currentPage = 1;
+            render();
+        }
+    }
+});
+
+document.getElementById('doneStartDate').addEventListener('change',()=>{
+currentPage=1;
+render();
+});
+
+document.getElementById('doneEndDate').addEventListener('change',()=>{
+currentPage=1;
+render();
+});
+
+document.addEventListener('keydown',event=>{
+if(event.key==='Escape'){
+closeImport();
+closeImportPreview();
+closeDateQuickModal();
+}
+
+if((event.ctrlKey || event.metaKey) && event.key.toLowerCase()==='f'){
+event.preventDefault();
+document.getElementById('search').focus();
+}
+});
+
+(function(){
+const today=getLocalDateString();
+
+const overdueCount=docs.filter(v=>
+v.sendDate &&
+v.sendDate<today &&
+v.status!=='已發文'
+).length;
+
+const todayCount=docs.filter(v=>v.sendDate===today && v.status!=='已發文').length;
+
+const nodateCount=docs.filter(v=>
+v.status!=='已發文' &&
+!v.sendDate
+).length;
+
+document.querySelectorAll('.nav').forEach(v=>v.classList.remove('active'));
+
+if(overdueCount>0){
+currentFilter='overdue';
+document.getElementById('pageTitle').innerText='已逾期';
+document.getElementById('navOverdue').classList.add('active');
+}else if(todayCount>0){
+currentFilter='today';
+document.getElementById('pageTitle').innerText='今日待發';
+document.getElementById('navToday').classList.add('active');
+}else if(nodateCount>0){
+currentFilter='nodate';
+document.getElementById('pageTitle').innerText='未設定日期';
+document.getElementById('navNodate').classList.add('active');
+}else{
+currentFilter='pending';
+document.getElementById('pageTitle').innerText='尚待發文';
+document.getElementById('navPending').classList.add('active');
+}
+})();
+
+document.getElementById('excelExportArea').style.display =
+currentFilter === 'done'
+? 'inline-block'
+: 'none';
+
+
+
+}
+
+async function pasteFromClipboard() {
+    try {
+        const clipboardItems = await navigator.clipboard.read();
+        let hasHtml = false;
+        
+        for (const clipboardItem of clipboardItems) {
+            if (clipboardItem.types.includes('text/html')) {
+                const blob = await clipboardItem.getType('text/html');
+                const html = await blob.text();
+                setSafeImportHTML(html);
+                hasHtml = true;
+                break;
+            }
+        }
+        
+        if (!hasHtml) {
+            const text = await navigator.clipboard.readText();
+            document.getElementById('importText').innerText = text;
+        }
+    } catch (err) {
+        alert('無法讀取剪貼簿，請確認瀏覽器已允許讀取剪貼簿權限，或直接使用 Ctrl+V 貼上。');
+        console.error('Failed to read clipboard contents: ', err);
+    }
+}
+
+if (window.firebaseAPI) {
+    initApp();
+} else {
+    window.addEventListener('firebase-ready', () => {
+        initApp();
+    });
+}
+
+let pendingImportJSON = null;
+let autoImportInProgress = false;
+const queuedAutoImports = [];
+const acceptedAutoImportRequestIds = new Set();
+const AUTO_IMPORT_ALLOWED_ORIGINS = new Set([
+    location.origin,
+    'https://web.sinotech-eng.com',
+    'http://iiseng.sinotech-eng.com',
+    'https://iiseng.sinotech-eng.com'
+]);
+function sendAutoImportAck(source, origin, requestId, status, message = '') {
+    if (!source || !requestId) return;
+    try {
+        source.postMessage({
+            type: 'AUTO_BATCH_IMPORT_ACK',
+            requestId,
+            status,
+            message
+        }, origin);
+    } catch (error) {
+        console.warn('Unable to acknowledge auto-import request:', error);
+    }
+}
+
+function autoImportReady() {
+    return Boolean(currentUserRole && document.getElementById('importModal'));
+}
+
+async function processAutoImportRequest(request) {
+    if (autoImportInProgress || !autoImportReady()) return false;
+    autoImportInProgress = true;
+    try {
+        pendingImportJSON = request.json || null;
+        openImport();
+        setSafeImportHTML(request.payload);
+        try { window.focus(); } catch (error) {}
+        sendAutoImportAck(request.source, request.origin, request.requestId, 'processed');
+        await new Promise(resolve => setTimeout(resolve, 100));
+        await confirmImport();
+        return true;
+    } catch (error) {
+        console.error('Auto-import processing failed:', error);
+        sendAutoImportAck(request.source, request.origin, request.requestId, 'error', '匯入處理失敗');
+        return false;
+    } finally {
+        autoImportInProgress = false;
+    }
+}
+
+async function flushQueuedAutoImports() {
+    if (!autoImportReady() || autoImportInProgress) return;
+    while (queuedAutoImports.length && autoImportReady()) {
+        const request = queuedAutoImports.shift();
+        await processAutoImportRequest(request);
+    }
+}
+
+// --- 接收來自書籤小工具的跨網域資料（固定分頁、確認回覆及登入後續傳） ---
+window.addEventListener('message', async (event) => {
+    if (!AUTO_IMPORT_ALLOWED_ORIGINS.has(event.origin) || !event.source) return;
+    if (!event.data || event.data.type !== 'AUTO_BATCH_IMPORT') return;
+
+    const requestId = typeof event.data.requestId === 'string' && event.data.requestId.length <= 100
+        ? event.data.requestId
+        : `legacy-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const navigationToken = typeof event.data.navigationToken === 'string'
+        ? event.data.navigationToken
+        : '';
+    if (navigationToken) {
+        const activeToken = new URLSearchParams(location.hash.slice(1)).get('auto-import') || '';
+        // 具名分頁重新導向完成前，舊頁面也可能短暫收到訊息；不得提早回覆，否則資料會隨舊頁面卸載而遺失。
+        if (activeToken !== navigationToken) return;
+    }
+    const textData = event.data.payload;
+
+    if (typeof textData !== 'string' || !textData.trim() || textData.length > 1_000_000) {
+        console.warn('Rejected invalid auto-import payload.');
+        sendAutoImportAck(event.source, event.origin, requestId, 'error', '匯入內容為空或超過大小上限');
+        return;
+    }
+    if (event.data.json && (!Array.isArray(event.data.json) || event.data.json.length > 5000)) {
+        console.warn('Rejected invalid auto-import JSON.');
+        sendAutoImportAck(event.source, event.origin, requestId, 'error', '匯入筆數或資料格式不符');
+        return;
+    }
+    if (acceptedAutoImportRequestIds.has(requestId)) {
+        sendAutoImportAck(event.source, event.origin, requestId, 'duplicate');
+        return;
+    }
+
+    const request = {
+        requestId,
+        payload: textData,
+        json: event.data.json || null,
+        source: event.source,
+        origin: event.origin
+    };
+    acceptedAutoImportRequestIds.add(requestId);
+    if (navigationToken) {
+        try { history.replaceState(null, '', `${location.pathname}${location.search}`); } catch (error) {}
+    }
+
+    if (!autoImportReady() || autoImportInProgress) {
+        queuedAutoImports.push(request);
+        sendAutoImportAck(event.source, event.origin, requestId, 'queued', '已接收，登入完成後自動匯入');
+        return;
+    }
+
+    await processAutoImportRequest(request);
+    await flushQueuedAutoImports();
+});
+
+
+

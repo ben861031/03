@@ -1,2 +1,206 @@
-/*! 發文時程管理平台 v2.1.14 混淆正式版 */
-function dispatchImportBookmarklet(){try{const e="https://ben861031.github.io/03/",t="https://ben861031.github.io",o="AutoImportApp",visible=e=>e&&null!==e.offsetParent,n=[...document.querySelectorAll("body *")].find(e=>visible(e)&&"\u7e3d\u767c"===(e.innerText||"").trim()&&0===e.children.length);if(!n)return void alert("\u627e\u4e0d\u5230\u300c\u7e3d\u767c\u300d\u6a19\u984c");const r=n.getBoundingClientRect().top,l=[...document.querySelectorAll('input[type="checkbox"]')].filter(e=>visible(e)&&e.getBoundingClientRect().top>r),a=[],i=new Set;for(const e of l){let t=e.parentElement,o=null;for(let e=0;e<12&&t;e+=1,t=t.parentElement){const e=(t.innerText||"").replace(/\s+/g," ").trim();if(1===t.querySelectorAll('input[type="checkbox"]').length&&/\d{4}\/\d{2}\/\d{2}/.test(e)&&/\d{7,}/.test(e)&&e.length>20){o=t;break}}o&&!i.has(o)&&(i.add(o),a.push(o))}if(a.sort((e,t)=>e.getBoundingClientRect().top-t.getBoundingClientRect().top),!a.length)return void alert("\u627e\u5230\u300c\u7e3d\u767c\u300d\uff0c\u4f46\u627e\u4e0d\u5230\u4e0b\u65b9\u8cc7\u6599");const c=[];let d=0;const s=document.createElement("div");s.style.display="flex",s.style.flexDirection="column",s.style.gap="8px";for(const e of a){const t=(e.innerText||"").split("\n").map(e=>e.replace(/[\u200B-\u200D\uFEFF]/g,"").replace(/\s+/g," ").trim()).filter(e=>e&&"\u51fd"!==e);let o="",n="",r="",l="",a="",i=-1;for(let e=0;e<t.length;e+=1)if(/^[A-Z0-9]+$/.test(t[e])){o=t[e],i=e;break}if(-1!==i&&t[i+2]){n=t[i+2].replace(/[^\d]/g,"");for(let e=i+3;e<t.length;e+=1)if(t[e].length>=8&&!r&&(r=t[e]),/^[\u4e00-\u9fa5]{2,4}$/.test(t[e])){l=t[e];break}}const p=e.querySelector("a");p&&(a=p.href),n&&10===n.length&&r&&(d+=1,c.push({projectNo:o,docNo:n,subject:r,handler:l,url:a,sortOrder:d}));const u=e.cloneNode(!0);u.querySelectorAll("input, button").forEach(e=>e.remove()),u.style.display="flex",u.style.alignItems="center",u.style.borderBottom="1px dashed #ccc",u.style.paddingBottom="8px";for(const e of u.children)1===e.nodeType&&(e.style.flex="1",e.style.padding="0 8px");s.appendChild(u)}if(!c.length)return void alert("\u627e\u5230\u300c\u7e3d\u767c\u300d\u8cc7\u6599\uff0c\u4f46\u672a\u80fd\u8fa8\u8b58\u6709\u6548\u7684 10 \u78bc\u516c\u6587\u7de8\u865f");const escapeHTML=e=>String(e||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");let p="";for(const e of c)p+=`<div>${escapeHTML(e.projectNo)}</div><div>2026/01/01</div><div>\u767c ${escapeHTML(e.docNo)}</div><div>\u51fd</div><div><a href="${escapeHTML(e.url)}">${escapeHTML(e.subject)}</a></div><div>2026/01/01 10:00:00</div><div>${escapeHTML(e.handler)}</div>`;const u=`${s.innerHTML}<div style="opacity:0.01;font-size:1px;color:transparent;">${p}</div>`;if(u.length>1e6)return void alert("\u64f7\u53d6\u8cc7\u6599\u8d85\u904e\u532f\u5165\u5927\u5c0f\u4e0a\u9650\uff0c\u8acb\u7e2e\u5c0f\u9801\u9762\u8cc7\u6599\u7bc4\u570d\u5f8c\u518d\u8a66\u3002");const g="undefined"!=typeof crypto&&"function"==typeof crypto.randomUUID?crypto.randomUUID():`import-${Date.now()}-${Math.random().toString(36).slice(2)}`,f=window.open("",o);if(!f)return void alert("\u700f\u89bd\u5668\u963b\u64cb\u4e86\u5f48\u51fa\u8996\u7a97\uff0c\u8acb\u5141\u8a31\u6b64\u7db2\u7ad9\u958b\u555f\u5f48\u51fa\u5f0f\u8996\u7a97\u3002");f.focus();let y="",m={type:"AUTO_BATCH_IMPORT",requestId:g,navigationToken:y,payload:u,json:c},h=!1;const navigateToApp=()=>{h||(h=!0,y=g,m={type:"AUTO_BATCH_IMPORT",requestId:g,navigationToken:y,payload:u,json:c},f.location.replace(`${e}#auto-import=${encodeURIComponent(y)}`))};try{f.location.href&&"about:blank"!==f.location.href||navigateToApp()}catch(e){}let v=0,I=null;const cleanup=()=>{I&&clearInterval(I),window.removeEventListener("message",receiveAck)},receiveAck=e=>{e.origin===t&&e.source===f&&e.data&&"AUTO_BATCH_IMPORT_ACK"===e.data.type&&e.data.requestId===g&&(cleanup(),f.focus(),"error"===e.data.status&&alert(e.data.message||"\u7cfb\u7d71\u62d2\u7d55\u532f\u5165\u8cc7\u6599"))},send=()=>{v+=1;try{f.postMessage(m,t)}catch(e){}5!==v||h||navigateToApp(),v>=60&&(cleanup(),alert("\u767c\u6587\u7cfb\u7d71\u5728 30 \u79d2\u5167\u672a\u56de\u61c9\uff0c\u8acb\u78ba\u8a8d\u7cfb\u7d71\u5206\u9801\u5df2\u6b63\u5e38\u958b\u555f\u5f8c\u518d\u8a66\u4e00\u6b21\u3002"))};window.addEventListener("message",receiveAck),I=setInterval(send,500),send()}catch(e){alert(`\u7a0b\u5f0f\u932f\u8aa4\uff1a${e.message}`)}}!function setupInstaller(){const e=`javascript:(${dispatchImportBookmarklet.toString()})();`,t=document.getElementById("bookmarkLink"),o=document.getElementById("bookmarkCode"),n=document.getElementById("copyButton"),r=document.getElementById("copyStatus");t.href=e,o.value=e,t.addEventListener("click",e=>{e.preventDefault(),r.textContent="\u8acb\u5c07\u85cd\u8272\u6309\u9215\u62d6\u66f3\u5230\u66f8\u7c64\u5217\uff0c\u6216\u4f7f\u7528\u4e0b\u65b9\u8907\u88fd\u6309\u9215\u3002"}),n.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(e),r.textContent="\u5df2\u8907\u88fd\uff0c\u8acb\u8cbc\u5230\u66f8\u7c64\u7684\u300c\u7db2\u5740\u300d\u6b04\u4f4d\u3002"}catch(e){o.focus(),o.select(),r.textContent="\u8acb\u6309 Ctrl+C \u8907\u88fd\u5f8c\uff0c\u8cbc\u5230\u66f8\u7c64\u7684\u300c\u7db2\u5740\u300d\u6b04\u4f4d\u3002"}})}();
+function dispatchImportBookmarklet() {
+    try {
+        const APP_URL = 'https://ben861031.github.io/03/';
+        const APP_ORIGIN = 'https://ben861031.github.io';
+        const TARGET_NAME = 'AutoImportApp';
+        const visible = element => element && element.offsetParent !== null;
+        const all = [...document.querySelectorAll('body *')];
+        const title = all.find(element => visible(element)
+            && (element.innerText || '').trim() === '總發'
+            && element.children.length === 0);
+
+        if (!title) {
+            alert('找不到「總發」標題');
+            return;
+        }
+
+        const titleTop = title.getBoundingClientRect().top;
+        const boxes = [...document.querySelectorAll('input[type="checkbox"]')]
+            .filter(box => visible(box) && box.getBoundingClientRect().top > titleTop);
+        const rows = [];
+        const used = new Set();
+
+        for (const box of boxes) {
+            let parent = box.parentElement;
+            let row = null;
+            for (let index = 0; index < 12 && parent; index += 1, parent = parent.parentElement) {
+                const text = (parent.innerText || '').replace(/\s+/g, ' ').trim();
+                const boxCount = parent.querySelectorAll('input[type="checkbox"]').length;
+                if (boxCount === 1 && /\d{4}\/\d{2}\/\d{2}/.test(text) && /\d{7,}/.test(text) && text.length > 20) {
+                    row = parent;
+                    break;
+                }
+            }
+            if (row && !used.has(row)) {
+                used.add(row);
+                rows.push(row);
+            }
+        }
+
+        rows.sort((left, right) => left.getBoundingClientRect().top - right.getBoundingClientRect().top);
+        if (!rows.length) {
+            alert('找到「總發」，但找不到下方資料');
+            return;
+        }
+
+        const parsedItems = [];
+        let sortOrder = 0;
+        const wrapper = document.createElement('div');
+        wrapper.style.display = 'flex';
+        wrapper.style.flexDirection = 'column';
+        wrapper.style.gap = '8px';
+
+        for (const row of rows) {
+            const lines = (row.innerText || '').split('\n')
+                .map(value => value.replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\s+/g, ' ').trim())
+                .filter(value => value && value !== '函');
+            let projectNo = '';
+            let docNo = '';
+            let subject = '';
+            let handler = '';
+            let url = '';
+            let projectIndex = -1;
+
+            for (let index = 0; index < lines.length; index += 1) {
+                if (/^[A-Z0-9]+$/.test(lines[index])) {
+                    projectNo = lines[index];
+                    projectIndex = index;
+                    break;
+                }
+            }
+            if (projectIndex !== -1 && lines[projectIndex + 2]) {
+                docNo = lines[projectIndex + 2].replace(/[^\d]/g, '');
+                for (let index = projectIndex + 3; index < lines.length; index += 1) {
+                    if (lines[index].length >= 8 && !subject) subject = lines[index];
+                    if (/^[\u4e00-\u9fa5]{2,4}$/.test(lines[index])) {
+                        handler = lines[index];
+                        break;
+                    }
+                }
+            }
+            const anchor = row.querySelector('a');
+            if (anchor) url = anchor.href;
+            if (docNo && docNo.length === 10 && subject) {
+                sortOrder += 1;
+                parsedItems.push({ projectNo, docNo, subject, handler, url, sortOrder });
+            }
+
+            const clone = row.cloneNode(true);
+            // 保持既有書籤的複製結果：只移除勾選框與操作按鈕，其餘列內容照原頁複製。
+            clone.querySelectorAll('input, button').forEach(element => element.remove());
+            clone.style.display = 'flex';
+            clone.style.alignItems = 'center';
+            clone.style.borderBottom = '1px dashed #ccc';
+            clone.style.paddingBottom = '8px';
+            for (const child of clone.children) {
+                if (child.nodeType === 1) {
+                    child.style.flex = '1';
+                    child.style.padding = '0 8px';
+                }
+            }
+            wrapper.appendChild(clone);
+        }
+
+        if (!parsedItems.length) {
+            alert('找到「總發」資料，但未能辨識有效的 10 碼公文編號');
+            return;
+        }
+
+        const escapeHTML = value => String(value || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        let pureVertical = '';
+        for (const item of parsedItems) {
+            pureVertical += `<div>${escapeHTML(item.projectNo)}</div><div>2026/01/01</div><div>發 ${escapeHTML(item.docNo)}</div><div>函</div><div><a href="${escapeHTML(item.url)}">${escapeHTML(item.subject)}</a></div><div>2026/01/01 10:00:00</div><div>${escapeHTML(item.handler)}</div>`;
+        }
+        const finalHtmlData = `${wrapper.innerHTML}<div style="opacity:0.01;font-size:1px;color:transparent;">${pureVertical}</div>`;
+        if (finalHtmlData.length > 1_000_000) {
+            alert('擷取資料超過匯入大小上限，請縮小頁面資料範圍後再試。');
+            return;
+        }
+
+        const requestId = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+            ? crypto.randomUUID()
+            : `import-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        const target = window.open('', TARGET_NAME);
+        if (!target) {
+            alert('瀏覽器阻擋了彈出視窗，請允許此網站開啟彈出式視窗。');
+            return;
+        }
+        target.focus();
+
+        let navigationToken = '';
+        let message = { type: 'AUTO_BATCH_IMPORT', requestId, navigationToken, payload: finalHtmlData, json: parsedItems };
+        let didNavigate = false;
+        const navigateToApp = () => {
+            if (didNavigate) return;
+            didNavigate = true;
+            navigationToken = requestId;
+            message = { type: 'AUTO_BATCH_IMPORT', requestId, navigationToken, payload: finalHtmlData, json: parsedItems };
+            target.location.replace(`${APP_URL}#auto-import=${encodeURIComponent(navigationToken)}`);
+        };
+        try {
+            // 新開的具名分頁仍是同來源 about:blank；既有管理平台為跨來源，讀取 location 會被瀏覽器阻擋。
+            if (!target.location.href || target.location.href === 'about:blank') navigateToApp();
+        } catch (error) {
+            // 已有管理平台時先直接傳送，不重新載入，保留登入狀態與記憶體歷史資料。
+        }
+
+        let attempts = 0;
+        let timer = null;
+        const cleanup = () => {
+            if (timer) clearInterval(timer);
+            window.removeEventListener('message', receiveAck);
+        };
+        const receiveAck = event => {
+            if (event.origin !== APP_ORIGIN || event.source !== target) return;
+            if (!event.data || event.data.type !== 'AUTO_BATCH_IMPORT_ACK' || event.data.requestId !== requestId) return;
+            cleanup();
+            target.focus();
+            if (event.data.status === 'error') alert(event.data.message || '系統拒絕匯入資料');
+        };
+        const send = () => {
+            attempts += 1;
+            try { target.postMessage(message, APP_ORIGIN); } catch (error) {}
+            // 既有具名分頁若不是可回應的管理平台，2 秒後才重新導向作為復原機制。
+            if (attempts === 5 && !didNavigate) navigateToApp();
+            if (attempts >= 60) {
+                cleanup();
+                alert('發文系統在 30 秒內未回應，請確認系統分頁已正常開啟後再試一次。');
+            }
+        };
+
+        window.addEventListener('message', receiveAck);
+        timer = setInterval(send, 500);
+        send();
+    } catch (error) {
+        alert(`程式錯誤：${error.message}`);
+    }
+}
+
+(function setupInstaller() {
+    const code = `javascript:(${dispatchImportBookmarklet.toString()})();`;
+    const link = document.getElementById('bookmarkLink');
+    const textarea = document.getElementById('bookmarkCode');
+    const copyButton = document.getElementById('copyButton');
+    const status = document.getElementById('copyStatus');
+    link.href = code;
+    textarea.value = code;
+    link.addEventListener('click', event => {
+        event.preventDefault();
+        status.textContent = '請將藍色按鈕拖曳到書籤列，或使用下方複製按鈕。';
+    });
+    copyButton.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(code);
+            status.textContent = '已複製，請貼到書籤的「網址」欄位。';
+        } catch (error) {
+            textarea.focus();
+            textarea.select();
+            status.textContent = '請按 Ctrl+C 複製後，貼到書籤的「網址」欄位。';
+        }
+    });
+})();

@@ -1,2 +1,4 @@
-/*! 發文時程管理平台 v2.1.14 混淆正式版 */
-window.documentManagementConfig=Object.freeze({recaptchaEnterpriseSiteKey:"6LexF58tAAAAAE5eLwkMD-Bs5XVPgBo2MLP0INWo"});
+window.documentManagementConfig = Object.freeze({
+  // reCAPTCHA Enterprise 網站金鑰可公開於 Web 前端；網域限制由 Google Cloud 控制。
+  recaptchaEnterpriseSiteKey: "6LexF58tAAAAAE5eLwkMD-Bs5XVPgBo2MLP0INWo"
+});
